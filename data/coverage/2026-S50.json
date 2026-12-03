@@ -706,7 +706,692 @@
       "Le magazine n’imprime pas toutes les heures : aucune chaîne n’est relevée comme complète. Les heures non imprimées (films de nuit ou du matin des chaînes cinéma notamment) ne sont pas relevées ; les compléter par l’import Web ordinaire seulement si une piste l’exige.",
       "La nuit 00:00–05:59 du premier samedi est imprimée dans le numéro précédent."
     ],
-    "transcription_review": null
+    "transcription_review": {
+      "reviewed_at": "2026-12-03T11:15:12.000Z",
+      "method": "Relecture visuelle intégrale des 7 pages TNT du PDF Télérama 4012 (une par jour, samedi 5 → vendredi 11 déc. 2026) : pages 100, 106, 112, 118, 124, 130 et 136, rendues avec pypdfium2 à l’échelle 3 puis découpées en quatre quarts lus à l’écran (outil de lecture d’images). Pour chaque page, comparaison ligne à ligne et comptage par colonne de toutes les lignes extraites TF1, France 2, France 3, France 4, France 5 et Arte (journée, cases de soirée 1re et 2e partie, nuit) avec l’imprimé : titre, heure, chaîne et date (bascule après minuit). 1007 lignes extraites comparées sur ces 7 pages, nombre de lignes par colonne identique à l’imprimé partout, aucune ligne imprimée absente dans la semaine. Relecture intégrale complémentaire des pages 101 (samedi), 121 (mardi) et 131 (jeudi), signalées pour leur faible nombre de lignes (191 lignes extraites comparées, toutes conformes en nombre). Lectures ciblées (recadrage à l’échelle 4) : p. 107 (5 lignes tirées M6, W9, 6ter, T18), p. 103 (TV5MONDE 22.40), p. 120, 132, 137 et 138 (six créneaux à deux titres). Recherche systématique dans tous les titres extraits des ligatures « ff » perdues, des exposants perdus et des césures « mot- suite ». 24 titres corrigés ligne à ligne, dont 22 sur les 7 pages TNT, 1 sur la p. 131 (W9) et 1 sur la p. 103 (TV5MONDE).",
+      "pages_reread": [
+        100,
+        106,
+        112,
+        118,
+        124,
+        130,
+        136,
+        101,
+        121,
+        131
+      ],
+      "sampled_rows": [
+        {
+          "date": "2026-12-05",
+          "pdf_page": 100,
+          "title": "Jeunesse",
+          "start": "05:05",
+          "channel": "France 4",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure et chaîne identiques (p. 100)."
+        },
+        {
+          "date": "2026-12-05",
+          "pdf_page": 100,
+          "title": "Petits plats en équilibre",
+          "start": "11:45",
+          "channel": "TF1",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure et chaîne identiques (p. 100)."
+        },
+        {
+          "date": "2026-12-05",
+          "pdf_page": 100,
+          "title": "Au bout de l’enquête, la fin du crime parfait ?",
+          "start": "14:05",
+          "channel": "France 2",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure et chaîne identiques (p. 100)."
+        },
+        {
+          "date": "2026-12-05",
+          "pdf_page": 100,
+          "title": "Escales en France",
+          "start": "20:35",
+          "channel": "France 3",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure et chaîne identiques (p. 100)."
+        },
+        {
+          "date": "2026-12-05",
+          "pdf_page": 100,
+          "title": "Téléthon 2026 : 40e édition",
+          "start": "18:40",
+          "channel": "France 2",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure et chaîne identiques (p. 100)."
+        },
+        {
+          "date": "2026-12-06",
+          "pdf_page": 107,
+          "title": "M6 kid",
+          "start": "06:00",
+          "channel": "M6",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé (lecture ciblée de la colonne) : titre, heure et chaîne identiques (p. 107)."
+        },
+        {
+          "date": "2026-12-06",
+          "pdf_page": 107,
+          "title": "Génération Hit machine",
+          "start": "10:20",
+          "channel": "W9",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé (lecture ciblée de la colonne) : titre, heure et chaîne identiques (p. 107)."
+        },
+        {
+          "date": "2026-12-06",
+          "pdf_page": 107,
+          "title": "Kaamelott",
+          "start": "17:30",
+          "channel": "6ter",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé (lecture ciblée de la colonne) : titre, heure et chaîne identiques (p. 107)."
+        },
+        {
+          "date": "2026-12-06",
+          "pdf_page": 107,
+          "title": "Les pouvoirs extraordinaires du corps humain",
+          "start": "20:55",
+          "channel": "T18",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé (lecture ciblée de la colonne) : titre, heure et chaîne identiques (p. 107)."
+        },
+        {
+          "date": "2026-12-06",
+          "pdf_page": 107,
+          "title": "Un jour, un doc week-end",
+          "start": "13:30",
+          "channel": "M6",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé (lecture ciblée de la colonne) : titre, heure et chaîne identiques (p. 107)."
+        },
+        {
+          "date": "2026-12-07",
+          "pdf_page": 112,
+          "title": "Les matinales",
+          "start": "05:00",
+          "channel": "France 3",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure et chaîne identiques (p. 112)."
+        },
+        {
+          "date": "2026-12-07",
+          "pdf_page": 112,
+          "title": "Chacun son tour",
+          "start": "10:50",
+          "channel": "France 2",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure et chaîne identiques (p. 112)."
+        },
+        {
+          "date": "2026-12-07",
+          "pdf_page": 112,
+          "title": "L’Homme de la plaine",
+          "start": "13:35",
+          "channel": "Arte",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure et chaîne identiques (p. 112)."
+        },
+        {
+          "date": "2026-12-07",
+          "pdf_page": 112,
+          "title": "Okoo-koo",
+          "start": "17:10",
+          "channel": "France 4",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure et chaîne identiques (p. 112)."
+        },
+        {
+          "date": "2026-12-07",
+          "pdf_page": 112,
+          "title": "Journal",
+          "start": "20:00",
+          "channel": "France 2",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure et chaîne identiques (p. 112)."
+        },
+        {
+          "date": "2026-12-08",
+          "pdf_page": 118,
+          "title": "Jeunesse...",
+          "start": "05:05",
+          "channel": "France 4",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure et chaîne identiques (p. 118)."
+        },
+        {
+          "date": "2026-12-08",
+          "pdf_page": 118,
+          "title": "Chacun son tour",
+          "start": "10:50",
+          "channel": "France 2",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure et chaîne identiques (p. 118)."
+        },
+        {
+          "date": "2026-12-08",
+          "pdf_page": 118,
+          "title": "C dans l’air l’invité",
+          "start": "17:25",
+          "channel": "France 5",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure et chaîne identiques (p. 118)."
+        },
+        {
+          "date": "2026-12-08",
+          "pdf_page": 118,
+          "title": "JT 20h",
+          "start": "20:00",
+          "channel": "TF1",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure et chaîne identiques (p. 118)."
+        },
+        {
+          "date": "2026-12-08",
+          "pdf_page": 118,
+          "title": "Askip",
+          "start": "13:40",
+          "channel": "France 4",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure et chaîne identiques (p. 118)."
+        },
+        {
+          "date": "2026-12-09",
+          "pdf_page": 124,
+          "title": "Jeunesse...",
+          "start": "05:05",
+          "channel": "France 4",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure et chaîne identiques (p. 124)."
+        },
+        {
+          "date": "2026-12-09",
+          "pdf_page": 124,
+          "title": "Les Feux de l’amour",
+          "start": "10:55",
+          "channel": "TF1",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure et chaîne identiques (p. 124)."
+        },
+        {
+          "date": "2026-12-09",
+          "pdf_page": 124,
+          "title": "Compartiment tueurs",
+          "start": "13:35",
+          "channel": "Arte",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure et chaîne identiques (p. 124)."
+        },
+        {
+          "date": "2026-12-09",
+          "pdf_page": 124,
+          "title": "Mot de passe",
+          "start": "17:25",
+          "channel": "France 3",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure et chaîne identiques (p. 124)."
+        },
+        {
+          "date": "2026-12-09",
+          "pdf_page": 124,
+          "title": "JT 20h",
+          "start": "20:00",
+          "channel": "TF1",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure et chaîne identiques (p. 124)."
+        },
+        {
+          "date": "2026-12-10",
+          "pdf_page": 130,
+          "title": "Berlin Bad Trip",
+          "start": "05:00",
+          "channel": "Arte",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure et chaîne identiques (p. 130)."
+        },
+        {
+          "date": "2026-12-10",
+          "pdf_page": 130,
+          "title": "Escales en France",
+          "start": "10:30",
+          "channel": "France 3",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure et chaîne identiques (p. 130)."
+        },
+        {
+          "date": "2026-12-10",
+          "pdf_page": 130,
+          "title": "Okoo-koo",
+          "start": "13:15",
+          "channel": "France 4",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure et chaîne identiques (p. 130)."
+        },
+        {
+          "date": "2026-12-10",
+          "pdf_page": 130,
+          "title": "La p’tite librairie",
+          "start": "23:50",
+          "channel": "France 5",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure et chaîne identiques (p. 130)."
+        },
+        {
+          "date": "2026-12-10",
+          "pdf_page": 130,
+          "title": "Mot de passe",
+          "start": "17:25",
+          "channel": "France 3",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure et chaîne identiques (p. 130)."
+        },
+        {
+          "date": "2026-12-11",
+          "pdf_page": 136,
+          "title": "Jeunesse...",
+          "start": "05:05",
+          "channel": "France 4",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure et chaîne identiques (p. 136)."
+        },
+        {
+          "date": "2026-12-11",
+          "pdf_page": 136,
+          "title": "Les Feux de l’amour",
+          "start": "10:55",
+          "channel": "TF1",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure et chaîne identiques (p. 136)."
+        },
+        {
+          "date": "2026-12-11",
+          "pdf_page": 136,
+          "title": "28 minutes",
+          "start": "20:05",
+          "channel": "Arte",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure et chaîne identiques (p. 136)."
+        },
+        {
+          "date": "2026-12-11",
+          "pdf_page": 136,
+          "title": "L’Affaire Thomas Crown",
+          "start": "23:40",
+          "channel": "France 5",
+          "decision": "corrected",
+          "note": "Ligature « ff » perdue (« L’Afaire ») ; imprimé « 23.40 L’Affaire Thomas Crown » (p. 136).",
+          "extracted_title": "L’Afaire Thomas Crown"
+        },
+        {
+          "date": "2026-12-11",
+          "pdf_page": 136,
+          "title": "Askip",
+          "start": "13:40",
+          "channel": "France 4",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure et chaîne identiques (p. 136)."
+        },
+        {
+          "date": "2026-12-05",
+          "pdf_page": 100,
+          "title": "Star Academy",
+          "start": "21:10",
+          "channel": "TF1",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure et chaîne identiques (p. 100). Case de soirée."
+        },
+        {
+          "date": "2026-12-06",
+          "pdf_page": 106,
+          "title": "En fanfare",
+          "start": "21:10",
+          "channel": "France 2",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure et chaîne identiques (p. 106). Case de soirée."
+        },
+        {
+          "date": "2026-12-06",
+          "pdf_page": 106,
+          "title": "Inception",
+          "start": "21:00",
+          "channel": "Arte",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure et chaîne identiques (p. 106). Case de soirée."
+        },
+        {
+          "date": "2026-12-07",
+          "pdf_page": 112,
+          "title": "007 Spectre",
+          "start": "21:10",
+          "channel": "France 3",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure et chaîne identiques (p. 112). Case de soirée."
+        },
+        {
+          "date": "2026-12-08",
+          "pdf_page": 118,
+          "title": "Fentanyl, la drogue qui menace le monde",
+          "start": "20:55",
+          "channel": "Arte",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure et chaîne identiques (p. 118). Case de soirée."
+        },
+        {
+          "date": "2026-12-09",
+          "pdf_page": 124,
+          "title": "Le Goût des autres",
+          "start": "20:55",
+          "channel": "Arte",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure et chaîne identiques (p. 124). Case de soirée."
+        },
+        {
+          "date": "2026-12-10",
+          "pdf_page": 130,
+          "title": "Sahara vert, l’énigme du paradis perdu",
+          "start": "21:10",
+          "channel": "France 5",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure et chaîne identiques (p. 130). Case de soirée."
+        },
+        {
+          "date": "2026-12-11",
+          "pdf_page": 136,
+          "title": "125, rue Montmartre",
+          "start": "21:05",
+          "channel": "France 5",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure et chaîne identiques (p. 136). Case de soirée."
+        },
+        {
+          "date": "2026-12-05",
+          "pdf_page": 101,
+          "title": "Seconde Chance",
+          "start": "21:00",
+          "channel": "LCP",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure et chaîne identiques (p. 101). Case de soirée."
+        },
+        {
+          "date": "2026-12-08",
+          "pdf_page": 121,
+          "title": "Poulet au vinaigre",
+          "start": "21:00",
+          "channel": "Paris Première",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure et chaîne identiques (p. 121). Case de soirée."
+        },
+        {
+          "date": "2026-12-10",
+          "pdf_page": 131,
+          "title": "Le meilleur pâtissier",
+          "start": "21:10",
+          "channel": "M6",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure et chaîne identiques (p. 131). Case de soirée."
+        },
+        {
+          "date": "2026-12-05",
+          "pdf_page": 100,
+          "title": "Téléthon 2026 : 40e édition",
+          "start": "09:25",
+          "channel": "France 2",
+          "decision": "corrected",
+          "note": "Titre tronqué à l’extraction (« Téléthon 2026 : ») ; imprimé « 9.25 Téléthon 2026 : 40e édition En direct. » (p. 100).",
+          "extracted_title": "Téléthon 2026 :"
+        },
+        {
+          "date": "2026-12-05",
+          "pdf_page": 100,
+          "title": "Affaires sensibles",
+          "start": "17:00",
+          "channel": "France 2",
+          "decision": "corrected",
+          "note": "Ligature « ff » perdue (« Afaires ») ; imprimé « 17.00 Affaires sensibles » (p. 100).",
+          "extracted_title": "Afaires sensibles"
+        },
+        {
+          "date": "2026-12-05",
+          "pdf_page": 100,
+          "title": "Téléthon 2026 : 40e édition",
+          "start": "13:35",
+          "channel": "France 3",
+          "decision": "corrected",
+          "note": "Titre tronqué à l’extraction (« Téléthon 2026 : ») ; imprimé « 13.35 Téléthon 2026 : 40e édition » (p. 100).",
+          "extracted_title": "Téléthon 2026 :"
+        },
+        {
+          "date": "2026-12-05",
+          "pdf_page": 100,
+          "title": "Téléthon 2026 : 40e édition",
+          "start": "21:10",
+          "channel": "France 2",
+          "decision": "corrected",
+          "note": "Exposant « e » déplacé à l’extraction (« e 40 édition ») ; case de soirée imprimée « Téléthon 2026 : 40e édition » (p. 100).",
+          "extracted_title": "Téléthon 2026 : e 40 édition"
+        },
+        {
+          "date": "2026-12-05",
+          "pdf_page": 100,
+          "title": "Téléthon 2026 : 40e édition",
+          "start": "23:20",
+          "channel": "France 2",
+          "decision": "corrected",
+          "note": "Exposant « e » déplacé à l’extraction (« e 40 édition ») ; case de 2e partie imprimée « Téléthon 2026 : 40e édition » (p. 100).",
+          "extracted_title": "Téléthon 2026 : e 40 édition"
+        },
+        {
+          "date": "2026-12-05",
+          "pdf_page": 100,
+          "title": "La Souffleuse de verre",
+          "start": "13:30",
+          "channel": "Arte",
+          "decision": "corrected",
+          "note": "Ligature « ff » perdue (« Soufleuse ») ; imprimé « 13.30 La Souffleuse de verre » (p. 100).",
+          "extracted_title": "La Soufleuse de verre"
+        },
+        {
+          "date": "2026-12-05",
+          "pdf_page": 103,
+          "title": "Téléthon 2026 : 40e édition",
+          "start": "22:40",
+          "channel": "TV5MONDE",
+          "decision": "corrected",
+          "note": "Titre tronqué à l’extraction (« Téléthon 2026 : ») ; imprimé « 22.40 Téléthon 2026 : 40e édition » dans la colonne TV5MONDE (p. 103, lecture ciblée).",
+          "extracted_title": "Téléthon 2026 :"
+        },
+        {
+          "date": "2026-12-07",
+          "pdf_page": 106,
+          "title": "Hellfest 2024 : The Offspring",
+          "start": "00:35",
+          "channel": "Arte",
+          "decision": "corrected",
+          "note": "Ligature « ff » perdue (« Ofspring ») ; imprimé « 0.35 Hellfest 2024 : The Offspring » (p. 106).",
+          "extracted_title": "Hellfest 2024 : The Ofspring"
+        },
+        {
+          "date": "2026-12-07",
+          "pdf_page": 106,
+          "title": "Cérémonie : Suffocation",
+          "start": "03:25",
+          "channel": "Arte",
+          "decision": "corrected",
+          "note": "Ligature « ff » perdue (« Sufocation ») ; imprimé « 3.25 Cérémonie : Suffocation » (p. 106).",
+          "extracted_title": "Cérémonie : Sufocation"
+        },
+        {
+          "date": "2026-12-07",
+          "pdf_page": 112,
+          "title": "Affaire conclue, tout le monde a quelque chose à vendre",
+          "start": "16:15",
+          "channel": "France 2",
+          "decision": "corrected",
+          "note": "Ligature « ff » perdue (« Afaire ») ; imprimé « 16.15 Affaire conclue, tout le monde a quelque chose à vendre » (p. 112).",
+          "extracted_title": "Afaire conclue, tout le monde a quelque chose à vendre"
+        },
+        {
+          "date": "2026-12-08",
+          "pdf_page": 112,
+          "title": "Affaire conclue, tout le monde a quelque chose à vendre",
+          "start": "03:55",
+          "channel": "France 2",
+          "decision": "corrected",
+          "note": "Ligature « ff » perdue (« Afaire ») ; imprimé « 3.55 Affaire conclue… » dans la nuit du lundi au mardi (p. 112).",
+          "extracted_title": "Afaire conclue, tout le monde a quelque chose à vendre"
+        },
+        {
+          "date": "2026-12-08",
+          "pdf_page": 112,
+          "title": "Joseph Zobel, l’enfant de la rue Cases-Nègres",
+          "start": "00:30",
+          "channel": "France 3",
+          "decision": "corrected",
+          "note": "Césure de fin de ligne conservée (« Cases- Nègres ») ; imprimé « Cases-Nègres » (p. 112).",
+          "extracted_title": "Joseph Zobel, l’enfant de la rue Cases- Nègres"
+        },
+        {
+          "date": "2026-12-08",
+          "pdf_page": 112,
+          "title": "Le 55e Festival interceltique de Lorient – Le grand spectacle",
+          "start": "03:05",
+          "channel": "France 4",
+          "decision": "corrected",
+          "note": "Exposant « e » perdu à l’extraction (« Le 55 Festival ») ; imprimé « 3.05 Le 55e Festival interceltique de Lorient – Le grand spectacle » (p. 112).",
+          "extracted_title": "Le 55 Festival interceltique de Lorient – Le grand spectacle"
+        },
+        {
+          "date": "2026-12-08",
+          "pdf_page": 112,
+          "title": "Super-rafales, un phénomène sous surveillance",
+          "start": "02:50",
+          "channel": "Arte",
+          "decision": "corrected",
+          "note": "Césure de fin de ligne conservée (« Super- rafales ») ; imprimé « Super-rafales » (p. 112).",
+          "extracted_title": "Super- rafales, un phénomène sous surveillance"
+        },
+        {
+          "date": "2026-12-08",
+          "pdf_page": 118,
+          "title": "Affaire conclue, tout le monde a quelque chose à vendre",
+          "start": "16:25",
+          "channel": "France 2",
+          "decision": "corrected",
+          "note": "Ligature « ff » perdue (« Afaire ») ; imprimé « 16.25 Affaire conclue… » (p. 118).",
+          "extracted_title": "Afaire conclue, tout le monde a quelque chose à vendre"
+        },
+        {
+          "date": "2026-12-09",
+          "pdf_page": 118,
+          "title": "Affaire conclue, tout le monde a quelque chose à vendre",
+          "start": "04:10",
+          "channel": "France 2",
+          "decision": "corrected",
+          "note": "Ligature « ff » perdue (« Afaire ») ; imprimé « 4.10 Affaire conclue… » dans la nuit du mardi au mercredi (p. 118).",
+          "extracted_title": "Afaire conclue, tout le monde a quelque chose à vendre"
+        },
+        {
+          "date": "2026-12-09",
+          "pdf_page": 124,
+          "title": "Affaire conclue, tout le monde a quelque chose à vendre",
+          "start": "16:25",
+          "channel": "France 2",
+          "decision": "corrected",
+          "note": "Ligature « ff » perdue (« Afaire ») ; imprimé « 16.25 Affaire conclue… » (p. 124).",
+          "extracted_title": "Afaire conclue, tout le monde a quelque chose à vendre"
+        },
+        {
+          "date": "2026-12-09",
+          "pdf_page": 124,
+          "title": "Le souffle de la Terre",
+          "start": "11:00",
+          "channel": "France 5",
+          "decision": "corrected",
+          "note": "Ligature « ff » perdue (« soufle ») ; imprimé « 11.00 Le souffle de la Terre » (p. 124).",
+          "extracted_title": "Le soufle de la Terre"
+        },
+        {
+          "date": "2026-12-10",
+          "pdf_page": 130,
+          "title": "Affaire conclue, tout le monde a quelque chose à vendre",
+          "start": "16:25",
+          "channel": "France 2",
+          "decision": "corrected",
+          "note": "Ligature « ff » perdue (« Afaire ») ; imprimé « 16.25 Affaire conclue… » (p. 130).",
+          "extracted_title": "Afaire conclue, tout le monde a quelque chose à vendre"
+        },
+        {
+          "date": "2026-12-10",
+          "pdf_page": 131,
+          "title": "Jeff Panacloc : À la poursuite de Jean-Marc",
+          "start": "21:15",
+          "channel": "W9",
+          "decision": "corrected",
+          "note": "Ligature « ff » perdue (« Jef ») ; case de soirée imprimée « Jeff Panacloc : À la poursuite de Jean-Marc » (p. 131).",
+          "extracted_title": "Jef Panacloc : À la poursuite de Jean-Marc"
+        },
+        {
+          "date": "2026-12-11",
+          "pdf_page": 136,
+          "title": "Affaire conclue, tout le monde a quelque chose à vendre",
+          "start": "16:20",
+          "channel": "France 2",
+          "decision": "corrected",
+          "note": "Ligature « ff » perdue (« Afaire ») ; imprimé « 16.20 Affaire conclue… » (p. 136).",
+          "extracted_title": "Afaire conclue, tout le monde a quelque chose à vendre"
+        },
+        {
+          "date": "2026-12-11",
+          "pdf_page": 136,
+          "title": "Affaire conclue, tout le monde a quelque chose à vendre",
+          "start": "21:10",
+          "channel": "France 3",
+          "decision": "corrected",
+          "note": "Ligature « ff » perdue (« Afaire ») ; case de soirée France 3 imprimée « Affaire conclue, tout le monde a quelque chose à vendre » (Noël au château) (p. 136).",
+          "extracted_title": "Afaire conclue, tout le monde a quelque chose à vendre"
+        },
+        {
+          "date": "2026-12-11",
+          "pdf_page": 136,
+          "title": "Affaire conclue, tout le monde a quelque chose à vendre",
+          "start": "23:05",
+          "channel": "France 3",
+          "decision": "corrected",
+          "note": "Ligature « ff » perdue (« Afaire ») ; case de 2e partie imprimée « Affaire conclue, tout le monde a quelque chose à vendre » (Le conte de Noël) (p. 136).",
+          "extracted_title": "Afaire conclue, tout le monde a quelque chose à vendre"
+        }
+      ],
+      "discrepancies": [
+        "p. 101 (samedi 5 déc.) : les colonnes 6ter, RMC Story, T18, RMC Découverte, Novo19 et TFX sont imprimées vides (bandeau de chaîne seul, aucun programme) ; la case 21.10 de CStar est imprimée sans titre. Défaut de mise en page du magazine, pas d’extraction : les 79 lignes extraites (M6 12, LCP 20, W9 7, TMC 11, Gulli 5, L’Équipe 10, CStar 9, RMC Life 3, TF1 Séries Films 2) correspondent exactement à l’imprimé. Ces chaînes restent sans grille imprimée ce jour-là (limite consignée).",
+        "p. 121 (mardi 8 déc.) : les colonnes TCM Cinéma, Action, Téva, Série Club, 13ème Rue, TV Breizh, Comédie+, Ushuaïa TV et Polar+ sont imprimées vides ; les cases de soirée TCM Cinéma 20.50, Mezzo 20.30 et Histoire TV 20.50 portent l’heure sans titre, Planète+ « 20.55 TTT » sans titre, et le bandeau photo de soirée est imprimé sans légende. Les 65 lignes extraites (Mezzo 7, Mezzo Live 6, Histoire TV 9, Toute l’Histoire 9, Paris Première 8, Planète+ 3, RTL9 7, TV5MONDE 12, Museum 4) correspondent exactement à l’imprimé ; aucune ligne n’est ajoutée.",
+        "p. 131 (jeudi 10 déc.) : seules M6, LCP, W9 et TMC sont imprimées. Les colonnes CStar, 6ter, RMC Life, RMC Story, T18, TF1 Séries Films, RMC Découverte, Novo19 et TFX sont vides ; Gulli (21.05) et L’Équipe (21.10) n’ont qu’un bandeau horaire avec photo, sans titre ni programme de journée. Les 47 lignes extraites (M6 14, LCP 15, W9 6, TMC 12) correspondent exactement à l’imprimé ; défaut de mise en page du magazine, pas d’extraction.",
+        "p. 100, France 2, nuit du 5 au 6 déc. 4.40 : l’imprimé porte lui-même « LaCcivilisation des arbres » (coquille du magazine pour « La Civilisation des arbres », titre imprimé correctement les autres nuits) ; transcription fidèle, titre laissé tel qu’imprimé.",
+        "p. 136 : les programmes imprimés après minuit dans la nuit du vendredi 11 au samedi 12 déc. (TF1 0.40 Tirage de l’EuroMillions ; France 2 1.20 à 4.50 ; France 3 1.00 Apaches au palais Garnier à 4.45 ; France 4 0.35 à 3.45 ; France 5 1.20 à 3.10 ; Arte 1.15 Klaus Nomi à 3.55) sont datés du 12 déc., hors de la plage 5–11 déc. : non extraits par construction, ce ne sont pas des omissions.",
+        "Sous-programmes imprimés dans le corps d’une case (épisodes datés « 21.55 », « 22.40 », « 23.55 », « 0.45 »… de Face à l’histoire, Histoires courtes, Basique, le concert, Esprits criminels, New York police judiciaire) : non extraits comme lignes distinctes, conforme à la méthode (ce sont des épisodes, pas des programmes).",
+        "Titres extraits encore tronqués hors pages relues, non corrigés faute de relecture : Mezzo 6 déc. 20:30 « Hélène Grimaud, Tonhalle-Orchester Zürich, Paavo Järvi : » (p. 109) et Mezzo 9 déc. 23:00 « Chick Corea et Steve Kujala – Munich, 1984 McCoy Tyner : » (p. 127). « Tout beau, tout n9uf » (W9) est le titre réel de l’émission, imprimé ainsi.",
+        "Césures de fin de ligne conservées ailleurs dans la grille (hors pages relues) : « Karajan- Akademie », « Loups- garous », « au- delà », « Détrompez- vous », « Aimons- nous », « González- Monjas », « avant- match », « sapeurs- pompiers », « Blanche- Neige », « Résistants- collabos », « Wallonie- Bruxelles » ; corrigées par fix_broken_hyphenation. « Pierre Granier-Deferre » est l’orthographe exacte et n’est pas modifié.",
+        "Passe de correction appliquée à l’inventaire entier pour les mêmes défauts d’extraction (ligature « ff » perdue à l’extraction (Afaire, Soufleuse, Sufocation, Ofspring, efort, ofice, sifle, chaufeur, Bufet, Efect, Goufre, Jef, Jafna)) hors pages relues : 23 titres corrigés.",
+        "Créneau à deux titres Canal+ Kids 2026-12-08 20:00 (Au tableau ! / Nos mots nomades) : p. 120, colonne Canal+ Kids : « 20.00 Nos mots nomades » en fin de journée puis « 20.00 Au tableau ! Clara Luciani. » en tête de soirée, deux programmes courts imprimés au même horaire. Les deux lignes sont conservées.",
+        "Créneau à deux titres Canal+ Kids 2026-12-08 22:10 (Les Croquemoutard / L’Histoire racontée par des chaussettes) : p. 120, colonne Canal+ Kids : « 22.10 L’Histoire racontée par des chaussettes » puis « 22.10 Les Croquemoutard → 22.40 », deux programmes courts imprimés au même horaire. Les deux lignes sont conservées.",
+        "Créneau à deux titres Canal+ Kids 2026-12-10 20:00 (Kaeloo / L’Histoire racontée par des chaussettes) : p. 132, colonne Canal+ Kids : « 20.00 L’Histoire racontée par des chaussettes Série (12/26) » puis « 20.00 Kaeloo », deux lignes imprimées au même horaire. Les deux lignes sont conservées.",
+        "Créneau à deux titres LCP 2026-12-11 18:00 (Ailleurs, c’est déjà demain / Masterclass) : p. 137, colonne LCP : « 18.00 Ailleurs, c’est déjà demain » puis « 18.00 Masterclass », deux lignes imprimées au même horaire. Les deux lignes sont conservées.",
+        "Créneau à deux titres Canal+ 2026-12-11 20:00 (En aparté / Un clique par jour) : p. 138, colonne Canal+ : « 20.00 Un clique par jour Gangs of New York. » puis « 20.00 En aparté Invitée : Leïla Bekhti. », deux lignes imprimées au même horaire. Les deux lignes sont conservées.",
+        "Créneau à deux titres Canal+ Kids 2026-12-11 20:00 (La Rivière à l’envers / Pif et Hercule se mettent au vert) : p. 138, colonne Canal+ Kids : « 20.00 Pif et Hercule se mettent au vert » puis « 20.00 La Rivière à l’envers Un tsunami de sentiments. », deux programmes courts imprimés au même horaire. Les deux lignes sont conservées.",
+        "Revue d’impact : les 24 corrections touchent uniquement des titres (ligatures « ff » perdues, Téléthon tronqué ou à l’exposant déplacé, 55e Festival interceltique, deux césures) sans changer ni heure, ni chaîne, ni date ; aucune omission dans la plage de la semaine ; les six créneaux à deux titres sont de vrais doublons imprimés (programmes courts Canal+ / Canal+ Kids, LCP) et sont conservés ; les colonnes vides des pages 101, 121 et 131 sont des absences de l’imprimé, à consigner comme limites et non à combler. Pour la sélection, seuls les intitulés « L’Affaire Thomas Crown » (France 5, 11 déc. 23:40), « Le souffle de la Terre » (France 5, 9 déc.), « La Souffleuse de verre » (Arte, 5 déc.) et « Jeff Panacloc » (W9, 10 déc.) changent l’affichage d’une carte qui les citerait ; aucun conflit publié n’est affecté."
+      ],
+      "corrections_applied": {
+        "page_corrections": 24,
+        "global_corrections": 23,
+        "rows_added": 0
+      }
+    }
   },
   "updated_at": "2026-12-03T11:05:33.971Z"
 }
