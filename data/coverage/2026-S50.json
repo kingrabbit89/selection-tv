@@ -1393,5 +1393,365 @@
       }
     }
   },
-  "updated_at": "2026-12-03T11:05:33.971Z"
+  "updated_at": "2026-12-03T11:05:33.971Z",
+  "documentary_pass": {
+    "checked_at": "2026-12-03",
+    "scope": "Toutes les lignes genre_hint=Documentaire de W/import/telerama.json sur Arte, France 2, France 3, France 4, France 5, LCP, TV5MONDE, Histoire TV et Planète+ du samedi 5 au vendredi 11 décembre 2026 (≈300 lignes) ; critiques W/import/telerama-editorial.json ; guides arte.tv/fr/guide du 5 au 11/12 ; grille XML francetvpro (France 2, 3, 4, 5, semaine) ; API TV5MONDE+ (canal 6, 10 déc.) ; fraîcheur contrôlée dans data/weeks/2026-S46…S49 (aucun des titres retenus n'y figure).",
+    "sources_consulted": [],
+    "retained": [],
+    "examined_not_retained": [
+      {
+        "title": "Dans la tête de Quentin Tarantino",
+        "slots": [
+          "2026-12-08 02:00 Arte"
+        ],
+        "decision": "Non retenu : rediffusion nocturne (Arte, mar. 02:00) ; le cinéma est déjà largement représenté le mardi (L'Être aimé, Parthenope, Poulet au vinaigre)."
+      },
+      {
+        "title": "Agnieszka Holland : cinéaste sans frontières",
+        "slots": [
+          "2026-12-10 01:15 Arte"
+        ],
+        "decision": "Non retenu en carte propre : diffusion nocturne (Arte, jeu. 01:15) ; la cinéaste est déjà présente par Green Border, rendez-vous du mercredi."
+      },
+      {
+        "title": "Bon voyage camarades ! La RDA part en croisière",
+        "slots": [
+          "2026-12-11 02:30 Arte"
+        ],
+        "decision": "Non retenu : diffusion nocturne (Arte, ven. 02:30), le vendredi compte déjà deux documentaires en soirée (Jarre, La Belle Époque des bourgeois)."
+      },
+      {
+        "title": "Solidarité : le temps des crises",
+        "slots": [
+          "2026-12-09 00:20 Arte"
+        ],
+        "decision": "Non retenu : diffusion nocturne (Arte, mer. 00:20) ; quatre documentaires déjà retenus le mercredi."
+      },
+      {
+        "title": "Serial killer, autopsie d'une fascination",
+        "slots": [
+          "2026-12-11 02:45 France 4"
+        ],
+        "decision": "Non retenu : rediffusion nocturne (France 4, ven. 02:45), sans signal critique supérieur aux documentaires du vendredi."
+      },
+      {
+        "title": "Révélations, 200 ans de photographie",
+        "slots": [
+          "2026-12-06 00:40 France 5",
+          "2026-12-10 11:50 France 5"
+        ],
+        "decision": "Non retenu : créneaux de nuit et de matinée (France 5, dim. 00:40, jeu. 11:50) ; Sigourney Weaver et Pétain occupent la soirée du dimanche."
+      },
+      {
+        "title": "Jean Moulin, cet illustre méconnu",
+        "slots": [
+          "2026-12-10 20:50 Histoire TV",
+          "2026-12-11 11:25 Histoire TV"
+        ],
+        "decision": "Non retenu : Histoire TV jeu. 20:50 face à Mussolini (LCP) et Sahara vert (France 5), mieux documentés ; rediffusé vendredi matin."
+      },
+      {
+        "title": "Sarah Bernhardt à corps perdu",
+        "slots": [
+          "2026-12-10 17:00 Histoire TV"
+        ],
+        "decision": "Non retenu : diffusion d'après-midi (Histoire TV, jeu. 17:00) ; jeudi déjà pourvu en documentaires de soirée."
+      },
+      {
+        "title": "Les Soldats français du Reich",
+        "slots": [
+          "2026-12-11 00:40 Histoire TV"
+        ],
+        "decision": "Non retenu : diffusion nocturne (Histoire TV, ven. 00:40) ; la Seconde Guerre mondiale est déjà traitée par Pétain et Joseph Zobel cette semaine."
+      }
+    ],
+    "additional_proposals": [],
+    "also_noted": [],
+    "limits": [
+      "IMDb non consulté (mur anti-robot) : notes IMDb à null, identités par SensCritique, Wikidata et pages des diffuseurs.",
+      "Colonnes vides imprimées p. 101, 121 et 131 du Télérama n° 4012 : consignées comme limites, rien n'est comblé hors du PDF.",
+      "L'Affaire Françoise Claustre (Planète+, mar. 20:55) : créneau imprimé « 20.55 TTT » sans titre, absent de l'inventaire ; non retenu.",
+      "Images de Pétain, En tension et des Archives de l'ombre prises sur les pages france.tv et lcp.fr (XML francetvpro sans image)."
+    ],
+    "distribution": {
+      "daily_cards": 75,
+      "daily_distinct_works": 75,
+      "documentary_cards": 19,
+      "documentary_distinct_works": 19,
+      "note": "Au moins un documentaire par jour dans les pools quotidiens, en plus des documentaires critiqués par Télérama."
+    }
+  },
+  "editorial_reminder": {
+    "checked_at": "2026-12-03",
+    "source": "data/editorial-inputs/2026-S50/telerama-editorial.json (35 critiques relues ; Rappel éditorial : critiques du jour Télérama n° 4012 relues (35 notes, 2 avertissements p. 111), notes de grille et candidats classés par editorial-kit candidates ; fraîcheur S46–S49 contrôlée.)",
+    "decisions": [
+      {
+        "review": "/reviews/0",
+        "title": "Charlemagne",
+        "rating": "Très bien",
+        "slot": "2026-12-05 20:55 Arte",
+        "decision": "retenu : samedi-selection rang 1 (20:55 Arte)"
+      },
+      {
+        "review": "/reviews/1",
+        "title": "Romaine par moins 30",
+        "rating": "Bien",
+        "slot": "2026-12-05 21:00 France 4",
+        "decision": "retenu : samedi-selection rang 4 (21:00 France 4)"
+      },
+      {
+        "review": "/reviews/2",
+        "title": "Le Cri des gardes",
+        "rating": "Très bien",
+        "slot": "2026-12-05 21:00 Canal+ Cinéma",
+        "decision": "retenu : samedi-selection rang 2 (21:00 Canal+ Cinéma) ; rendezvous-1 rang 3 (21:00 Canal+ Cinéma)"
+      },
+      {
+        "review": "/reviews/3",
+        "title": "Kirikou et la sorcière",
+        "rating": "Bravo",
+        "slot": "2026-12-05 19:45 France 4",
+        "decision": "retenu : samedi-selection rang 3 (19:45 France 4) ; rendezvous-1 rang 4 (19:45 France 4)"
+      },
+      {
+        "review": "/reviews/4",
+        "title": "Seconde Chance",
+        "rating": "Bien",
+        "slot": "2026-12-05 21:00 LCP-Public Sénat",
+        "decision": "retenu : samedi-selection rang 5 (21:00 LCP)"
+      },
+      {
+        "review": "/reviews/5",
+        "title": "En tension",
+        "rating": "Bien",
+        "slot": "2026-12-06 20:45 France 5",
+        "decision": "retenu : dimanche-selection rang 5 (20:45 France 5)"
+      },
+      {
+        "review": "/reviews/6",
+        "title": "En fanfare",
+        "rating": "Très bien",
+        "slot": "2026-12-06 21:10 France 2",
+        "decision": "retenu : dimanche-selection rang 1 (21:10 France 2) ; rendezvous-1 rang 6 (21:10 France 2)"
+      },
+      {
+        "review": "/reviews/7",
+        "title": "Terminator",
+        "rating": "Bien",
+        "slot": "2026-12-06 23:20 Arte",
+        "decision": "retenu : dimanche-selection rang 4 (23:20 Arte)"
+      },
+      {
+        "review": "/reviews/8",
+        "title": "Face à l’histoire : le fantôme de Philippe Pétain",
+        "rating": "Très bien",
+        "slot": "2026-12-06 21:10 France 5",
+        "decision": "retenu : dimanche-selection rang 2 (21:10 France 5) ; rendezvous-2 rang 4 (21:10 France 5)"
+      },
+      {
+        "review": "/reviews/9",
+        "title": "Avatar : La voie de l’eau",
+        "rating": "Bien",
+        "slot": "2026-12-06 21:10 TF1",
+        "decision": "retenu : dimanche-selection rang 3 (21:10 TF1)"
+      },
+      {
+        "review": "/reviews/10",
+        "title": "Inception",
+        "rating": "Bof",
+        "slot": "2026-12-06 21:00 Arte",
+        "decision": "Non retenu : critique « Bof » de Télérama pour Inception ; pas au niveau de la sélection."
+      },
+      {
+        "review": "/reviews/11",
+        "title": "Joseph Zobel",
+        "rating": "Bien",
+        "slot": "2026-12-08 00:30 France 3",
+        "decision": "retenu : mardi-selection rang 6 (00:30 France 3)"
+      },
+      {
+        "review": "/reviews/12",
+        "title": "ABBA, les coulisses derrière la légende",
+        "rating": "Bien",
+        "slot": "2026-12-07 21:00 France 4",
+        "decision": "retenu : lundi-selection rang 4 (21:00 France 4)"
+      },
+      {
+        "review": "/reviews/13",
+        "title": "Le Choix des armes",
+        "rating": "Bien",
+        "slot": "2026-12-07 20:55 Arte",
+        "decision": "retenu : lundi-selection rang 2 (20:55 Arte)"
+      },
+      {
+        "review": "/reviews/14",
+        "title": "Hunger Games",
+        "rating": "Bien",
+        "slot": "2026-12-08 00:05 TMC",
+        "decision": "Non retenu : Hunger Games (premier film de la saga) diffusé à 00:05 sur TMC, horaire tardif pour un film très souvent rediffusé ; la saga est déjà présente au radar popularité avec son nouveau préquel."
+      },
+      {
+        "review": "/reviews/15",
+        "title": "007 Spectre",
+        "rating": "Très bien",
+        "slot": "2026-12-07 21:10 France 3",
+        "decision": "retenu : lundi-selection rang 1 (21:10 France 3)"
+      },
+      {
+        "review": "/reviews/16",
+        "title": "Femmes, sexisme et politique",
+        "rating": "Bien",
+        "slot": "2026-12-07 21:00 T18",
+        "decision": "Non retenu : Femmes, sexisme et politique (T18) sans fiche d'identité ni visuel exploitable (année non établie) ; impossible de bâtir une carte vérifiée."
+      },
+      {
+        "review": "/reviews/17",
+        "title": "Nous réconcilier ?",
+        "rating": "Très bien",
+        "slot": "2026-12-08 21:05 France 5",
+        "decision": "retenu : mardi-selection rang 2 (21:05 France 5) ; rendezvous-2 rang 5 (21:05 France 5)"
+      },
+      {
+        "review": "/reviews/18",
+        "title": "Le Business du bien : la face cachée de la charité",
+        "rating": "Bien",
+        "slot": "2026-12-08 22:30 Arte",
+        "decision": "retenu : mardi-selection rang 5 (22:30 Arte)"
+      },
+      {
+        "review": "/reviews/19",
+        "title": "Fentanyl, la drogue qui menace le monde",
+        "rating": "Bien",
+        "slot": "2026-12-08 20:55 Arte",
+        "decision": "retenu : mardi-selection rang 4 (20:55 Arte)"
+      },
+      {
+        "review": "/reviews/20",
+        "title": "Alex Vizorek : Ad vitam",
+        "rating": "Bravo",
+        "slot": "2026-12-08 21:00 France 4",
+        "decision": "retenu : mardi-selection rang 3 (21:00 France 4)"
+      },
+      {
+        "review": "/reviews/21",
+        "title": "L’Affaire Françoise Claustre",
+        "rating": "Très bien",
+        "slot": "2026-12-08 20:55 Planète+",
+        "decision": "Non retenu : le créneau Planète+ du mardi 20:55 est imprimé « 20.55 TTT » sans titre dans la grille p. 121 et absent de l'inventaire ; la diffusion ne peut pas être prouvée par la grille."
+      },
+      {
+        "review": "/reviews/22",
+        "title": "L’Être aimé",
+        "rating": "Bravo",
+        "slot": "2026-12-08 21:10 Canal+",
+        "decision": "retenu : mardi-selection rang 1 (21:10 Canal+) ; rendezvous-1 rang 1 (21:10 Canal+)"
+      },
+      {
+        "review": "/reviews/23",
+        "title": "Green Border",
+        "rating": "Très bien",
+        "slot": "2026-12-09 22:50 Arte",
+        "decision": "retenu : mercredi-selection rang 1 (22:50 Arte) ; rendezvous-1 rang 5 (22:50 Arte)"
+      },
+      {
+        "review": "/reviews/24",
+        "title": "Les docs de La grande librairie",
+        "rating": "Très bien",
+        "slot": "2026-12-09 21:05 France 5",
+        "decision": "retenu : mercredi-selection rang 3 (21:05 France 5), sous le titre « Les Docs de La Grande Librairie : Victor Hugo »"
+      },
+      {
+        "review": "/reviews/25",
+        "title": "Le Goût des autres",
+        "rating": "Très bien",
+        "slot": "2026-12-09 20:55 Arte",
+        "decision": "retenu : mercredi-selection rang 2 (20:55 Arte) ; rendezvous-2 rang 6 (20:55 Arte)"
+      },
+      {
+        "review": "/reviews/26",
+        "title": "Rideau de fer, l’occupation soviétique",
+        "rating": "Très bien",
+        "slot": "2026-12-09 20:50 Histoire TV",
+        "decision": "retenu : mercredi-selection rang 4 (20:50 Histoire TV)"
+      },
+      {
+        "review": "/reviews/27",
+        "title": "The Plague",
+        "rating": "Bien",
+        "slot": "2026-12-09 20:50 Ciné+ Festival",
+        "decision": "retenu : mercredi-selection rang 5 (20:50 Ciné+ Festival) ; rendezvous-1 rang 9 (20:50 Ciné+ Festival)"
+      },
+      {
+        "review": "/reviews/28",
+        "title": "Mussolini, le premier fasciste",
+        "rating": "Très bien",
+        "slot": "2026-12-10 20:40 LCP-AN",
+        "decision": "retenu : jeudi-selection rang 4 (20:40 LCP)"
+      },
+      {
+        "review": "/reviews/29",
+        "title": "Mix Tape",
+        "rating": "Très bien",
+        "slot": "2026-12-10 20:55 Arte",
+        "decision": "retenu : jeudi-selection rang 3 (20:55 Arte)"
+      },
+      {
+        "review": "/reviews/30",
+        "title": "Jean-Paul Goude : un artiste hors cadre",
+        "rating": "Bien",
+        "slot": "2026-12-10 23:00 Arte",
+        "decision": "retenu : jeudi-selection rang 5 (23:00 Arte)"
+      },
+      {
+        "review": "/reviews/31",
+        "title": "Les Désaxés",
+        "rating": "Bravo",
+        "slot": "2026-12-10 22:10 TCM Cinéma",
+        "decision": "retenu : jeudi-selection rang 1 (22:10 TCM Cinéma) ; rendezvous-1 rang 2 (22:10 TCM Cinéma)"
+      },
+      {
+        "review": "/reviews/32",
+        "title": "Les Dimanches",
+        "rating": "Très bien",
+        "slot": "2026-12-10 21:00 Canal+ Cinéma",
+        "decision": "retenu : jeudi-selection rang 2 (21:00 Canal+ Cinéma) ; rendezvous-2 rang 3 (21:00 Canal+ Cinéma)"
+      },
+      {
+        "review": "/reviews/33",
+        "title": "La Belle Époque des bourgeois !",
+        "rating": "Bien",
+        "slot": "2026-12-11 22:35 France 5",
+        "decision": "retenu : vendredi-selection rang 5 (22:35 France 5)"
+      },
+      {
+        "review": "/reviews/34",
+        "title": "En tongs au pied de l’Himalaya",
+        "rating": "Bien",
+        "slot": "2026-12-11 21:25 TMC",
+        "decision": "retenu : vendredi-selection rang 6 (21:25 TMC)"
+      },
+      {
+        "review": "/reviews/35",
+        "title": "125, rue Montmartre",
+        "rating": "Bien",
+        "slot": "2026-12-11 21:05 France 5",
+        "decision": "retenu : vendredi-selection rang 2 (21:05 France 5) ; rendezvous-2 rang 7 (21:05 France 5)"
+      },
+      {
+        "review": "/reviews/36",
+        "title": "Radioactive",
+        "rating": "Bien",
+        "slot": "2026-12-11 20:55 Arte",
+        "decision": "retenu : vendredi-selection rang 1 (20:55 Arte)"
+      },
+      {
+        "review": "/reviews/37",
+        "title": "Jean-Michel Jarre : Révolution(s)",
+        "rating": "Bien",
+        "slot": "2026-12-11 22:45 Arte",
+        "decision": "retenu : vendredi-selection rang 4 (22:45 Arte)"
+      }
+    ]
+  }
 }
