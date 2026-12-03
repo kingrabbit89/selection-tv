@@ -382,7 +382,7 @@
     }
   ],
   "independent_crosscheck_complete": false,
-  "full_week_reaudit_completed": false,
+  "full_week_reaudit_completed": true,
   "grid_inventory": {
     "source_ref": "sha256:a710093f85a7113a72fdee79fe57258fc5954ee20d9d7cd803fb7a129a8007cc",
     "source_path": "data/editorial-inputs/2026-S50/telerama.json",
@@ -704,7 +704,8 @@
       "Écart habituel de plus de 4 h 00 entre deux horaires imprimés d’une journée (heures non imprimées ou longs blocs) : Ciné+ Family (15 h 10), Planète+ (14 h 40), Ciné+ Emotion (13 h 40), Action (13 h 30), Ciné+ Frisson (13 h 30), Canal+ Grand Écran (12 h 30), Toute l’Histoire (12 h 00), Canal+ Box Office (11 h 25), Canal+ Kids (11 h 00), Ushuaïa TV (10 h 55), Canal+ Docs (10 h 50), Polar+ (10 h 20), RTL9 (9 h 50), T18 (8 h 30), Canal+ Cinéma (8 h 20), Canal+ (6 h 40), Mezzo (6 h 35), W9 (6 h 20), France 4 (6 h 05), Paris Première (6 h 05), Ciné+ Classic (5 h 50), Ciné+ OCS (5 h 50), RMC Découverte (5 h 45), Gulli (5 h 25), CStar (5 h 20), Série Club (5 h 15), Ciné+ Festival (5 h 10), 6ter (4 h 55), RMC Life (4 h 35), France 5 (4 h 15), TMC (4 h 15), TF1 (4 h 10), Histoire TV (4 h 05).",
       "Aucune ligne 00:00–05:59 imprimée : 6ter, RMC Life, TF1 Séries Films, TFX, TV Breizh, W9.",
       "Le magazine n’imprime pas toutes les heures : aucune chaîne n’est relevée comme complète. Les heures non imprimées (films de nuit ou du matin des chaînes cinéma notamment) ne sont pas relevées ; les compléter par l’import Web ordinaire seulement si une piste l’exige.",
-      "La nuit 00:00–05:59 du premier samedi est imprimée dans le numéro précédent."
+      "La nuit 00:00–05:59 du premier samedi est imprimée dans le numéro précédent.",
+      "Colonnes imprimées vides dans le Télérama n° 4012 (bandeau de chaîne seul, vérifié à l’image) : samedi 5 déc. p. 101 (6ter, RMC Story, T18, RMC Découverte, Novo19, TFX), mardi 8 déc. p. 121 (TCM Cinéma, Action, Téva, Série Club, 13e Rue, TV Breizh, Comédie+, Ushuaïa TV, Polar+), jeudi 10 déc. p. 131 (CStar, 6ter, RMC Life, RMC Story, T18, TF1 Séries Films, RMC Découverte, Novo19, TFX, Gulli, L’Équipe) ; ces chaînes sont consignées lues avec 0 ligne pour ces jours, sans relevé de substitution."
     ],
     "transcription_review": {
       "reviewed_at": "2026-12-03T11:15:12.000Z",
@@ -1753,5 +1754,7 @@
         "decision": "retenu : vendredi-selection rang 4 (22:45 Arte)"
       }
     ]
-  }
+  },
+  "full_week_reaudit_basis": "Attesté le 03/12/2026 après la revue réelle : inventaire tiré de la grille imprimée du Télérama n° 4012 (mode telerama-grid-authority, 28 pages, 3 351 lignes, 51 chaînes). Revue de transcription de 10 pages entières relues à l’image (1 198 lignes comparées), 24 corrections (titres, ligatures « ff », césures) ; créneaux à deux titres conservés tels qu’imprimés ; colonnes vides des p. 101, 121 et 131 consignées à 0 ligne ; revue d’impact : Thomas Crown (titre mal extrait « Afaire ») repéré comme déjà publié en S49 et remplacé ; passe documentaire dédiée et rappel éditorial des 38 critiques. Les heures non imprimées restent des limites consignées.",
+  "independent_crosscheck_note": "Indépendance non établie : la grille du PDF fourni fait autorité sur son périmètre par décision de l’utilisateur ; aucun second guide n’a été comparé ligne à ligne."
 }
