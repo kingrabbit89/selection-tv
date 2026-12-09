@@ -397,7 +397,7 @@
     }
   ],
   "independent_crosscheck_complete": false,
-  "full_week_reaudit_completed": false,
+  "full_week_reaudit_completed": true,
   "grid_inventory": {
     "source_ref": "sha256:4690d737a03e0581fa180e647c71b1a949ef2568835129f5f175fc5723400f85",
     "source_path": "data/editorial-inputs/2026-S51/telerama.json",
@@ -1548,5 +1548,340 @@
       }
     }
   },
-  "updated_at": "2026-12-09T23:00:57.853Z"
+  "updated_at": "2026-12-09T23:00:57.853Z",
+  "documentary_pass": {
+    "checked_at": "2026-12-10",
+    "scope": "Toutes les lignes genre_hint=Documentaire de W/import/telerama.json sur Arte, France 2, France 3, France 4, France 5, LCP, TV5MONDE, Histoire TV, Toute l'Histoire, Planète+, Ushuaïa TV et Ciné+ Classic du samedi 12 au vendredi 18 décembre 2026 (environ 430 lignes, soirées et journées) ; les 34 critiques de W/import/telerama-editorial.json ; les notes de grille de W/grid-ratings.json ; le texte imprimé des pages de grille (notes « 6 » et encadrés) ; guides arte.tv/fr/guide du 20261212 au 20261218 ; grille XML francetvpro (France 2, 3, 4, 5) ; pages LCP et communiqués France Télévisions. Fraîcheur contrôlée en texte intégral normalisé dans data/weeks/2026-S47…S50 (aucun des dix titres retenus n'y figure, hors homonymies signalées).",
+    "sources_consulted": [],
+    "retained": [
+      {
+        "title": "Enquête au cœur de la jungle colombienne : Le secret des hommes-jaguars",
+        "placements": [
+          "samedi-selection rang 14 (20:55 Arte)"
+        ]
+      },
+      {
+        "title": "Dans l'ombre d'Hitchcock : Alma et Hitch",
+        "placements": [
+          "dimanche-selection rang 14 (20:05 Arte)"
+        ]
+      },
+      {
+        "title": "Sean Connery vs James Bond",
+        "placements": [
+          "dimanche-selection rang 15 (23:05 Arte)"
+        ]
+      },
+      {
+        "title": "« L'Honneur perdu de Katharina Blum » ou l'impact des médias",
+        "placements": [
+          "mardi-selection rang 12 (00:10 Arte)"
+        ]
+      },
+      {
+        "title": "Indochine, une révolution musicale",
+        "placements": [
+          "lundi-selection rang 14 (21:00 France 4)"
+        ]
+      },
+      {
+        "title": "Tautavel : vivre en Europe avant Néandertal",
+        "placements": [
+          "dimanche-selection rang 16 (20:50 Ushuaïa TV)"
+        ]
+      },
+      {
+        "title": "GAL, au nom de la raison d’État",
+        "placements": [
+          "jeudi-selection rang 14 (21:10 LCP)"
+        ]
+      },
+      {
+        "title": "Marcello Mastroianni, irrésistiblement libre",
+        "placements": [
+          "vendredi-selection rang 16 (22:40 France 5)"
+        ]
+      }
+    ],
+    "examined_not_retained": [
+      {
+        "title": "Cordes vitales : Voyage sonore avec Abel Selaocoe",
+        "slots": [
+          "2026-12-14 00:05 Arte"
+        ],
+        "decision": "Non retenu en carte : diffusion nocturne (Arte, nuit de dimanche à lundi, 00:05), sans fiche notée ni critique ; le dimanche compte déjà six documentaires."
+      },
+      {
+        "title": "Iran : Rage contre le régime",
+        "slots": [
+          "2026-12-16 01:50 Arte"
+        ],
+        "decision": "Non retenu en carte : diffusion nocturne (Arte, nuit de mardi à mercredi, 01:50) ; l'Iran est déjà traité le mardi par L'Iran raconté par ses femmes."
+      }
+    ],
+    "additional_proposals": [],
+    "also_noted": [],
+    "limits": [
+      "IMDb non consulté : toutes les notes IMDb sont à null (fiches repérées en recherche pour Connery, Indochine et Mastroianni, non lues).",
+      "SensCritique : notes lues le 10 décembre 2026 à 00 h 01 ; seules Alma et Hitch (7,1) et Sean Connery vs James Bond (7,0) ont une moyenne affichée ; quatre fiches exactes sans moyenne, quatre œuvres sans fiche.",
+      "Aucune des dix œuvres retenues n'a de critique du jour Télérama ni de note de grille (T) ; les jugements Télérama disponibles sont les notes de grille imprimées (Connery, Indochine, Mastroianni) et l'encadré Tautavel, cités dans version_note faute d'URL.",
+      "Grille TV5MONDE (API programs-grid) non consultée : les documentaires TV5MONDE imprimés sont des créneaux de nuit écartés.",
+      "Images : ARTE en api-cdn sans paramètre (HTTP 200), France Télévisions en webp francetvpro (HTTP 200), LCP (HTTP 200), SensCritique pour Tautavel (HTTP 200).",
+      "Le PDF Télérama n'est pas dans le dossier de travail : le texte imprimé a été relu dans l'extraction W/tmp-RUBRAD/pdf.txt.",
+      "Colonnes vides imprimées p. 101 (samedi) et p. 111 (lundi) du Télérama n° 4013 : consignées comme limites, rien n'est comblé hors du PDF."
+    ],
+    "distribution": {
+      "daily_cards": 99,
+      "daily_distinct_works": 99,
+      "documentary_cards": 22,
+      "documentary_distinct_works": 22,
+      "note": "Au moins un documentaire par jour dans les pools quotidiens (21 documentaires au total), en plus des documentaires critiqués par Télérama."
+    }
+  },
+  "editorial_reminder": {
+    "checked_at": "2026-12-10",
+    "source": "data/editorial-inputs/2026-S51/telerama-editorial.json (34 critiques relues ; Rappel éditorial : critiques du jour Télérama n° 4013 relues (34 critiques importées, L'Ascension sans texte imprimé non importée, coquille « LUNDI 4 » corrigée par le correctif kingrabbit89/selection-tv#127), notes de grille et candidats classés par editorial-kit candidates ; fraîcheur S47-S50 contrôlée en texte intégral.)",
+    "decisions": [
+      {
+        "review": "/reviews/0",
+        "title": "Sapiens et le pouvoir des histoires",
+        "rating": "Bof",
+        "slot": "2026-12-12 22:25 Arte",
+        "decision": "Non retenu : critique « Bof » de Télérama (« dissertation scolaire »), pas au niveau de la sélection."
+      },
+      {
+        "review": "/reviews/1",
+        "title": "Fumer fait tousser",
+        "rating": "Très bien",
+        "slot": "2026-12-12 21:00 France 4",
+        "decision": "retenu : samedi-selection rang 2 (21:00 France 4)"
+      },
+      {
+        "review": "/reviews/2",
+        "title": "Monsieur 027",
+        "rating": "Bravo",
+        "slot": "2026-12-12 19:50 Ciné+ Classic",
+        "decision": "retenu : samedi-selection rang 1 (19:50 Ciné+ Classic) ; rendezvous-1 rang 3 (19:50 Ciné+ Classic)"
+      },
+      {
+        "review": "/reviews/3",
+        "title": "Groland, un dernier conseil",
+        "rating": "Bien",
+        "slot": "2026-12-12 21:10 Canal+",
+        "decision": "retenu : samedi-selection rang 13 (21:10 Canal+)"
+      },
+      {
+        "review": "/reviews/4",
+        "title": "Moi, Elisabetta Sirani, peintre baroque",
+        "rating": "Bien",
+        "slot": "2026-12-13 17:45 Arte",
+        "decision": "retenu : dimanche-selection rang 6 (17:45 Arte)"
+      },
+      {
+        "review": "/reviews/5",
+        "title": "Somport, le tunnel de la discorde",
+        "rating": "Bien",
+        "slot": "2026-12-13 22:40 France 5",
+        "decision": "retenu : dimanche-selection rang 7 (22:40 France 5)"
+      },
+      {
+        "review": "/reviews/6",
+        "title": "Élysée-Matignon, pour le meilleur et pour le pire",
+        "rating": "Très bien",
+        "slot": "2026-12-13 21:05 France 5",
+        "decision": "retenu : dimanche-selection rang 1 (21:05 France 5)"
+      },
+      {
+        "review": "/reviews/7",
+        "title": "Pour l’éternité",
+        "rating": "Bien",
+        "slot": "2026-12-13 21:00 Canal+ Cinéma",
+        "decision": "retenu : dimanche-selection rang 3 (21:00 Canal+ Cinéma)"
+      },
+      {
+        "review": "/reviews/8",
+        "title": "The Wolfman : sur la piste du tueur de Caroline Dickinson",
+        "rating": "Très bien",
+        "slot": "2026-12-13 21:00 Planète+ Crime",
+        "decision": "Non retenu : Planète+ Crime n'est pas imprimée dans la grille relue du Télérama n° 4013 ; la diffusion du dimanche 21:00 ne peut pas être prouvée par la grille."
+      },
+      {
+        "review": "/reviews/9",
+        "title": "Moitessier, l’homme qui refusa la gloire",
+        "rating": "Très bien",
+        "slot": "2026-12-14 23:45 France 3",
+        "decision": "retenu : lundi-selection rang 3 (23:45 France 3) ; rendezvous-2 rang 9 (23:45 France 3)"
+      },
+      {
+        "review": "/reviews/10",
+        "title": "Le Retour du projectionniste",
+        "rating": "Très bien",
+        "slot": "2026-12-15 01:00 Arte",
+        "decision": "retenu : mardi-selection rang 4 (01:00 Arte)"
+      },
+      {
+        "review": "/reviews/11",
+        "title": "Le Vieil Homme et l’Enfant",
+        "rating": "Très bien",
+        "slot": "2026-12-14 20:55 Arte",
+        "decision": "retenu : lundi-selection rang 1 (20:55 Arte)"
+      },
+      {
+        "review": "/reviews/12",
+        "title": "Bancs publics (Versailles rive droite)",
+        "rating": "Bravo",
+        "slot": "2026-12-14 21:05 TV5MONDE",
+        "decision": "retenu : lundi-selection rang 2 (21:05 TV5MONDE) ; rendezvous-2 rang 5 (21:05 TV5MONDE)"
+      },
+      {
+        "review": "/reviews/13",
+        "title": "Les Aventuriers de l’Égypte antique",
+        "rating": "Bof",
+        "slot": "2026-12-14 21:05 France 5",
+        "decision": "Non retenu : critique « Bof » de Télérama pour cette série documentaire grand public."
+      },
+      {
+        "review": "/reviews/14",
+        "title": "La Nuit des clowns",
+        "rating": "Bof",
+        "slot": "2026-12-14 20:50 Ciné+ Frisson",
+        "decision": "Non retenu : critique « Bof » de Télérama pour ce film d'horreur."
+      },
+      {
+        "review": "/reviews/15",
+        "title": "La Basket : histoire secrètes d’un objet culte",
+        "rating": "Bien",
+        "slot": "2026-12-15 21:05 France 5",
+        "decision": "retenu : mardi-selection rang 11 (21:05 France 5), sous le titre « La Basket : Histoires secrètes d’un objet culte »"
+      },
+      {
+        "review": "/reviews/16",
+        "title": "L’Iran raconté par ses femmes",
+        "rating": "Très bien",
+        "slot": "2026-12-15 20:55 Arte",
+        "decision": "retenu : mardi-selection rang 2 (20:55 Arte)"
+      },
+      {
+        "review": "/reviews/17",
+        "title": "Do You Love Me",
+        "rating": "Bien",
+        "slot": "2026-12-16 00:35 Arte",
+        "decision": "retenu : mercredi-selection rang 4 (00:35 Arte)"
+      },
+      {
+        "review": "/reviews/18",
+        "title": "Bouchra",
+        "rating": "Très bien",
+        "slot": "2026-12-15 22:30 Ciné+ Festival",
+        "decision": "retenu : mardi-selection rang 3 (22:30 Ciné+ Festival) ; rendezvous-2 rang 7 (22:30 Ciné+ Festival)"
+      },
+      {
+        "review": "/reviews/19",
+        "title": "Non ma fille, tu n’iras pas danser",
+        "rating": "Bravo",
+        "slot": "2026-12-15 21:00 France 4",
+        "decision": "retenu : mardi-selection rang 1 (21:00 France 4) ; rendezvous-2 rang 6 (21:00 France 4)"
+      },
+      {
+        "review": "/reviews/20",
+        "title": "L’Empire des sens, une histoire d’amour et de mort au Japon",
+        "rating": "Bien",
+        "slot": "2026-12-16 22:35 Arte",
+        "decision": "retenu : mercredi-selection rang 2 (22:35 Arte) ; rendezvous-1 rang 7 (22:35 Arte)"
+      },
+      {
+        "review": "/reviews/21",
+        "title": "Exception culturelle, la bataille qui a sauvé le cinéma français",
+        "rating": "Bien",
+        "slot": "2026-12-17 00:40 LCP-Assemblée nationale",
+        "decision": "retenu : jeudi-selection rang 5 (00:40 LCP)"
+      },
+      {
+        "review": "/reviews/22",
+        "title": "Y aura-t-il de la neige à Noël ?",
+        "rating": "Bravo",
+        "slot": "2026-12-16 20:50 Ciné+ Festival",
+        "decision": "retenu : mercredi-selection rang 1 (20:50 Ciné+ Festival) ; rendezvous-1 rang 10 (20:50 Ciné+ Festival)"
+      },
+      {
+        "review": "/reviews/23",
+        "title": "Le Songe d’une nuit d’été",
+        "rating": "Bravo",
+        "slot": "2026-12-16 20:30 Mezzo",
+        "decision": "Non retenu en carte : captation de ballet sur Mezzo sans fiche d'identité exacte (SensCritique, IMDb) ni visuel vérifiable, et critique tronquée et non signée à l'impression (p. 121)."
+      },
+      {
+        "review": "/reviews/24",
+        "title": "Cash investigation",
+        "rating": "Très bien",
+        "slot": "2026-12-17 21:10 France 2",
+        "decision": "Non retenu : magazine d'investigation récurrent (France 2), hors du périmètre des œuvres de la sélection."
+      },
+      {
+        "review": "/reviews/25",
+        "title": "Cesaria Evora : la diva aux pieds nus",
+        "rating": "Bien",
+        "slot": "2026-12-17 23:00 Arte",
+        "decision": "retenu : jeudi-selection rang 4 (23:00 Arte)"
+      },
+      {
+        "review": "/reviews/26",
+        "title": "Incendies",
+        "rating": "Très bien",
+        "slot": "2026-12-17 21:00 France 4",
+        "decision": "retenu : jeudi-selection rang 1 (21:00 France 4) ; rendezvous-1 rang 4 (21:00 France 4)"
+      },
+      {
+        "review": "/reviews/27",
+        "title": "Sur la trace des Indiens des Caraïbes",
+        "rating": "Bien",
+        "slot": "2026-12-17 21:10 France 5",
+        "decision": "retenu : jeudi-selection rang 3 (21:10 France 5)"
+      },
+      {
+        "review": "/reviews/28",
+        "title": "Dites-lui que je l’aime",
+        "rating": "Très bien",
+        "slot": "2026-12-17 21:00 Canal+ Cinéma",
+        "decision": "retenu : jeudi-selection rang 2 (21:00 Canal+ Cinéma) ; rendezvous-2 rang 8 (21:00 Canal+ Cinéma)"
+      },
+      {
+        "review": "/reviews/29",
+        "title": "Alexandre le Bienheureux",
+        "rating": "Très bien",
+        "slot": "2026-12-18 21:05 France 5",
+        "decision": "retenu : vendredi-selection rang 1 (21:05 France 5) ; rendezvous-2 rang 10 (21:05 France 5)"
+      },
+      {
+        "review": "/reviews/30",
+        "title": "La tempête se lève",
+        "rating": "Très bien",
+        "slot": "2026-12-18 20:55 Arte",
+        "decision": "retenu : vendredi-selection rang 3 (20:55 Arte) ; rendezvous-1 rang 6 (20:55 Arte)"
+      },
+      {
+        "review": "/reviews/31",
+        "title": "Les Glucksmann, une histoire de famille",
+        "rating": "Très bien",
+        "slot": "2026-12-18 18:30 LCP-Public Sénat",
+        "decision": "retenu : vendredi-selection rang 4 (18:30 LCP)"
+      },
+      {
+        "review": "/reviews/32",
+        "title": "Minuscule : La vallée des fourmis perdues",
+        "rating": "Bravo",
+        "slot": "2026-12-18 22:45 Gulli",
+        "decision": "retenu : vendredi-selection rang 2 (22:45 Gulli)"
+      },
+      {
+        "review": "/reviews/33",
+        "title": "Cendrillon",
+        "rating": "Très bien",
+        "slot": "2026-12-18 21:00 France 4",
+        "decision": "retenu : vendredi-selection rang 12 (21:00 France 4)"
+      }
+    ]
+  },
+  "full_week_reaudit_basis": "Attesté le 10/12/2026 après la revue réelle : inventaire tiré de la grille imprimée du Télérama n° 4013 (mode telerama-grid-authority, 28 pages, 3 322 lignes, 51 chaînes). Revue de transcription de 11 pages entières relues à l’image (1 347 lignes comparées, dont les 7 pages TNT), 33 corrections ligne à ligne et 9 corrections par règles (ligatures « ff », césures), 2 omissions ajoutées (The Brutalist sur Ciné+ OCS, Mezzo Live le 17) ; créneaux à deux titres conservés tels qu’imprimés ; colonnes vides des p. 101 et 111 consignées à 0 ligne ; revue d’impact : The Brutalist, choix de Télérama perdu à l’extraction, ajouté au vendredi ; deux titres du mardi retirés pour fraîcheur ; passe documentaire dédiée et rappel éditorial des 34 critiques. Les heures non imprimées restent des limites consignées.",
+  "independent_crosscheck_note": "Indépendance non établie : la grille du PDF fourni fait autorité sur son périmètre par décision de l’utilisateur ; aucun second guide n’a été comparé ligne à ligne."
 }
