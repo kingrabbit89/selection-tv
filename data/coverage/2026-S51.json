@@ -404,7 +404,7 @@
     "extraction_scope": "all-programmes",
     "parser": "telerama_six_column_graphik_v1",
     "grid_pages": 28,
-    "rows": 3320,
+    "rows": 3322,
     "imported_at": "2026-12-09T23:00:57.853Z",
     "printed_scope": {
       "13e Rue": {
@@ -722,7 +722,831 @@
       "La nuit 00:00–05:59 du premier samedi est imprimée dans le numéro précédent.",
       "Colonnes imprimées vides dans le Télérama n° 4013 (bandeau de chaîne seul, vérifié à l’image) : samedi 12 déc. p. 101 (TCM Cinéma, Action, Téva, Série Club, 13e Rue, TV Breizh, Comédie+, Ushuaïa TV, Polar+), lundi 14 déc. p. 111 (6ter, T18, RMC Découverte, Novo19, TFX) ; ces chaînes sont consignées lues avec 0 ligne pour ces jours, sans relevé de substitution."
     ],
-    "transcription_review": null
+    "transcription_review": {
+      "reviewed_at": "2026-12-09T23:10:43.000Z",
+      "method": "Relecture visuelle intégrale des 7 pages TNT du PDF Télérama n° 4013 (une par jour, samedi 12 → vendredi 18 déc. 2026) : pages 98, 104, 110, 116, 122, 128 et 134, rendues avec pypdfium2 à l’échelle 3 puis découpées en quatre quarts lus à l’écran (outil de lecture d’images). Pour chaque page, comparaison ligne à ligne et comptage par colonne de toutes les lignes extraites TF1, France 2, France 3, France 4, France 5 et Arte (journée, cases de soirée 1re et 2e partie, nuit) avec l’imprimé : titre, heure, chaîne et date (bascule après minuit). 991 lignes extraites comparées sur ces 7 pages, nombre de lignes par colonne identique à l’imprimé partout, aucune ligne imprimée absente dans la plage de la semaine. Relecture intégrale complémentaire, de la même façon (échelle 3, quatre quarts), de la p. 101 (« AUTRES CHAÎNES », samedi, page à faible nombre de lignes : 64), de la p. 111 (M6/LCP/W9…, lundi, 90 lignes) et de la p. 136 (« BOUQUET CANAL+ / CHAÎNES CINÉMA », vendredi, 101 lignes), puis de la p. 131 (« AUTRES CHAÎNES », jeudi, 101 lignes) rendue à l’échelle 2 en pleine page avec recadrages à l’échelle 4 sur Mezzo Live et Museum : 356 lignes comparées, deux omissions trouvées (p. 136 OCS 20.50 « The Brutalist », p. 131 Mezzo Live 21.00). Au total 1 347 lignes extraites comparées sur 11 pages entières. Relecture ciblée des six créneaux à deux titres (p. 104, 118, 130, 136, recadrages échelle 3). Recherche systématique dans les 3 320 titres extraits des ligatures « ff », « ffi », « fi », « fl » perdues, des exposants perdus (titres finissant par un article ou une préposition), des titres tronqués et des césures « mot- suite » ; au moins une occurrence de chaque mot fautif a été vérifiée sur un recadrage de la page (planches de 6, 9 et 15 vignettes à l’échelle 3) : les ligatures « fi » et « fl » sont intactes, seules les « ff »/« ffi » sont perdues. Contrôle complémentaire des pages non relues : toutes les heures imprimées de la couche texte (p. 99, 100, 105–107, 112, 113, 117–119, 123–125, 129, 130, 135, 137) ont été rapprochées des lignes extraites ou rejetées par position ; tous les bandeaux de soirée ont une ligne, les heures restantes sont des fins de case (« → 2.05 »), des épisodes internes à une case ou des nuits du 19 déc. hors numéro. 33 titres corrigés ligne à ligne (18 sur les pages relues entières, 15 par lecture ciblée sur les p. 105, 107, 112, 117, 118, 119, 123, 125, 129 et 130), 2 lignes ajoutées.",
+      "pages_reread": [
+        98,
+        104,
+        110,
+        116,
+        122,
+        128,
+        134,
+        101,
+        111,
+        136,
+        131
+      ],
+      "sampled_rows": [
+        {
+          "date": "2026-12-13",
+          "pdf_page": 98,
+          "title": "Affaires sensibles",
+          "start": "03:15",
+          "channel": "France 2",
+          "decision": "corrected",
+          "note": "Ligature « ff » perdue (« Afaires ») ; imprimé « 3.15 Affaires sensibles » dans la nuit du samedi au dimanche (p. 98).",
+          "extracted_title": "Afaires sensibles"
+        },
+        {
+          "date": "2026-12-13",
+          "pdf_page": 98,
+          "title": "Baffin, une île au cœur de la banquise",
+          "start": "03:50",
+          "channel": "France 5",
+          "decision": "corrected",
+          "note": "Ligature « ff » perdue (« Bafin ») ; imprimé « 3.50 Baffin, une île au cœur de la banquise (GB, 2023) » (p. 98).",
+          "extracted_title": "Bafin, une île au cœur de la banquise"
+        },
+        {
+          "date": "2026-12-14",
+          "pdf_page": 110,
+          "title": "Affaire conclue, tout le monde a quelque chose à vendre",
+          "start": "16:15",
+          "channel": "France 2",
+          "decision": "corrected",
+          "note": "Ligature « ff » perdue (« Afaire ») ; imprimé « 16.15 Affaire conclue, tout le monde a quelque chose à vendre » (p. 110).",
+          "extracted_title": "Afaire conclue, tout le monde a quelque chose à vendre"
+        },
+        {
+          "date": "2026-12-15",
+          "pdf_page": 116,
+          "title": "Affaire conclue, tout le monde a quelque chose à vendre",
+          "start": "17:20",
+          "channel": "France 2",
+          "decision": "corrected",
+          "note": "Ligature « ff » perdue (« Afaire ») ; imprimé « 17.20 Affaire conclue, tout le monde a quelque chose à vendre » (p. 116).",
+          "extracted_title": "Afaire conclue, tout le monde a quelque chose à vendre"
+        },
+        {
+          "date": "2026-12-15",
+          "pdf_page": 116,
+          "title": "Instagram/TikTok, la guerre des réseaux",
+          "start": "12:15",
+          "channel": "France 5",
+          "decision": "corrected",
+          "note": "Espace parasite introduit par le retour à la ligne après la barre oblique ; imprimé « 12.15 Instagram/TikTok, la guerre des réseaux (Fr, 2026) » (p. 116).",
+          "extracted_title": "Instagram/ TikTok, la guerre des réseaux"
+        },
+        {
+          "date": "2026-12-15",
+          "pdf_page": 116,
+          "title": "Les Îles irlandaises, avant-postes de l’océan",
+          "start": "15:50",
+          "channel": "Arte",
+          "decision": "corrected",
+          "note": "Césure de fin de ligne conservée (« avant- postes ») ; imprimé « 15.50 Les Îles irlandaises, avant-postes de l’océan » (p. 116).",
+          "extracted_title": "Les Îles irlandaises, avant- postes de l’océan"
+        },
+        {
+          "date": "2026-12-16",
+          "pdf_page": 122,
+          "title": "Affaire conclue, tout le monde a quelque chose à vendre",
+          "start": "16:15",
+          "channel": "France 2",
+          "decision": "corrected",
+          "note": "Ligature « ff » perdue (« Afaire ») ; imprimé « 16.15 Affaire conclue, tout le monde a quelque chose à vendre » (p. 122).",
+          "extracted_title": "Afaire conclue, tout le monde a quelque chose à vendre"
+        },
+        {
+          "date": "2026-12-17",
+          "pdf_page": 128,
+          "title": "Affaire conclue, tout le monde a quelque chose à vendre",
+          "start": "16:15",
+          "channel": "France 2",
+          "decision": "corrected",
+          "note": "Ligature « ff » perdue (« Afaire ») ; imprimé « 16.15 Affaire conclue, tout le monde a quelque chose à vendre » (p. 128).",
+          "extracted_title": "Afaire conclue, tout le monde a quelque chose à vendre"
+        },
+        {
+          "date": "2026-12-17",
+          "pdf_page": 128,
+          "title": "Demande en mariage au pied de la tour Eiffel",
+          "start": "13:00",
+          "channel": "Arte",
+          "decision": "corrected",
+          "note": "Ligature « ff » perdue (« Eifel ») ; imprimé « 13.00 Demande en mariage au pied de la tour Eiffel (All, 2026) » (p. 128).",
+          "extracted_title": "Demande en mariage au pied de la tour Eifel"
+        },
+        {
+          "date": "2026-12-18",
+          "pdf_page": 134,
+          "title": "Affaire conclue, tout le monde a quelque chose à vendre",
+          "start": "16:15",
+          "channel": "France 2",
+          "decision": "corrected",
+          "note": "Ligature « ff » perdue (« Afaire ») ; imprimé « 16.15 Affaire conclue, tout le monde a quelque chose à vendre » (p. 134).",
+          "extracted_title": "Afaire conclue, tout le monde a quelque chose à vendre"
+        },
+        {
+          "date": "2026-12-18",
+          "pdf_page": 134,
+          "title": "Une affaire d’honneur",
+          "start": "21:10",
+          "channel": "France 3",
+          "decision": "corrected",
+          "note": "Ligature « ff » perdue (« afaire ») ; case de soirée imprimée « Une affaire d’honneur », drame historique de Vincent Perez (p. 134).",
+          "extracted_title": "Une afaire d’honneur"
+        },
+        {
+          "date": "2026-12-12",
+          "pdf_page": 101,
+          "title": "Suites pour un monde en souffrance : Tanja Tetzlaff",
+          "start": "17:20",
+          "channel": "Mezzo",
+          "decision": "corrected",
+          "note": "Deux ligatures « ff » perdues (« soufrance », « Tetzlaf ») ; imprimé « 17.20 Suites pour un monde en souffrance : Tanja Tetzlaff En 2023. » (p. 101).",
+          "extracted_title": "Suites pour un monde en soufrance : Tanja Tetzlaf"
+        },
+        {
+          "date": "2026-12-12",
+          "pdf_page": 101,
+          "title": "Marie-Antoinette confidentielle",
+          "start": "14:20",
+          "channel": "Planète+",
+          "decision": "corrected",
+          "note": "Césure de fin de ligne conservée (« Marie- Antoinette ») ; imprimé « 14.20 Marie-Antoinette confidentielle » (p. 101).",
+          "extracted_title": "Marie- Antoinette confidentielle"
+        },
+        {
+          "date": "2026-12-17",
+          "pdf_page": 131,
+          "title": "Le train sifflera trois fois",
+          "start": "14:15",
+          "channel": "TCM Cinéma",
+          "decision": "corrected",
+          "note": "Ligature « ff » perdue (« siflera ») ; imprimé « 14.15 Le train sifflera trois fois De Fred Zinnemann (USA, 1952) » (p. 131).",
+          "extracted_title": "Le train siflera trois fois"
+        },
+        {
+          "date": "2026-12-17",
+          "pdf_page": 131,
+          "title": "Brahms : Quatuor avec piano n° 1. András Schiff, Yuuko Shiokawa, Nobuko Imai, Miklós Perényi",
+          "start": "15:55",
+          "channel": "Mezzo",
+          "decision": "corrected",
+          "note": "Ligature « ff » perdue (« Schif ») ; imprimé « 15.55 Brahms : Quatuor avec piano n° 1. András Schiff, Yuuko Shiokawa, Nobuko Imai, Miklós Perényi » (p. 131).",
+          "extracted_title": "Brahms : Quatuor avec piano n° 1. András Schif, Yuuko Shiokawa, Nobuko Imai, Miklós Perényi"
+        },
+        {
+          "date": "2026-12-17",
+          "pdf_page": 131,
+          "title": "Exhibition on Screen",
+          "start": "22:45",
+          "channel": "Museum",
+          "decision": "corrected",
+          "note": "Titre tronqué à l’extraction (« Exhibition on ») ; imprimé « 22.45 Exhibition on Screen (GB, 2024). Ma National Gallery. » (p. 131, relu au recadrage échelle 4), comme les autres jours de la semaine.",
+          "extracted_title": "Exhibition on"
+        },
+        {
+          "date": "2026-12-18",
+          "pdf_page": 136,
+          "title": "Le Crime du 3e étage",
+          "start": "15:00",
+          "channel": "Canal+",
+          "decision": "corrected",
+          "note": "Titre tronqué à l’exposant (« Le Crime ») ; imprimé « 15.00 Le Crime du 3e étage Comédie policière de Rémi Bezançon (Fr, 2026) » (p. 136).",
+          "extracted_title": "Le Crime"
+        },
+        {
+          "date": "2026-12-18",
+          "pdf_page": 136,
+          "title": "Officier et gentleman",
+          "start": "22:50",
+          "channel": "Ciné+ Emotion",
+          "decision": "corrected",
+          "note": "Ligature « ffi » perdue (« Oficier ») ; imprimé « 22.50 Officier et gentleman De Taylor Hackford (USA, 1982) » (p. 136).",
+          "extracted_title": "Oficier et gentleman"
+        },
+        {
+          "date": "2026-12-13",
+          "pdf_page": 105,
+          "title": "Norbert, commis d’office",
+          "start": "07:10",
+          "channel": "6ter",
+          "decision": "corrected",
+          "note": "Ligature « ffi » perdue (« d’ofice ») ; imprimé « 7.10 Norbert, commis d’office » (p. 105, lecture ciblée échelle 3).",
+          "extracted_title": "Norbert, commis d’ofice"
+        },
+        {
+          "date": "2026-12-13",
+          "pdf_page": 107,
+          "title": "L’Effaceur",
+          "start": "15:20",
+          "channel": "Action",
+          "decision": "corrected",
+          "note": "Ligature « ff » perdue (« L’Efaceur ») ; imprimé « 15.20 L’Effaceur De Chuck Russell (USA, 1996) » (p. 107, lecture ciblée échelle 3).",
+          "extracted_title": "L’Efaceur"
+        },
+        {
+          "date": "2026-12-14",
+          "pdf_page": 112,
+          "title": "Miffy et ses amis",
+          "start": "16:00",
+          "channel": "Canal+ Kids",
+          "decision": "corrected",
+          "note": "Ligature « ff » perdue (« Mify ») ; imprimé « 16.00 Miffy et ses amis » (p. 112, lecture ciblée échelle 3).",
+          "extracted_title": "Mify et ses amis"
+        },
+        {
+          "date": "2026-12-15",
+          "pdf_page": 117,
+          "title": "Les Routiers : profession chauffeur poids lourd",
+          "start": "21:10",
+          "channel": "RMC Découverte",
+          "decision": "corrected",
+          "note": "Ligature « ff » perdue (« chaufeur ») ; imprimé « 21.10 Les Routiers : profession chauffeur poids lourd » (p. 117, lecture ciblée échelle 3).",
+          "extracted_title": "Les Routiers : profession chaufeur poids lourd"
+        },
+        {
+          "date": "2026-12-15",
+          "pdf_page": 117,
+          "title": "Arche d’alliance : les mystères du coffre perdu",
+          "start": "22:10",
+          "channel": "RMC Story",
+          "decision": "corrected",
+          "note": "Ligature « ff » perdue (« cofre ») ; imprimé « 22.10 Arche d’alliance : les mystères du coffre perdu (Fr, 2022) » (p. 117, lecture ciblée échelle 3).",
+          "extracted_title": "Arche d’alliance : les mystères du cofre perdu"
+        },
+        {
+          "date": "2026-12-15",
+          "pdf_page": 118,
+          "title": "Le Gouffre aux chimères",
+          "start": "10:30",
+          "channel": "Ciné+ Classic",
+          "decision": "corrected",
+          "note": "Ligature « ff » perdue (« Goufre ») ; imprimé « 10.30 Le Gouffre aux chimères De Billy Wilder (USA, 1951). NB. » (p. 118, lecture ciblée échelle 3).",
+          "extracted_title": "Le Goufre aux chimères"
+        },
+        {
+          "date": "2026-12-15",
+          "pdf_page": 118,
+          "title": "Little Jaffna",
+          "start": "13:30",
+          "channel": "Ciné+ Festival",
+          "decision": "corrected",
+          "note": "Ligature « ff » perdue (« Jafna ») ; imprimé « 13.30 Little Jaffna De Lawrence Valin (Fr, 2024) » (p. 118, lecture ciblée échelle 3).",
+          "extracted_title": "Little Jafna"
+        },
+        {
+          "date": "2026-12-15",
+          "pdf_page": 118,
+          "title": "Officier et gentleman",
+          "start": "20:50",
+          "channel": "Ciné+ Emotion",
+          "decision": "corrected",
+          "note": "Ligature « ffi » perdue (« Oficier ») ; case de soirée imprimée « 20.50 Officier et gentleman Drame de Taylor Hackford (USA, 1982) » (p. 118, lecture ciblée échelle 3).",
+          "extracted_title": "Oficier et gentleman"
+        },
+        {
+          "date": "2026-12-15",
+          "pdf_page": 119,
+          "title": "L’Affaire Francoise Claustre",
+          "start": "20:55",
+          "channel": "Planète+",
+          "decision": "corrected",
+          "note": "Ligature « ff » perdue (« L’Afaire ») ; imprimé « 20.55 L’Affaire Francoise Claustre » (p. 119, lecture ciblée échelle 3) ; « Francoise » est imprimé sans cédille et laissé tel quel.",
+          "extracted_title": "L’Afaire Francoise Claustre"
+        },
+        {
+          "date": "2026-12-16",
+          "pdf_page": 123,
+          "title": "Cold Case : affaires classées",
+          "start": "21:10",
+          "channel": "RMC Life",
+          "decision": "corrected",
+          "note": "Ligature « ff » perdue (« afaires ») ; case de soirée imprimée « 21.10 Cold Case : affaires classées » (p. 123, lecture ciblée échelle 3).",
+          "extracted_title": "Cold Case : afaires classées"
+        },
+        {
+          "date": "2026-12-17",
+          "pdf_page": 125,
+          "title": "Brahms : Quintette à cordes n° 2 en sol majeur, opus 111 – Takács Quartet, Nobuko Imai",
+          "start": "01:15",
+          "channel": "Mezzo",
+          "decision": "corrected",
+          "note": "Titre tronqué en fin de colonne (« Nobuko ») ; imprimé « 1.15 Brahms : Quintette à cordes n° 2 en sol majeur, opus 111 – Takács Quartet, Nobuko Imai En 1997. » (p. 125, lecture ciblée échelle 3).",
+          "extracted_title": "Brahms : Quintette à cordes n° 2 en sol majeur, opus 111 – Takács Quartet, Nobuko"
+        },
+        {
+          "date": "2026-12-18",
+          "pdf_page": 129,
+          "title": "Noël sur la 5e Avenue",
+          "start": "00:35",
+          "channel": "Gulli",
+          "decision": "corrected",
+          "note": "Titre tronqué à l’exposant (« Noël sur la ») ; imprimé « 0.35 Noël sur la 5e Avenue Téléfilm d’Amy Force (Can, 2021) » dans la nuit du jeudi au vendredi (p. 129, lecture ciblée échelle 3).",
+          "extracted_title": "Noël sur la"
+        },
+        {
+          "date": "2026-12-17",
+          "pdf_page": 129,
+          "title": "Donovan magicien bluffe les stars",
+          "start": "22:50",
+          "channel": "6ter",
+          "decision": "corrected",
+          "note": "Ligature « ff » perdue (« blufe ») ; imprimé « 22.50 Donovan magicien bluffe les stars » (p. 129, lecture ciblée échelle 3).",
+          "extracted_title": "Donovan magicien blufe les stars"
+        },
+        {
+          "date": "2026-12-17",
+          "pdf_page": 129,
+          "title": "Un Noël à couper le souffle",
+          "start": "12:10",
+          "channel": "TMC",
+          "decision": "corrected",
+          "note": "Ligature « ff » perdue (« soufle ») ; imprimé « 12.10 Un Noël à couper le souffle Téléfilm d’Amy Force (USA, 2025) » (p. 129, lecture ciblée échelle 3).",
+          "extracted_title": "Un Noël à couper le soufle"
+        },
+        {
+          "date": "2026-12-17",
+          "pdf_page": 130,
+          "title": "Voyages au bout de l’effort",
+          "start": "12:40",
+          "channel": "Canal+ Docs",
+          "decision": "corrected",
+          "note": "Ligature « ff » perdue (« l’efort ») ; imprimé « 12.40 Voyages au bout de l’effort (Fr, 2024 et 2023) » (p. 130, lecture ciblée échelle 3).",
+          "extracted_title": "Voyages au bout de l’efort"
+        },
+        {
+          "date": "2026-12-18",
+          "pdf_page": 136,
+          "title": "The Brutalist",
+          "start": "20:50",
+          "channel": "Ciné+ OCS",
+          "decision": "added",
+          "note": "Omission relevée à la relecture intégrale de la p. 136 : case de soirée OCS imprimée « 20.50 TTTT The Brutalist Drame de Brady Corbet (USA/GB/Hng, 2024). 195 mn. Avec Adrien Brody », reprise dans « Le choix de Télérama » en bas de page. La ligne « 0.30 Les premiers hommes dansaient » imprimée hors ordre en fin de journée a rompu la chronologie de la colonne : la case 20.50 a été datée à tort du 19 déc. (hors numéro) au lieu du vendredi 18 déc.",
+          "bbox": [
+            298.2,
+            246.66,
+            350.55,
+            253.2
+          ]
+        },
+        {
+          "date": "2026-12-17",
+          "pdf_page": 131,
+          "title": "Budapest Festival Orchestra, Iván Fischer, Nicolas Namoradze",
+          "start": "21:00",
+          "channel": "Mezzo Live",
+          "decision": "added",
+          "note": "Omission relevée à la relecture intégrale de la p. 131 (recadrage échelle 4) : colonne Mezzo Live imprimée « .21.00 Budapest Festival Orchestra, Iván Fischer, Nicolas Namoradze Brahms. Capté au Müpa le 9 février 2024. » ; le point parasite imprimé devant l’heure a empêché l’extraction de la ligne.",
+          "bbox": [
+            112.4,
+            537.86,
+            196,
+            556.83
+          ]
+        },
+        {
+          "date": "2026-12-12",
+          "pdf_page": 98,
+          "title": "Petits plats en équilibre",
+          "start": "11:45",
+          "channel": "TF1",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure, chaîne et date identiques (p. 98)."
+        },
+        {
+          "date": "2026-12-12",
+          "pdf_page": 98,
+          "title": "Au bout de l’enquête, la fin du crime parfait ?",
+          "start": "14:05",
+          "channel": "France 2",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure, chaîne et date identiques (p. 98)."
+        },
+        {
+          "date": "2026-12-12",
+          "pdf_page": 98,
+          "title": "Fumer fait tousser",
+          "start": "21:00",
+          "channel": "France 4",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure, chaîne et date identiques (p. 98)."
+        },
+        {
+          "date": "2026-12-12",
+          "pdf_page": 98,
+          "title": "Échappées belles",
+          "start": "21:05",
+          "channel": "France 5",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure, chaîne et date identiques (p. 98)."
+        },
+        {
+          "date": "2026-12-12",
+          "pdf_page": 98,
+          "title": "Otello",
+          "start": "23:30",
+          "channel": "Arte",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure, chaîne et date identiques (p. 98)."
+        },
+        {
+          "date": "2026-12-12",
+          "pdf_page": 101,
+          "title": "Les Dents de la mer",
+          "start": "20:55",
+          "channel": "RTL9",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure, chaîne et date identiques (p. 101)."
+        },
+        {
+          "date": "2026-12-12",
+          "pdf_page": 101,
+          "title": "Le Jour le plus long",
+          "start": "21:00",
+          "channel": "Paris Première",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure, chaîne et date identiques (p. 101)."
+        },
+        {
+          "date": "2026-12-12",
+          "pdf_page": 101,
+          "title": "Comme un coup de tonnerre",
+          "start": "22:40",
+          "channel": "TV5MONDE",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure, chaîne et date identiques (p. 101)."
+        },
+        {
+          "date": "2026-12-13",
+          "pdf_page": 104,
+          "title": "Dune : deuxième partie",
+          "start": "21:10",
+          "channel": "TF1",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure, chaîne et date identiques (p. 104)."
+        },
+        {
+          "date": "2026-12-13",
+          "pdf_page": 104,
+          "title": "Élysée-Matignon, pour le meilleur et pour le pire",
+          "start": "21:05",
+          "channel": "France 5",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure, chaîne et date identiques (p. 104)."
+        },
+        {
+          "date": "2026-12-13",
+          "pdf_page": 104,
+          "title": "Le Nom de la rose",
+          "start": "21:00",
+          "channel": "Arte",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure, chaîne et date identiques (p. 104)."
+        },
+        {
+          "date": "2026-12-13",
+          "pdf_page": 104,
+          "title": "Somport, le tunnel de la discorde",
+          "start": "22:40",
+          "channel": "France 5",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure, chaîne et date identiques (p. 104)."
+        },
+        {
+          "date": "2026-12-13",
+          "pdf_page": 104,
+          "title": "Moi, Elisabetta Sirani, peintre baroque",
+          "start": "17:45",
+          "channel": "Arte",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure, chaîne et date identiques (p. 104)."
+        },
+        {
+          "date": "2026-12-13",
+          "pdf_page": 104,
+          "title": "Histoires courtes",
+          "start": "23:50",
+          "channel": "France 2",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure, chaîne et date identiques (p. 104)."
+        },
+        {
+          "date": "2026-12-13",
+          "pdf_page": 104,
+          "title": "Le pitch cinéma",
+          "start": "23:50",
+          "channel": "France 2",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure, chaîne et date identiques (p. 104)."
+        },
+        {
+          "date": "2026-12-14",
+          "pdf_page": 104,
+          "title": "Oppenheimer",
+          "start": "00:10",
+          "channel": "TF1",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure, chaîne et date identiques (p. 104)."
+        },
+        {
+          "date": "2026-12-14",
+          "pdf_page": 110,
+          "title": "Le Vieil Homme et l’Enfant",
+          "start": "20:55",
+          "channel": "Arte",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure, chaîne et date identiques (p. 110)."
+        },
+        {
+          "date": "2026-12-14",
+          "pdf_page": 110,
+          "title": "L’Honneur perdu de Katharina Blum",
+          "start": "22:25",
+          "channel": "Arte",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure, chaîne et date identiques (p. 110)."
+        },
+        {
+          "date": "2026-12-14",
+          "pdf_page": 110,
+          "title": "Moitessier, l’homme qui refusa la gloire",
+          "start": "23:45",
+          "channel": "France 3",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure, chaîne et date identiques (p. 110)."
+        },
+        {
+          "date": "2026-12-14",
+          "pdf_page": 110,
+          "title": "Le Goût du crime",
+          "start": "21:10",
+          "channel": "France 2",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure, chaîne et date identiques (p. 110)."
+        },
+        {
+          "date": "2026-12-15",
+          "pdf_page": 110,
+          "title": "Au pan coupé",
+          "start": "00:45",
+          "channel": "France 4",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure, chaîne et date identiques (p. 110)."
+        },
+        {
+          "date": "2026-12-14",
+          "pdf_page": 111,
+          "title": "Sherlock Holmes",
+          "start": "21:25",
+          "channel": "W9",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure, chaîne et date identiques (p. 111)."
+        },
+        {
+          "date": "2026-12-14",
+          "pdf_page": 111,
+          "title": "The Marvels",
+          "start": "21:25",
+          "channel": "TMC",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure, chaîne et date identiques (p. 111)."
+        },
+        {
+          "date": "2026-12-14",
+          "pdf_page": 111,
+          "title": "Viagra, l’histoire de la petite pilule bleue",
+          "start": "20:40",
+          "channel": "LCP",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure, chaîne et date identiques (p. 111)."
+        },
+        {
+          "date": "2026-12-15",
+          "pdf_page": 116,
+          "title": "Non ma fille, tu n’iras pas danser",
+          "start": "21:00",
+          "channel": "France 4",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure, chaîne et date identiques (p. 116)."
+        },
+        {
+          "date": "2026-12-15",
+          "pdf_page": 116,
+          "title": "Les Choses qu’on dit, les choses qu’on fait",
+          "start": "22:45",
+          "channel": "France 4",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure, chaîne et date identiques (p. 116)."
+        },
+        {
+          "date": "2026-12-15",
+          "pdf_page": 116,
+          "title": "Le Roman de Jim",
+          "start": "13:35",
+          "channel": "Arte",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure, chaîne et date identiques (p. 116)."
+        },
+        {
+          "date": "2026-12-15",
+          "pdf_page": 116,
+          "title": "Avengers : Infinity War",
+          "start": "21:10",
+          "channel": "TF1",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure, chaîne et date identiques (p. 116)."
+        },
+        {
+          "date": "2026-12-16",
+          "pdf_page": 116,
+          "title": "Do You Love Me",
+          "start": "00:35",
+          "channel": "Arte",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure, chaîne et date identiques (p. 116)."
+        },
+        {
+          "date": "2026-12-16",
+          "pdf_page": 122,
+          "title": "Les Amours d’Anaïs",
+          "start": "21:00",
+          "channel": "Arte",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure, chaîne et date identiques (p. 122)."
+        },
+        {
+          "date": "2026-12-16",
+          "pdf_page": 122,
+          "title": "L’Empire des sens : une histoire d’amour et de mort au Japon",
+          "start": "22:35",
+          "channel": "Arte",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure, chaîne et date identiques (p. 122)."
+        },
+        {
+          "date": "2026-12-16",
+          "pdf_page": 122,
+          "title": "Mystère à Venise",
+          "start": "21:10",
+          "channel": "TF1",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure, chaîne et date identiques (p. 122)."
+        },
+        {
+          "date": "2026-12-16",
+          "pdf_page": 122,
+          "title": "Après la fin",
+          "start": "21:10",
+          "channel": "France 2",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure, chaîne et date identiques (p. 122)."
+        },
+        {
+          "date": "2026-12-17",
+          "pdf_page": 122,
+          "title": "Confession d’une pécheresse",
+          "start": "02:50",
+          "channel": "Arte",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure, chaîne et date identiques (p. 122)."
+        },
+        {
+          "date": "2026-12-17",
+          "pdf_page": 128,
+          "title": "Incendies",
+          "start": "21:00",
+          "channel": "France 4",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure, chaîne et date identiques (p. 128)."
+        },
+        {
+          "date": "2026-12-17",
+          "pdf_page": 128,
+          "title": "Blue Velvet",
+          "start": "23:05",
+          "channel": "France 4",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure, chaîne et date identiques (p. 128)."
+        },
+        {
+          "date": "2026-12-17",
+          "pdf_page": 128,
+          "title": "Cesária Evora : la diva aux pieds nus",
+          "start": "23:00",
+          "channel": "Arte",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure, chaîne et date identiques (p. 128)."
+        },
+        {
+          "date": "2026-12-17",
+          "pdf_page": 128,
+          "title": "La Cité disparue",
+          "start": "13:35",
+          "channel": "Arte",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure, chaîne et date identiques (p. 128)."
+        },
+        {
+          "date": "2026-12-17",
+          "pdf_page": 131,
+          "title": "Apocalypse Now (Final Cut)",
+          "start": "21:00",
+          "channel": "Paris Première",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure, chaîne et date identiques (p. 131)."
+        },
+        {
+          "date": "2026-12-18",
+          "pdf_page": 134,
+          "title": "Cendrillon",
+          "start": "21:00",
+          "channel": "France 4",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure, chaîne et date identiques (p. 134)."
+        },
+        {
+          "date": "2026-12-18",
+          "pdf_page": 134,
+          "title": "Alexandre le Bienheureux",
+          "start": "21:05",
+          "channel": "France 5",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure, chaîne et date identiques (p. 134)."
+        },
+        {
+          "date": "2026-12-18",
+          "pdf_page": 134,
+          "title": "La tempête se lève",
+          "start": "20:55",
+          "channel": "Arte",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure, chaîne et date identiques (p. 134)."
+        },
+        {
+          "date": "2026-12-18",
+          "pdf_page": 134,
+          "title": "Marcello Mastroianni, irrésistiblement libre",
+          "start": "22:40",
+          "channel": "France 5",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure, chaîne et date identiques (p. 134)."
+        },
+        {
+          "date": "2026-12-18",
+          "pdf_page": 136,
+          "title": "La Garçonnière",
+          "start": "20:50",
+          "channel": "Ciné+ Classic",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure, chaîne et date identiques (p. 136)."
+        },
+        {
+          "date": "2026-12-18",
+          "pdf_page": 136,
+          "title": "Certains l’aiment chaud",
+          "start": "22:50",
+          "channel": "Ciné+ Classic",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure, chaîne et date identiques (p. 136)."
+        },
+        {
+          "date": "2026-12-18",
+          "pdf_page": 136,
+          "title": "La Grande Illusion",
+          "start": "15:00",
+          "channel": "Ciné+ Classic",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure, chaîne et date identiques (p. 136)."
+        },
+        {
+          "date": "2026-12-18",
+          "pdf_page": 136,
+          "title": "Le père Noël est une ordure",
+          "start": "22:30",
+          "channel": "Ciné+ Family",
+          "decision": "matches",
+          "note": "Relu sur l’imprimé : titre, heure, chaîne et date identiques (p. 136)."
+        }
+      ],
+      "discrepancies": [
+        "p. 101 (samedi 12 déc.) : les colonnes TCM Cinéma, Action, Téva, Série Club, 13ème Rue, TV Breizh, Comédie+, Ushuaïa TV et Polar+ sont imprimées vides ; les bandeaux de soirée TCM Cinéma 20.50 (TTTT), Mezzo 20.30 (TTTT) et Histoire TV 20.50 portent l’heure sans titre. Défaut de mise en page du magazine, pas d’extraction : les 64 lignes extraites (Mezzo 7, Mezzo Live 6, Histoire TV 8, Toute l’Histoire 9, Paris Première 8, Planète+ 3, RTL9 6, TV5MONDE 14, Museum 3) correspondent exactement à l’imprimé.",
+        "p. 111 (lundi 14 déc.) : les colonnes 6ter, T18, RMC Découverte, Novo19 et TFX sont imprimées vides ; les bandeaux CStar 21.10 (TTTT) et 6ter 21.10 (T) n’ont pas de titre, RMC Story porte « 18.30 » sans titre. Les 90 lignes extraites (M6 13, LCP 17, W9 7, TMC 12, Gulli 12, L’Équipe 7, CStar 11, RMC Life 6, RMC Story 1, TF1 Séries Films 4) correspondent exactement à l’imprimé ; ces chaînes restent sans soirée imprimée ce jour-là (limite consignée).",
+        "p. 131 (jeudi 17 déc.) : les colonnes Action et Polar+ sont imprimées vides ; les bandeaux TCM Cinéma 20.50 (TTTT) et Histoire TV 20.50 (TTT) n’ont pas de titre, Mezzo imprime « 23.35 » seul. Les 101 lignes extraites correspondent à l’imprimé ; une ligne Mezzo Live 21.00 est ajoutée (point parasite imprimé devant l’heure). Dans la même colonne, « 19.40 Wiener Philharmoniker, Yannick Nézet-Séguin : Berlioz – Salzbourg » est imprimé en retrait dans la case de 18.20 (Wiener Philharmoniker, Franz Welser-Möst) : traité comme les autres sous-programmes internes à une case, non ajouté.",
+        "p. 136 (vendredi 18 déc.), colonne OCS : « 0.30 Les premiers hommes dansaient (court métrage, Fr, 2021) » est imprimé hors ordre après « 18.45 A Normal Family ». Sa place est ambiguë (il chevauche « 0.15 Green Book » de la nuit du 17 au 18 et « 0.05 Sirât » de la nuit du 18 au 19) : non ajouté. Cette ligne a rompu la chronologie de la colonne à l’extraction : la case 20.50 « The Brutalist » a été perdue (ajoutée ici) et les lignes 0.05 Sirât, 2.00 Sleeping Dogs et 3.50 Derrière les palmiers ont été rejetées ; ces trois dernières sont datées du 19 déc., hors numéro, ce ne sont pas des omissions.",
+        "p. 134 et pages du vendredi : les programmes imprimés après minuit dans la nuit du vendredi 18 au samedi 19 déc. (TF1 2.15 Tirage de l’EuroMillions ; France 2 1.00 Basique, le concert à 4.50 ; France 3 0.15 The Fairy Queen à 4.45 ; France 4 0.15 à 4.50 ; France 5 1.00 à 3.00 ; Arte 0.00 Une chanson pour Zarah Leander à 2.50 Rabia ; nuits des p. 135 à 137) sont datés du 19 déc., hors de la plage 12–18 déc. : non extraits par construction.",
+        "Sous-programmes imprimés dans le corps d’une case (France 5 « 21.50 Pour le pire ? » et « 21.55 Le mystère Akhenaton », France 2 « 0.25 Barbara Pravi », Arte « 23.40 Le soulèvement », TF1 « 23.50 / 0.45 / 1.30 » New York unité spéciale, Ushuaïa TV « 19.05 à 23.40 » Des trains pas comme les autres, Mezzo « 19.40 » Brahms) : non extraits comme lignes distinctes, conforme à la méthode (épisodes ou parties d’un même programme).",
+        "Coquilles du magazine laissées telles qu’imprimées : Ciné+ OCS 17 déc. 20:50 « Y a-t-il un flic pour sauver le mond ? » (p. 130, relu à l’échelle 6 : « mond » imprimé pour « monde ») ; Planète+ 15 déc. 20:55 « L’Affaire Francoise Claustre » (sans cédille) ; Mezzo « John Beasley ’s Unlimited Miles » (espace avant l’apostrophe). Titres courts vérifiés et exacts : « Monsieur 027 » (Ciné+ Classic), « Fils de » (Carlos Abascal Peiró), « La Femme de » (David Roux), « TAF » (CStar), « Ça va l’faire ! » (TV5MONDE), « Tout beau, tout n9uf » (W9).",
+        "Césures de fin de ligne conservées ailleurs dans la grille (hors corrections ligne à ligne) : « Hors-la- loi », « Loups- garous », « Maïco : Marie- Claude Vaillant- Couturier », « Le Rendez- vous des quais », « chauves- souris » (deux diffusions) ; corrigées par fix_broken_hyphenation (vérifiées sur recadrage pour les quatre premières).",
+        "Passe de correction appliquée à l’inventaire entier pour les mêmes défauts d’extraction (ligatures « ff » et « ffi » perdues à l’extraction (Afaire, afaire, Bafin, Eifel, Goufre, Jafna, Efaceur, Mify, Oficier, Schif, Tetzlaf, blufe, chaufeur, cofre, ofice, efort, siflera, soufle, soufrance)) hors pages relues : 9 titres corrigés.",
+        "Créneau à deux titres France 2 2026-12-13 23:50 (Histoires courtes / Le pitch cinéma) : p. 104, colonne France 2, sous la case « Beau geste » : « 23.50 Le pitch cinéma » puis « 23.50 Histoires courtes Présentation : Victor O’Byrne », deux lignes imprimées au même horaire (programme court suivi du magazine). Les deux lignes sont conservées.",
+        "Créneau à deux titres Canal+ 2026-12-15 19:30 (Clique / Un Clique par jour) : p. 118, colonne Canal+ : « 19.30 Un Clique par jour » puis « 19.30 Clique », deux lignes imprimées au même horaire (pastille puis émission). Les deux lignes sont conservées.",
+        "Créneau à deux titres Canal+ Kids 2026-12-15 20:00 (Au tableau ! / Nos mots nomades) : p. 118, colonne Canal+ Kids : « 20.00 Nos mots nomades » puis « 20.00 Au tableau ! », deux programmes courts imprimés au même horaire. Les deux lignes sont conservées.",
+        "Créneau à deux titres Canal+ Kids 2026-12-15 22:10 (Les Croquemoutard / L’Histoire racontée par des chaussettes) : p. 118, colonne Canal+ Kids : « 22.10 L’Histoire racontée par des chaussettes Série. Les Vikings. » puis « 22.10 Les Croquemoutard → 22.40. », deux programmes courts imprimés au même horaire. Les deux lignes sont conservées.",
+        "Créneau à deux titres Canal+ Kids 2026-12-17 20:00 (Kaeloo / L’Histoire racontée par des chaussettes) : p. 130, colonne Canal+ Kids : « 20.00 L’Histoire racontée par des chaussettes Série (14/26 (Fr, 2023)). La création des HLM. » puis « 20.00 Kaeloo », deux lignes imprimées au même horaire. Les deux lignes sont conservées.",
+        "Créneau à deux titres Canal+ Kids 2026-12-18 20:00 (La rivière à l’envers / Pif et Hercule se mettent au vert) : p. 136, colonne Canal+ Kids : « 20.00 Pif et Hercule se mettent au vert » puis « 20.00 La rivière à l’envers Série. Si près si loin… », deux programmes courts imprimés au même horaire. Les deux lignes sont conservées.",
+        "Revue d’impact : les 33 corrections ligne à ligne et les 9 corrections globales (ligatures « ff »/« ffi » perdues, deux titres tronqués à l’exposant – « Le Crime du 3e étage », « Noël sur la 5e Avenue » –, deux titres tronqués en fin de ligne – « Exhibition on Screen », « … Nobuko Imai » –, une barre oblique et cinq césures) touchent uniquement des titres : aucune heure, aucune chaîne ni aucune date n’est modifiée. Deux omissions sont ajoutées : Ciné+ OCS vendredi 18 déc. 20:50 « The Brutalist » (Brady Corbet, 2024, TTTT, « Le choix de Télérama » de la p. 136), absent de l’inventaire et donc de la sélection actuelle, à examiner pour le vendredi ; Mezzo Live jeudi 17 déc. 21:00 « Budapest Festival Orchestra, Iván Fischer, Nicolas Namoradze ». Les six créneaux à deux titres sont de vrais doublons imprimés (programmes courts France 2, Canal+ et Canal+ Kids) et sont conservés ; les colonnes vides des p. 101, 111 et 131 sont des absences de l’imprimé, à consigner comme limites et non à combler. Pour la sélection (picks.json), deux titres changent d’affichage : « Le Gouffre aux chimères » (Ciné+ Classic, 15 déc. 10:30, extrait « Le Goufre aux chimères ») et « Le train sifflera trois fois » (TCM Cinéma, 17 déc. 14:15, extrait « Le train siflera trois fois ») ; le champ printed de ces deux choix doit suivre le titre corrigé. Les autres choix vérifiés à l’image (Fumer fait tousser, Dune : deuxième partie, Le Nom de la rose, Élysée-Matignon…, Le Vieil Homme et l’Enfant, L’Honneur perdu de Katharina Blum, Monsieur 027, La Garçonnière, Certains l’aiment chaud, La Grande Illusion, Le père Noël est une ordure, Cendrillon, Alexandre le Bienheureux, La tempête se lève) sont conformes ; aucun conflit publié n’est affecté."
+      ],
+      "corrections_applied": {
+        "page_corrections": 33,
+        "global_corrections": 9,
+        "rows_added": 2
+      }
+    }
   },
   "updated_at": "2026-12-09T23:00:57.853Z"
 }
