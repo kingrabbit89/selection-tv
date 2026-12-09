@@ -149,9 +149,11 @@ def extract(path, week, library_file_id=None, reference_pdfs=None):
             if index and not re.search(r"\b(" + "|".join(grid.DAYS) + r")\s+\d{1,2}\b", index[number - 1]):
                 continue
             chars = grid.dedupe_chars(page.chars)
-            date, error = grid.date_header(chars, start, end)
+            misprints = []
+            date, error = grid.date_header(chars, start, end, misprints)
             if date and not error and not grid.grid_columns(chars) and header_candidates(chars):
                 targets[number] = date
+                report["warnings"].extend(f"PDF page {number}: {note}." for note in misprints)
                 if number > 1:
                     previous = document.pages[number - 2]
                     prev_chars = grid.dedupe_chars(previous.chars)
