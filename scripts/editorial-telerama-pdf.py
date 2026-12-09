@@ -206,7 +206,20 @@ def grid_columns(chars):
             for i, start in enumerate(starts)]
 
 
-def date_header(chars, start, end):
+def dropped_digit_date(weekday, printed, start):
+    """A header printed with one digit dropped (« LUNDI 4 » for Monday 14):
+    the weekday names a single date of the issue, whose two-digit day ends
+    with the printed digit. Anything else stays a contradiction."""
+    if len(printed) != 1:
+        return None
+    for offset in range(7):
+        date = start + dt.timedelta(days=offset)
+        if DAYS[date.weekday()] == weekday and date.day >= 10 and str(date.day).endswith(printed):
+            return date
+    return None
+
+
+def date_header(chars, start, end, notes=None):
     candidates = set()
     found, invalid = False, False
     for line in line_groups([c for c in chars if c["top"] < 55]):
@@ -219,6 +232,13 @@ def date_header(chars, start, end):
                 if date.day == day and DAYS[date.weekday()] == match[1]:
                     candidates.add(date)
                     matched = True
+            if not matched:
+                repaired = dropped_digit_date(match[1], match[2], start)
+                if repaired:
+                    candidates.add(repaired)
+                    matched = True
+                    if notes is not None:
+                        notes.append(f"printed date header « {match[0]} » read as {repaired.isoformat()} (weekday matches, one digit missing)")
             if not matched:
                 invalid = True
     if found and invalid:

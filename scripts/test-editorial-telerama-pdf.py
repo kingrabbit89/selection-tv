@@ -132,6 +132,24 @@ class TeleramaTests(unittest.TestCase):
         contradictory = chars("SAMEDI 10 DIMANCHE 11", top=22)
         self.assertEqual(MODULE.date_header(contradictory, start, end), (None, "conflicting date headers"))
 
+    def test_date_header_with_one_dropped_digit_keeps_the_weekday(self):
+        # Télérama 4013 printed « LUNDI 4 » on the Monday 14 December review page.
+        start, end = MODULE.issue_range("2026-S51")
+        monday = start + MODULE.dt.timedelta(days=2)
+        notes = []
+        self.assertEqual(MODULE.date_header(chars("LUNDI 4", top=22), start, end, notes), (monday, None))
+        self.assertEqual(len(notes), 1)
+        self.assertIn("2026-12-14", notes[0])
+        # Saturday 12 printed « SAMEDI 2 » ends with the printed digit too; any other digit stays an error.
+        self.assertEqual(MODULE.date_header(chars("SAMEDI 2", top=22), start, end), (start, None))
+        self.assertEqual(MODULE.date_header(chars("LUNDI 5", top=22), start, end),
+                         (None, "date header does not match the issue range and weekday"))
+        self.assertEqual(MODULE.date_header(chars("MARDI 4", top=22), start, end),
+                         (None, "date header does not match the issue range and weekday"))
+        # A wrong two-digit day is never repaired.
+        self.assertEqual(MODULE.date_header(chars("LUNDI 24", top=22), start, end),
+                         (None, "date header does not match the issue range and weekday"))
+
     def test_footer_page_is_separate_from_pdf_position(self):
         self.assertEqual(MODULE.printed_page(chars("100 Télérama 4004 07/10/26", top=745)), 100)
         self.assertEqual(MODULE.printed_page(chars("Télérama 4004 07/10/26 101", top=745)), 101)
