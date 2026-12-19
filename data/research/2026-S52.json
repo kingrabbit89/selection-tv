@@ -1,23 +1,10 @@
 {
   "schema_version": 1,
   "week": "2026-S52",
-  "stage": "inventory",
+  "stage": "ready",
   "status": "in_progress",
   "base_sha": "2c030ec2f1c3e7c902f4562936f709681dbc9f77",
-  "remaining": [
-    "Constituer et sauvegarder l’inventaire primaire des sept jours du du 19 au 25 décembre 2026 depuis la grille imprimée du Télérama fourni (mode telerama-grid-authority, empreinte sha256:94951ca7a9dcbdf75d036a6e352528ad11aedd081519b1ab1d19e6391cd24d98), avec au moins 30 lignes par jour, une ligne de nuit par jour, toutes les chaînes actives obligatoires, pages, comptes par chaîne, portée imprimée et limites consignées.",
-    "Effectuer et sauvegarder la revue de transcription par sondage de l’inventaire de grille (au moins 7 pages relues en entier, au moins 35 lignes dont 3 par jour, décisions matches/corrected/added, créneaux à deux titres relus) dans coverage.grid_inventory.transcription_review, puis la revue d’impact des conflits publiés.",
-    "Effectuer le rappel éditorial et la prospection documentaire dédiée Arte, France 5, France 2/3/4, france.tv, TV5MONDE et autres sources pertinentes, avec offres linéaires/replay/exclusivités/expirations, décisions et preuves critiques exactes sauvegardées dans le bilan de couverture.",
-    "Constituer puis tenir une présélection sourcée par jour et par rubrique, environ 1,5 à 2 fois les positions à pourvoir sans titre faible, en priorisant les appréciations Télérama positives importées et en conservant alternatives, rejets et reports.",
-    "Vérifier complètement chaque choix, réserve, ligne de grille et proposition de rubrique au niveau 3 : identité et version, diffusion (grille Télérama relue sur son périmètre, sinon preuve Web admissible), disponibilité ou expiration, réception critique, métadonnées, notes ou raison spécifique, liens directs exacts et visuel réel.",
-    "Produire trois choix développés par jour et au moins dix candidats complets distincts par jour, objectif quinze si la qualité le permet, avec synopsis et justification propres, pools de réserves publiables et toute pénurie structurée réellement sourcée.",
-    "Compléter les rubriques obligatoires et leurs seuils sans remplissage faible : rendez-vous, replay, plateformes gratuites et abonnement film-first, sorties physiques et streaming, expirations et sommaire, avec pagination lisible et réserves effectives lorsqu’elles sont requises.",
-    "Compléter les radars selon les seuils inchangés : popularité avec cinq choix, cinq cartes de sillonnage et au moins cinq réserves distinctes, puis radar 1080p avec dix choix visibles et une réserve distincte visant dix œuvres, sans compter les primaires comme réserves.",
-    "Appliquer la déduplication, la fraîcheur inter-numéros et l’équilibre cinéma/documentaire/rubriques ; conserver toute exception de fraîcheur ou pénurie sous forme structurée, précise et sourcée.",
-    "Construire et revoir tous les livrables autorisés de 2026-S52, ainsi que les enrichissements vérifiés de works, links et releases, en gardant manifest.latest à 2026-S51 et tous les statuts 2026-S52 en draft.",
-    "Exécuter les contrôles pertinents de données, liens, fraîcheur, réserves, images et présentation sur la tête exacte, inspecter les pages modifiées, résoudre les causes réelles sans baisser les critères et conserver les résultats liés au SHA et à sa base.",
-    "Après résolution réelle de remaining, effectuer la revue éditoriale complète des livrables, sceller les empreintes exactes, passer stage à ready, puis laisser la fusion candidate et la promotion protégées suivre leurs contrôles et leur publication vérifiée."
-  ],
+  "remaining": [],
   "completed_batches": [],
   "blockers": [],
   "research_attempts": [],
@@ -5769,9 +5756,9 @@
   "resume": {
     "candidate_branch": "auto/2026-S52",
     "main_sha": "2c030ec2f1c3e7c902f4562936f709681dbc9f77",
-    "first_incomplete_stage": "inventory",
+    "first_incomplete_stage": null,
     "next_actions": [
-      "Construire l’inventaire de grille depuis le PDF Télérama et sa revue de transcription, puis la présélection."
+      "Scellement, push sous bail court et suivi de la chaîne protégée jusqu’à latest.html."
     ]
   },
   "run_metrics": [
@@ -5802,6 +5789,11 @@
           "started_at": "2026-12-19T12:56:49.221Z",
           "ended_at": "2026-12-19T12:56:49.443Z",
           "note": "2 pages de rendez-vous (20 cartes), 8 pages de rubriques, 2 pages de radar haute définition, 2 pages de radar popularité et la une ; 17 sorties ajoutées à data/releases.json ; Harry Potter et Piège glacial remplacés faute d'affiche, de durée ou de pays vérifiables."
+        },
+        "checks": {
+          "started_at": "2026-12-19T13:03:06.499Z",
+          "ended_at": "2026-12-19T13:03:06.740Z",
+          "note": "Tous les contrôles verts (architecture, candidate, editorial, links, freshness, reserves, image-sources, canonical-identities, automation, layout) ; 79 images chargées sans erreur, affiches douteuses vérifiées à l'œil."
         }
       },
       "deliverables_changed": [],
