@@ -397,7 +397,7 @@
     }
   ],
   "independent_crosscheck_complete": false,
-  "full_week_reaudit_completed": false,
+  "full_week_reaudit_completed": true,
   "grid_inventory": {
     "source_ref": "sha256:94951ca7a9dcbdf75d036a6e352528ad11aedd081519b1ab1d19e6391cd24d98",
     "source_path": "data/editorial-inputs/2026-S52/telerama.json",
@@ -1714,5 +1714,359 @@
       }
     }
   },
-  "updated_at": "2026-12-19T11:59:50.237Z"
+  "updated_at": "2026-12-19T11:59:50.237Z",
+  "documentary_pass": {
+    "checked_at": "2026-12-19",
+    "scope": "Balayage des 482 lignes « Documentaire » de telerama.json sur Arte, France 2, France 3, France 4, France 5, LCP, TV5MONDE, Histoire TV, Toute l'Histoire, Planète+, Ushuaïa TV, Ciné+ Classic et Canal+ Docs du 19 au 25 décembre 2026 ; relecture du texte imprimé des pages de grille 90 à 129 du PDF Télérama n° 4014 (pdftotext) avec extraction des cotations T/TT/TTT/TTTT/Hélas imprimées devant chaque titre ; critiques documentaires de telerama-editorial.json (toutes déjà retenues sauf Ardisson, Paris Première, hors périmètre) ; grid-ratings.json ; guides arte.tv des 19 et 24/12 et fiches arte.tv ; grilles XML France TV (France 4 et France 5, semaine du 19 au 26/12) ; SensCritique (API et fiches) ; communiqués francetvpro.fr ; contrôle de fraîcheur en texte intégral normalisé dans data/weeks/2026-S48 à S51 du dépôt s52-wt.",
+    "sources_consulted": [],
+    "retained": [
+      {
+        "title": "Le Grand Cirque des marées",
+        "placements": [
+          "samedi-selection rang 16 (22:25 Arte)"
+        ]
+      },
+      {
+        "title": "L’Afrique vue du ciel",
+        "placements": [
+          "jeudi-selection rang 17 (20:55 Arte)"
+        ]
+      },
+      {
+        "title": "Le Mystère des origines de Venise",
+        "placements": [
+          "lundi-selection rang 14 (22:50 France 5)"
+        ]
+      },
+      {
+        "title": "Fuite des nazis, la route des monastères",
+        "placements": [
+          "lundi-selection rang 15 (23:35 Histoire TV)"
+        ]
+      },
+      {
+        "title": "Le Marché de l’art sous l’Occupation",
+        "placements": [
+          "jeudi-selection rang 18 (22:35 Histoire TV)"
+        ]
+      },
+      {
+        "title": "Qui a volé le « Boléro » de Ravel ?",
+        "placements": [
+          "mardi-selection rang 16 (17:00 LCP)"
+        ]
+      },
+      {
+        "title": "La France aux fourneaux",
+        "placements": [
+          "jeudi-selection rang 19 (22:00 LCP)"
+        ]
+      },
+      {
+        "title": "K-pop : la déferlante coréenne",
+        "placements": [
+          "vendredi-selection rang 15 (22:20 France 4)"
+        ]
+      }
+    ],
+    "examined_not_retained": [],
+    "additional_proposals": [],
+    "also_noted": [],
+    "limits": [
+      "grid-ratings.json ne contient presque aucune note de documentaire : les cotations ont été relues directement dans le texte imprimé (lettres de cotation u = TTT, i = TTTT, y = TT, t = T, r = Hélas), ce qui reste une extraction automatique vérifiée seulement pour les titres retenus.",
+      "Pages officielles Histoire TV et LCP non lues (aucune page de programme trouvée) : identités LCP / Histoire TV reprises de SensCritique et de France TV.",
+      "Notes SensCritique des documentaires retenus masquées par le site (moins de 15 votes) : valeurs à null.",
+      "IMDb non consulté (mur anti-robot habituel, documentaires TV sans fiche probable).",
+      "Guides arte.tv des 20 au 23 et 25/12 non relus en détail : seuls les créneaux retenus ont été vérifiés sur le guide.",
+      "Colonnes vides imprimées p. 91 (samedi), p. 111 (mardi) et p. 121 (jeudi) du Télérama n° 4014 : consignées comme limites, rien n'est comblé hors du PDF."
+    ],
+    "distribution": {
+      "daily_cards": 111,
+      "daily_distinct_works": 111,
+      "documentary_cards": 22,
+      "documentary_distinct_works": 22,
+      "note": "Au moins un documentaire par jour dans les pools quotidiens, dont huit documentaires ajoutés par la passe dédiée (ARTE, France 4, France 5, Histoire TV, LCP), en plus des documentaires critiqués par Télérama."
+    }
+  },
+  "editorial_reminder": {
+    "checked_at": "2026-12-19",
+    "source": "data/editorial-inputs/2026-S52/telerama-editorial.json (39 critiques relues ; Rappel éditorial : critiques du jour du Télérama n° 4014 relues (39 critiques importées, Saturday Night Live France p. 89 sans pictogramme de cotation non importée, genre « Danse » ajouté par le correctif kingrabbit89/selection-tv#132), notes de grille et candidats classés par editorial-kit candidates ; fraîcheur S48-S51 contrôlée en texte intégral.)",
+    "decisions": [
+      {
+        "review": "/reviews/0",
+        "title": "Les Enfants loups, Ame et Yuki",
+        "rating": "Bravo",
+        "slot": "2026-12-19 21:00 France 4",
+        "decision": "retenu : samedi-selection rang 1 (21:00 France 4) ; rendezvous-1 rang 4 (21:00 France 4)"
+      },
+      {
+        "review": "/reviews/1",
+        "title": "David Attenborough : L’appel de l’océan",
+        "rating": "Bien",
+        "slot": "2026-12-19 21:00 Arte",
+        "decision": "retenu : samedi-selection rang 2 (21:00 Arte)"
+      },
+      {
+        "review": "/reviews/2",
+        "title": "Tristan Forever",
+        "rating": "Bien",
+        "slot": "2026-12-19 23:55 Arte",
+        "decision": "retenu : samedi-selection rang 8 (23:55 Arte)"
+      },
+      {
+        "review": "/reviews/3",
+        "title": "Le Cabinet du Dr Caligari",
+        "rating": "Très bien",
+        "slot": "2026-12-20 00:15 France 3",
+        "decision": "retenu : dimanche-selection rang 3 (00:15 France 3) ; rendezvous-2 rang 2 (00:15 France 3)"
+      },
+      {
+        "review": "/reviews/4",
+        "title": "Ardisson, nous nous sommes tant amusés",
+        "rating": "Hélas",
+        "slot": "2026-12-19 21:00 Paris Première",
+        "decision": "Non retenu : critique « Hélas » de Télérama (panégyrique réalisé par l'ancien producteur d'Ardisson, qui passe sous silence ses dérives)."
+      },
+      {
+        "review": "/reviews/5",
+        "title": "Marina Vlady, une actrice dans la guerre froide",
+        "rating": "Très bien",
+        "slot": "2026-12-20 20:05 Arte",
+        "decision": "retenu : dimanche-selection rang 2 (20:05 Arte)"
+      },
+      {
+        "review": "/reviews/6",
+        "title": "Wonka",
+        "rating": "Bien",
+        "slot": "2026-12-20 21:10 TF1",
+        "decision": "retenu : dimanche-selection rang 7 (21:10 TF1)"
+      },
+      {
+        "review": "/reviews/7",
+        "title": "La Fabrique du mensonge : Élections sous influence",
+        "rating": "Bien",
+        "slot": "2026-12-20 21:00 France 5",
+        "decision": "retenu : dimanche-selection rang 8 (21:00 France 5)"
+      },
+      {
+        "review": "/reviews/8",
+        "title": "Aïda",
+        "rating": "Très bien",
+        "slot": "2026-12-20 23:05 Arte",
+        "decision": "retenu : dimanche-selection rang 4 (23:05 Arte)"
+      },
+      {
+        "review": "/reviews/9",
+        "title": "Shana",
+        "rating": "Bien",
+        "slot": "2026-12-20 22:30 Ciné+ OCS",
+        "decision": "retenu : dimanche-selection rang 5 (22:30 Ciné+ OCS)"
+      },
+      {
+        "review": "/reviews/10",
+        "title": "Aucun autre choix",
+        "rating": "Bien",
+        "slot": "2026-12-20 21:00 Canal+ Cinéma",
+        "decision": "retenu : dimanche-selection rang 6 (21:00 Canal+ Cinéma)"
+      },
+      {
+        "review": "/reviews/11",
+        "title": "Rio Bravo",
+        "rating": "Bravo",
+        "slot": "2026-12-21 20:55 Arte",
+        "decision": "retenu : lundi-selection rang 1 (20:55 Arte) ; rendezvous-1 rang 5 (20:55 Arte)"
+      },
+      {
+        "review": "/reviews/12",
+        "title": "Yuja",
+        "rating": "Bien",
+        "slot": "2026-12-22 00:10 Arte",
+        "decision": "retenu : mardi-selection rang 8 (00:10 Arte)"
+      },
+      {
+        "review": "/reviews/13",
+        "title": "Astérix : Le Secret de la potion magique",
+        "rating": "Très bien",
+        "slot": "2026-12-21 21:10 M6",
+        "decision": "retenu : lundi-selection rang 3 (21:10 M6)"
+      },
+      {
+        "review": "/reviews/14",
+        "title": "Le Noël sans fin de la famille Berger",
+        "rating": "Bof",
+        "slot": "2026-12-21 21:10 TF1",
+        "decision": "Non retenu : critique « Bof » de Télérama (remake inavoué d'Un jour sans fin, gags à plat)."
+      },
+      {
+        "review": "/reviews/15",
+        "title": "Mon petit doigt m’a dit…",
+        "rating": "Très bien",
+        "slot": "2026-12-21 21:10 France 3",
+        "decision": "retenu : lundi-selection rang 4 (21:10 France 3)"
+      },
+      {
+        "review": "/reviews/16",
+        "title": "Avengers : Endgame",
+        "rating": "Très bien",
+        "slot": "2026-12-22 21:10 TF1",
+        "decision": "retenu : mardi-selection rang 2 (21:10 TF1)"
+      },
+      {
+        "review": "/reviews/17",
+        "title": "La Folle Aventure de Louis de Funès",
+        "rating": "Très bien",
+        "slot": "2026-12-22 21:00 France 4",
+        "decision": "retenu : mardi-selection rang 3 (21:00 France 4)"
+      },
+      {
+        "review": "/reviews/18",
+        "title": "George Michael : portrait d’une icône pop",
+        "rating": "Bien",
+        "slot": "2026-12-22 22:45 Arte",
+        "decision": "retenu : mardi-selection rang 4 (22:40 Arte)"
+      },
+      {
+        "review": "/reviews/19",
+        "title": "Disclosure Day",
+        "rating": "Très bien",
+        "slot": "2026-12-22 21:05 Canal+",
+        "decision": "retenu : mardi-selection rang 1 (21:05 Canal+)"
+      },
+      {
+        "review": "/reviews/20",
+        "title": "Maroc : les femmes de la vallée des roses",
+        "rating": "Bien",
+        "slot": "2026-12-22 11:25 Arte",
+        "decision": "retenu : mardi-selection rang 9 (11:25 Arte)"
+      },
+      {
+        "review": "/reviews/21",
+        "title": "Si Versailles m’était filmé",
+        "rating": "Bien",
+        "slot": "2026-12-23 22:40 France 5",
+        "decision": "retenu : mercredi-selection rang 4 (22:40 France 5)"
+      },
+      {
+        "review": "/reviews/22",
+        "title": "Blake Edwards et Julie Andrews : une vie en cinémascope",
+        "rating": "Bien",
+        "slot": "2026-12-23 22:55 Arte",
+        "decision": "retenu : mercredi-selection rang 5 (22:55 Arte)"
+      },
+      {
+        "review": "/reviews/23",
+        "title": "Lucky Luke",
+        "rating": "Bof",
+        "slot": "2026-12-23 21:10 France 2",
+        "decision": "Non retenu : critique « Bof » de Télérama (intrigue laborieuse, humour qui tombe à plat)."
+      },
+      {
+        "review": "/reviews/24",
+        "title": "L’Ultime Héritier",
+        "rating": "Bof",
+        "slot": "2026-12-23 21:00 Canal+",
+        "decision": "Non retenu : critique « Bof » de Télérama (reprise laborieuse de Noblesse oblige)."
+      },
+      {
+        "review": "/reviews/25",
+        "title": "Maspalomas",
+        "rating": "Très bien",
+        "slot": "2026-12-24 02:50 Ciné+ Festival",
+        "decision": "retenu : jeudi-selection rang 5 (02:50 Ciné+ Festival)"
+      },
+      {
+        "review": "/reviews/26",
+        "title": "La grazia",
+        "rating": "Bien",
+        "slot": "2026-12-23 21:00 Canal+ Cinéma",
+        "decision": "retenu : mercredi-selection rang 2 (21:00 Canal+ Cinéma)"
+      },
+      {
+        "review": "/reviews/27",
+        "title": "Pierre Lapin 2 : panique en ville",
+        "rating": "Bien",
+        "slot": "2026-12-24 20:50 M6",
+        "decision": "retenu : jeudi-selection rang 7 (20:50 M6)"
+      },
+      {
+        "review": "/reviews/28",
+        "title": "Les Vêpres au Mont-Saint-Michel",
+        "rating": "Bravo",
+        "slot": "2026-12-24 19:00 Arte",
+        "decision": "retenu : jeudi-selection rang 2 (19:00 Arte) ; rendezvous-1 rang 9 (19:00 Arte)"
+      },
+      {
+        "review": "/reviews/29",
+        "title": "Tempo, Cirque d’hiver Bouglione",
+        "rating": "Bravo",
+        "slot": "2026-12-24 21:00 France 4",
+        "decision": "retenu : jeudi-selection rang 3 (21:00 France 4) ; rendezvous-1 rang 10 (21:00 France 4)"
+      },
+      {
+        "review": "/reviews/30",
+        "title": "La Dame aux camélias",
+        "rating": "Très bien",
+        "slot": "2026-12-24 21:05 France 5",
+        "decision": "retenu : jeudi-selection rang 4 (21:05 France 5)"
+      },
+      {
+        "review": "/reviews/31",
+        "title": "Des Minions et des monstres",
+        "rating": "Bien",
+        "slot": "2026-12-24 21:00 CANAL+",
+        "decision": "retenu : jeudi-selection rang 6 (21:00 Canal+)"
+      },
+      {
+        "review": "/reviews/32",
+        "title": "Touchez pas au grisbi",
+        "rating": "Bravo",
+        "slot": "2026-12-24 22:30 Polar+",
+        "decision": "retenu : jeudi-selection rang 1 (22:30 Polar+) ; rendezvous-1 rang 7 (22:30 Polar+)"
+      },
+      {
+        "review": "/reviews/33",
+        "title": "Chantons sous la pluie",
+        "rating": "Bravo",
+        "slot": "2026-12-25 21:05 France 5",
+        "decision": "retenu : vendredi-selection rang 1 (21:05 France 5) ; rendezvous-1 rang 1 (21:05 France 5)"
+      },
+      {
+        "review": "/reviews/34",
+        "title": "Jumanji",
+        "rating": "Bien",
+        "slot": "2026-12-25 21:10 TF1",
+        "decision": "retenu : vendredi-selection rang 6 (21:10 TF1)"
+      },
+      {
+        "review": "/reviews/35",
+        "title": "La Belle et la Bête",
+        "rating": "Bravo",
+        "slot": "2026-12-25 20:55 Arte",
+        "decision": "Non retenu : déjà publié en S51 (fraîcheur inter-numéros S48-S51), malgré le « Bravo »."
+      },
+      {
+        "review": "/reviews/36",
+        "title": "Astérix : Le Domaine des dieux",
+        "rating": "Très bien",
+        "slot": "2026-12-25 20:55 M6",
+        "decision": "retenu : vendredi-selection rang 4 (20:55 M6)"
+      },
+      {
+        "review": "/reviews/37",
+        "title": "Tunnel to Summer",
+        "rating": "Bien",
+        "slot": "2026-12-25 21:00 France 4",
+        "decision": "retenu : vendredi-selection rang 5 (21:00 France 4)"
+      },
+      {
+        "review": "/reviews/38",
+        "title": "CirkAfrika, les Étoiles du cirque d’Éthiopie",
+        "rating": "Bravo",
+        "slot": "2026-12-25 22:50 France 3",
+        "decision": "retenu : vendredi-selection rang 3 (22:50 France 3) ; rendezvous-2 rang 10 (22:50 France 3)"
+      }
+    ]
+  },
+  "full_week_reaudit_basis": "Attesté le 19/12/2026 après la revue réelle : inventaire tiré de la grille imprimée du Télérama n° 4014 (mode telerama-grid-authority, 28 pages, 3 109 lignes, 51 chaînes). Revue de transcription de 11 pages entières relues à l’image (1 237 lignes comparées, dont les 7 pages TNT), 24 corrections ligne à ligne sur les pages relues, 18 corrections par lecture ciblée et corrections par règles (ligatures « ff » perdues, césures), aucune omission ; créneaux à deux titres conservés tels qu’imprimés ; colonnes vides des p. 91 (samedi), 111 (mardi) et 121 (jeudi) consignées à 0 ligne ; revue d’impact : spectacles du réveillon (Aïda, Les Vêpres au Mont-Saint-Michel, Tempo, La Dame aux camélias, CirkAfrika) retenus d’après leur ligne imprimée, absents de l’extraction des films ; La Belle et la Bête et Le train sifflera trois fois retirés pour fraîcheur (S51) ; passe documentaire dédiée (8 documentaires ajoutés, 22 cartes documentaires) ; 111 cartes quotidiennes, 39 critiques du jour décidées.",
+  "independent_crosscheck_note": "Indépendance non établie : la grille du PDF fourni fait autorité sur son périmètre par décision de l’utilisateur ; aucun second guide n’a été comparé ligne à ligne."
 }
