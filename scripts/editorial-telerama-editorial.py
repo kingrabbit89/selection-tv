@@ -20,10 +20,13 @@ RATINGS = {"r": ("Hélas", None), "t": ("Bof", 1), "y": ("Bien", 2),
            "u": ("Très bien", 3), "i": ("Bravo", 4)}
 # Programme kinds printed at the end of a review header; S44 also printed
 # « Divertissement » and the short « Doc », S48 « Télé-réalité », S49 « Humour »,
-# « Comédie musicale » and « Jeu ».
+# « Comédie musicale » and « Jeu », S52 « Danse » (and the close kinds
+# « Ballet », « Cirque », « Variétés », « Court métrage », « Dessin animé »,
+# « Feuilleton », printed in earlier Télérama issues).
 GENRES = ("Seul-en-scène", "Seule-en-scène", "Documentaire", "Téléfilm", "Spectacle", "Théâtre",
           "Magazine", "Animation", "Concert", "Série", "Film", "Opéra",
-          "Divertissement", "Télé-réalité", "Comédie musicale", "Humour", "Jeu", "Doc")
+          "Divertissement", "Télé-réalité", "Comédie musicale", "Humour", "Jeu", "Danse", "Ballet", "Cirque", "Variétés",
+          "Court métrage", "Dessin animé", "Feuilleton", "Doc")
 
 
 def contiguous(chars, max_gap):

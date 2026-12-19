@@ -115,6 +115,12 @@ class EditorialTests(unittest.TestCase):
             data=chars('u',24,100,icon=True)+chars('21.10 '+channel+' '+kind,34,100)+chars('A show',24,114,size=11,bold=True)
             rows,_=module.page_reviews(data,dt.date(2026,11,28),110,592)
             self.assertEqual([(r['channel_printed'],r['programme_kind']) for r in rows],[(channel,kind)])
+    def test_dance_and_close_kinds_are_daily_reviews(self):
+        # S52: « 21.05 France 5 Danse » (La Dame aux camélias) was missed.
+        for channel,kind in [('France 5','Danse'),('Arte','Ballet'),('France 3','Cirque'),('France 4','Court métrage')]:
+            data=chars('u',24,100,icon=True)+chars('21.05 '+channel+' '+kind,34,100)+chars('A show',24,114,size=11,bold=True)
+            rows,_=module.page_reviews(data,dt.date(2026,12,24),119,592)
+            self.assertEqual([(r['channel_printed'],r['programme_kind']) for r in rows],[(channel,kind)])
 
 if __name__=='__main__':
     unittest.main()
