@@ -137,11 +137,13 @@ def extract(path, week, library_file_id=None, reference_pdfs=None):
         report["source"]["pages"] = len(document.pages)
         first_chars = grid.dedupe_chars(document.pages[0].chars)
         cover = "\n".join(grid.compose(line) for line in grid.line_groups(first_chars))
-        if grid.cover_range(cover) != (start, end):
+        cover_start, cover_end = grid.cover_range(cover)
+        if week not in grid.cover_weeks((cover_start, cover_end)):
             raise ValueError("PDF cover does not match target week")
         publication_date = grid.cover_publication_date(cover)
         if publication_date:
             report["source"]["publication_date"] = publication_date
+        grid.double_issue_notice((cover_start, cover_end), week, report)
         # The editorial schema has no parser field: a rebuilt text layer is traced in the warnings.
         rebuilt = grid.rebuilt_layer_notice(document, report)
         index = None if rebuilt else grid.poppler_index(path, len(document.pages))
@@ -149,18 +151,18 @@ def extract(path, week, library_file_id=None, reference_pdfs=None):
         # its immediately preceding TNT review page, supplies a civil date.
         targets = {}
         for number, page in enumerate(document.pages, 1):
-            if index and not re.search(r"\b(" + "|".join(grid.DAYS) + r")\s+\d{1,2}\b", index[number - 1]):
+            if index and not re.search(r"\b(" + "|".join(grid.DAYS) + r")\s+(?:1\s?(?:ER|er)|\d{1,2})\b", index[number - 1]):
                 continue
             chars = grid.dedupe_chars(page.chars)
             misprints = []
-            date, error = grid.date_header(chars, start, end, misprints)
-            if date and not error and not grid.grid_columns(chars) and header_candidates(chars):
+            date, error = grid.date_header(chars, cover_start, cover_end, misprints)
+            if date and start <= date <= end and not error and not grid.grid_columns(chars) and header_candidates(chars):
                 targets[number] = date
                 report["warnings"].extend(f"PDF page {number}: {note}." for note in misprints)
                 if number > 1:
                     previous = document.pages[number - 2]
                     prev_chars = grid.dedupe_chars(previous.chars)
-                    prev_date, prev_error = grid.date_header(prev_chars, start, end)
+                    prev_date, prev_error = grid.date_header(prev_chars, cover_start, cover_end)
                     if page_band(prev_chars) == "TNT" and not prev_error and not grid.grid_columns(prev_chars) and (not prev_date or prev_date == date):
                         targets[number - 1] = date
             page.flush_cache()

@@ -60,6 +60,11 @@ symbole de notation. Le complément éditorial ci-dessous conserve séparément
 l'appréciation native et une courte paraphrase relue. Une ligne incertaine
 reste rejetée et tracée, jamais reconstituée.
 
+Un numéro double (« Du 26 / 12 / 2026 au 8 / 1 / 2027 ») couvre deux semaines
+entières. `prepare-telerama-input.py` prépare la première, ou celle donnée par
+`--week` ; chaque semaine a son propre import, où les pages de grille de l'autre
+semaine sont tracées (`other_week_of_double_issue`) sans être lues.
+
 Les scans sans texte, autres mises en page et pages non reconnues demandent une
 revue manuelle ou une préparation OCR distincte ; ils ne deviennent pas une
 grille complète validée. Un PDF dont le texte est converti en tracés suit la

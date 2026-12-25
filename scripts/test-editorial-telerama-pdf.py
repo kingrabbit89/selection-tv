@@ -50,11 +50,16 @@ class TeleramaTests(unittest.TestCase):
         self.assertEqual(MODULE.cover_range("Du 3 / 10 au 9 / 10 / 2026"), MODULE.issue_range("2026-S41"))
         self.assertEqual(MODULE.cover_range("Du 26 / 12 au 1 / 1 / 2027"), MODULE.issue_range("2026-S53"))
         self.assertEqual(MODULE.cover_range("Du 26 / 12 / 2026 au 1 / 1 / 2027"), MODULE.issue_range("2026-S53"))
+        double = MODULE.cover_range("Nos 4015-16 Du 26 / 12 / 2026 au 8 / 1 / 2027")
+        self.assertEqual(double, (dt.date(2026, 12, 26), dt.date(2027, 1, 8)))
+        self.assertEqual(MODULE.cover_weeks(double), ["2026-S53", "2027-S01"])
+        self.assertEqual(MODULE.cover_weeks(MODULE.issue_range("2026-S42")), ["2026-S42"])
         for value in ["S42", "2026-S00", "2026-S99"]:
             with self.assertRaises(ValueError):
                 MODULE.issue_range(value)
         for value in ["Du 10 au 17 / 10 / 2026", "Du 32 au 38 / 10 / 2026", "No readable date",
-                      "Du 31 / 9 au 6 / 11 / 2026", "Du 30 / 10 au 6 / 11 / 2026", "Du 26 / 12 / 2025 au 1 / 1 / 2027"]:
+                      "Du 31 / 9 au 6 / 11 / 2026", "Du 30 / 10 au 6 / 11 / 2026", "Du 26 / 12 / 2025 au 1 / 1 / 2027",
+                      "Du 26 / 12 / 2026 au 15 / 1 / 2027", "Du 27 / 12 / 2026 au 9 / 1 / 2027"]:
             with self.assertRaises(ValueError):
                 MODULE.cover_range(value)
         self.assertEqual(MODULE.cover_publication_date("Mercredi 7 / 10 / 2026"), "2026-10-07")
@@ -131,6 +136,16 @@ class TeleramaTests(unittest.TestCase):
                          (None, "date header does not match the issue range and weekday"))
         contradictory = chars("SAMEDI 10 DIMANCHE 11", top=22)
         self.assertEqual(MODULE.date_header(contradictory, start, end), (None, "conflicting date headers"))
+
+    def test_double_issue_dates_each_page_in_its_own_week(self):
+        start, end = dt.date(2026, 12, 26), dt.date(2027, 1, 8)
+        for text, date in [("SAMEDI 26", start), ("VENDREDI 1ER", dt.date(2027, 1, 1)), ("VENDREDI 1er", dt.date(2027, 1, 1)),
+                           ("SAMEDI 2", dt.date(2027, 1, 2)), ("LUNDI 4", dt.date(2027, 1, 4)), ("VENDREDI 8", end)]:
+            self.assertEqual(MODULE.date_header(chars(text, top=22), start, end), (date, None))
+            self.assertEqual(MODULE.text_date_header("AUTRES CHAÎNES " + text, start, end), (date, None))
+        self.assertEqual(MODULE.date_header(chars("VENDREDI 1ER", top=22), *MODULE.issue_range("2026-S53")), (dt.date(2027, 1, 1), None))
+        self.assertEqual(MODULE.date_header(chars("SAMEDI 2", top=22), *MODULE.issue_range("2026-S52")),
+                         (None, "date header does not match the issue range and weekday"))
 
     def test_date_header_with_one_dropped_digit_keeps_the_weekday(self):
         # Télérama 4013 printed « LUNDI 4 » on the Monday 14 December review page.
