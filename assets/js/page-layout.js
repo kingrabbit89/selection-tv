@@ -47,7 +47,11 @@
    // Articles and rows are moved as live nodes, unlike continuation headers.
    // Anchor to what is being read, including a card on a continuation page.
    const inView=el=>{const r=el.getBoundingClientRect();return visible(el)&&r.bottom>top&&r.top<innerHeight};
-   const node=[...document.querySelectorAll('.book article,.book tbody tr')].find(inView)
+   // A visible « Réessayer » comes first: its private section has no article to
+   // anchor to, and pages inserted above it would move it between press and
+   // release, so the click would be lost.
+   const node=[...document.querySelectorAll('.private-retry')].find(inView)
+     ||[...document.querySelectorAll('.book article,.book tbody tr')].find(inView)
      ||originalPages.find(inView);
    return node?{...position,node,top:node.getBoundingClientRect().top}:position;
  }

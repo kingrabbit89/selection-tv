@@ -80,6 +80,17 @@ test('slow requests stay pending and repeated retry does not duplicate an unfini
   finish({Items:[],WindowHours:24});await request;
   assert.equal(h.sent.at(-1).phase,'provisional');
 });
+test('a retry received while a request is failing runs once afterwards, and never after a success',async()=>{
+  const settle=[];const h=host(()=>new Promise((resolve,reject)=>settle.push({resolve,reject})));const request=h.start();
+  h.retry();h.retry();assert.equal(h.state.calls,1);
+  settle[0].reject(new Error('service unavailable'));await request;
+  assert.equal(h.state.calls,2,'several presses during one failing request give one new request');
+  settle[1].reject(new Error('service unavailable'));for(let i=0;i<10;i++)await Promise.resolve();
+  assert.equal(h.sent.at(-1).state,'error');assert.equal(h.state.calls,2,'a failure without a new press must not loop');
+  h.retry();h.retry();assert.equal(h.state.calls,3);
+  settle[2].resolve({Items:[],WindowHours:24});for(let i=0;i<10;i++)await Promise.resolve();
+  assert.equal(h.sent.at(-1).phase,'provisional');assert.equal(h.state.calls,3,'a successful request already answers the press');
+});
 test('a legacy parent discards a private response after the account changes',async()=>{
   let finish;const h=host(()=>new Promise(resolve=>finish=resolve));const request=h.start();
   h.state.user='user-2';finish({Items:[{TopicTitle:'Private fixture',ActivityAt:new Date().toISOString()}]});await request;
@@ -97,6 +108,8 @@ test('private handshake resumes a late legacy parent with bounded backoff and st
   vm.runInContext(handshake+'\nwindow.handshake={startPrivateHandshake,stopPrivateHandshake};',ctx);
   ctx.window.handshake.startPrivateHandshake();
   assert.equal(messages.length,1);
+  const delays=timers.map(timer=>timer.delay);
+  assert(delays.some(delay=>delay>=5000&&delay<8000),'an API ready just after the old startup windows must not wait eight seconds');
   timers.find(timer=>timer.delay===8000).fn();
   assert.equal(messages.length,2,'the old installed parent gets another chance after its startup windows');
   assert.match(statuses.at(-1).message,/toujours en attente/);

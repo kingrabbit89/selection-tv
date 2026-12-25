@@ -46,6 +46,9 @@ async function mount(browser, week, {hidden = false, standalone = false, histori
   await page.addInitScript(({apiDelay, feedDelay, feedMode}) => {
     if (window.top !== window) return;
     window.__privateFixture = {mode: feedMode, delay: feedDelay, calls: 0};
+    // Registered before the parent's own listener; both run before the next task.
+    window.__privateRetries = 0;
+    window.addEventListener('message', event => {if (event.data?.type === 'selection-tv:jellyfin-private-retry') window.__privateRetries++;});
     const item = {Id: 'jf-private-paris-texas', Name: 'Paris, Texas', OriginalTitle: 'Paris, Texas',
       ProductionYear: 1984, ProviderIds: {Imdb: 'tt0087884', Tmdb: '655'}, Type: 'Movie',
       UserData: {Played: false}, MediaSources: [{Width: 1920, Height: 1080}],
@@ -141,13 +144,60 @@ async function retry(page, child, mode, delay = 0) {
   const before = await page.evaluate(() => window.__privateFixture.calls);
   // The provisional card can precede the end of its metadata pass. A retry
   // during that pass is intentionally ignored, so wait for a real new fetch.
-  for (let attempt = 0; attempt < 20; attempt++) {
+  // The parent reads each retry synchronously: post the next one only once the
+  // previous one was seen without starting a fetch. Posting on a timer let a
+  // slow runner queue a second, still failing, request behind the first.
+  for (let attempt = 0; attempt < 100; attempt++) {
+    const seen = await page.evaluate(() => window.__privateRetries);
     await child.evaluate(() => parent.postMessage({type: 'selection-tv:jellyfin-private-retry', version: 1}, '*'));
-    try {
-      await page.waitForFunction(count => window.__privateFixture.calls > count, before, {timeout: 200});
-      return;
-    } catch (error) {if (attempt === 19) throw error;}
+    await page.waitForFunction(count => window.__privateRetries > count, seen);
+    if (await page.evaluate(() => window.__privateFixture.calls) > before) return;
+    await page.waitForTimeout(50);
   }
+  assert.fail('a private retry never started a new request');
+}
+
+// The two ways a real press on « Réessayer » used to be lost, forced instead of
+// left to runner timing.
+async function checkRetryIsNeverLost(browser, name) {
+  const {page, child, errors} = await mount(browser, '2026-S42', {feedMode: 'auth-error'});
+  const calls = () => page.evaluate(() => window.__privateFixture.calls);
+  const state = expected => child.waitForFunction(expected =>
+    document.querySelector('.jellyfin-private-uploads-page')?.dataset.privateState === expected, expected);
+  try {
+    await state('error');
+    // 1. The parent resends the same status between press and release.
+    const button = child.locator('.private-retry');
+    await button.scrollIntoViewIfNeeded();
+    const box = await button.boundingBox();
+    await child.evaluate(() => {
+      window.__statuses = 0;
+      addEventListener('message', event => {if (event.data?.type === 'selection-tv:jellyfin-private-uploads') window.__statuses++;});
+    });
+    await page.evaluate(() => Object.assign(window.__privateFixture, {mode: 'error'}));
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await page.mouse.down();
+    await child.evaluate(() => parent.postMessage({type: 'selection-tv:jellyfin-private-ready', version: 1}, '*'));
+    await child.waitForFunction(() => window.__statuses > 0);
+    assert.equal(await calls(), 1, 'a resent status must not start a request by itself');
+    await page.mouse.up();
+    await page.waitForFunction(() => window.__privateFixture.calls === 2);
+    await child.waitForFunction(() => /momentanément indisponible/.test(document.querySelector('.jellyfin-private-uploads-page')?.textContent || ''));
+    // 2. A retry reaches the parent while a request that will fail is pending.
+    await page.evaluate(() => Object.assign(window.__privateFixture, {mode: 'error', delay: -1}));
+    await button.click();
+    await page.waitForFunction(() => window.__privateFixture.calls === 3 && window.__privateFixture.releaseFeed);
+    await page.evaluate(() => Object.assign(window.__privateFixture, {mode: 'items', delay: 0}));
+    const seen = await page.evaluate(() => window.__privateRetries);
+    await child.evaluate(() => parent.postMessage({type: 'selection-tv:jellyfin-private-retry', version: 1}, '*'));
+    await page.waitForFunction(count => window.__privateRetries > count, seen);
+    assert.equal(await calls(), 3, 'a retry must not duplicate an unfinished request');
+    await page.evaluate(() => window.__privateFixture.releaseFeed());
+    await child.locator(cardSelector).first().waitFor({state: 'attached'});
+    assert.equal(await calls(), 4, 'a retry received during a failing request must run exactly once afterwards');
+    assert.deepEqual(errors, [], `${name} retry page errors`);
+    console.log(`✓ ${name}: a retry survives a status resent mid-click and a request failing in flight`);
+  } finally {await page.close();}
 }
 
 async function checkHistoricalParent(browser, name, scenario) {
@@ -212,9 +262,7 @@ async function checkForumAuthenticationError(browser, name, week) {
       'unrecognised private response details must stay inside the parent');
     await page.evaluate(() => Object.assign(window.__privateFixture, {mode: 'items'}));
     await child.locator('.private-retry').click();
-    // The retried feed sometimes needs more than the default 30 s on CI runners
-    // (run 39608489873, 21 Oct): wait longer, the assertions are unchanged.
-    await child.locator(cardSelector).first().waitFor({state: 'attached', timeout: 60000});
+    await child.locator(cardSelector).first().waitFor({state: 'attached'});
     const title = await child.locator(cardSelector + ' h3').first().textContent();
     await retry(page, child, 'auth-error');
     await child.waitForFunction(() => document.querySelector('.jellyfin-private-uploads-page')?.dataset.privateState === 'error');
@@ -237,6 +285,7 @@ try {
     browser = await engine.launch({headless: true});
     if (!historicalOnly && !selectedHistorical) {
     for (const week of weeks) await checkForumAuthenticationError(browser, name, week);
+    await checkRetryIsNeverLost(browser, name);
     for (const week of weeks) {
       const {page, child, errors} = await mount(browser, week);
       try {
