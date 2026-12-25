@@ -385,7 +385,9 @@
     // Their view/API may become usable after every old startup timer expired.
     // Retry that handshake with bounded backoff, without fetching private data
     // from this public iframe or duplicating the parent's in-flight request.
-    [500,1800,8000,20000,45000,90000].forEach(delay=>{
+    // Keep the early steps close together: an API ready just after the parent's
+    // last startup timer (3.2 s) must not wait for the eight-second message.
+    [500,1800,3500,5500,8000,20000,45000,90000].forEach(delay=>{
       handshakeTimers.push(setTimeout(()=>{
         if(version!==handshakeVersion||!awaitingPrivate)return;
         if(delay===8000)renderStatus('waiting','Le flux privé est toujours en attente. Le serveur peut encore le préparer. Vous pouvez réessayer si l’attente persiste.');
@@ -411,10 +413,15 @@
       else if(!existing.querySelector('.private-retry'))existing.querySelector('.footer')?.before(retryControl());
       return;
     }
+    // The parent resends its last status on every handshake. Rebuilding an
+    // identical section between press and release would swallow the click on
+    // « Réessayer », because the pressed button would no longer exist.
+    const current=document.querySelector('.jellyfin-private-uploads-page');
+    if(!existing&&current?.dataset.privateState===state&&current.dataset.privateMessage===message)return;
     removeOld();ensureStyle();addToc();
     const book=document.querySelector('.book');if(!book)return;
     const page=document.createElement('section');page.className='page jellyfin-private-uploads-page';
-    page.id='jellyfin-uploads-1';page.dataset.privateState=state;
+    page.id='jellyfin-uploads-1';page.dataset.privateState=state;page.dataset.privateMessage=message;
     const top=document.createElement('div');top.className='topbar';top.innerHTML='Vos Uploads<span class="issue">Rubrique privée Jellyfin</span>';page.append(top);
     const title=document.createElement('div');title.className='h1';title.textContent='Vos Uploads';page.append(title);
     const note=document.createElement('p');note.className='jellyfin-private-note';note.textContent=message;note.setAttribute('role','status');page.append(note);

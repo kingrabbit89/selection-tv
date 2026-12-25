@@ -4,6 +4,7 @@
   var status=document.getElementById('selectionTvBridgeStatus');
   var privateTimer=null;
   var privateBusy=false;
+  var privateRetryQueued=false;
   var lastPrivatePayload=null;
   var localSearchCache=new Map();
   var PRIVATE_CACHE_KEY='selectionTv_private_enriched_v2';
@@ -447,8 +448,8 @@
     if(privateBusy||!hostActive())return;
     var a=api();
     if(!a)return;
-    privateBusy=true;
-    var feedTimer;
+    privateBusy=true;privateRetryQueued=false;
+    var feedTimer,failed=false;
     sendPrivate({type:'selection-tv:jellyfin-private-uploads',version:5,state:'loading',items:[]});
     try{
       // A cold forum scan can legitimately exceed fifteen seconds. Report
@@ -570,7 +571,7 @@
         status.textContent=base+' · uploads '+items.length;
       }
     }catch(err){
-      clearTimeout(feedTimer);
+      failed=true;clearTimeout(feedTimer);
       var errorCode=await privateFeedErrorCode(err);
       if(!privateSessionCurrent())return;
       console.warn('Selection TV private uploads unavailable',err);
@@ -578,6 +579,9 @@
       if(status){status.textContent=errorCode==='forum_authentication_failed'?'Vos Uploads indisponible · connexion au forum refusée':'Vos Uploads indisponible · réessai automatique';status.className='selectionTvBridgeStatus err'}
     }finally{
       clearTimeout(feedTimer);privateBusy=false;
+      // A successful request already answers a retry received meanwhile. A
+      // failed one does not: honour that retry once instead of losing it.
+      if(failed&&privateRetryQueued)loadPrivateUploads();
     }
   }
 
@@ -589,7 +593,7 @@
   window.addEventListener('message',function(e){
     if(e.source!==frame.contentWindow||e.origin!==CHILD_ORIGIN||!e.data)return;
     if(e.data.type==='selection-tv:jellyfin-private-retry'){
-      if(privateBusy){sendPrivate();return}
+      if(privateBusy){privateRetryQueued=true;sendPrivate();return}
       lastPrivatePayload=null;loadPrivateUploads();
     }
     if(e.data.type==='selection-tv:jellyfin-private-ready'){
