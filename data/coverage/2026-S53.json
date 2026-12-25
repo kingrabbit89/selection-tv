@@ -377,7 +377,7 @@
     "extraction_scope": "all-programmes",
     "parser": "telerama_six_column_graphik_v1",
     "grid_pages": 28,
-    "rows": 3016,
+    "rows": 3051,
     "imported_at": "2026-12-25T15:15:30.193Z",
     "printed_scope": {
       "13e Rue": {
@@ -694,7 +694,1674 @@
       "Le magazine n’imprime pas toutes les heures : aucune chaîne n’est relevée comme complète. Les heures non imprimées (films de nuit ou du matin des chaînes cinéma notamment) ne sont pas relevées ; les compléter par l’import Web ordinaire seulement si une piste l’exige.",
       "La nuit 00:00–05:59 du premier samedi est imprimée dans le numéro précédent."
     ],
-    "transcription_review": null
+    "transcription_review": {
+      "reviewed_at": "2026-12-25T15:14:44.000Z",
+      "method": "Relecture visuelle intégrale de 10 pages du PDF Télérama nos 4015-4016, rendues avec pypdfium2 et lues à l’écran : les 7 pages TNT (100, 106, 112, 118, 124, 130, 136, une par jour, échelle 3, six tuiles par page) et les 3 pages partiellement vides (101, 121, 131, échelle 2,6, deux tuiles). 1010 lignes extraites comparées une à une à l’imprimé (heure, chaîne, titre, date après minuit). Relecture sur recadrage à l’échelle 3 des 41 entrées rejetées et de 37 titres suspects (ligatures, exposants, césures, titres coupés). Rapprochement automatique de toutes les heures en gras de la couche texte des 28 pages avec l’extraction, puis lecture à l’image des écarts. Lecture de tous les titres distincts extraits. Encadrés « Le choix de Télérama » des 7 doubles pages relus à l’image et rapprochés de l’inventaire (19 créneaux, tous présents).",
+      "pages_reread": [
+        100,
+        106,
+        112,
+        118,
+        124,
+        130,
+        136,
+        101,
+        121,
+        131
+      ],
+      "sampled_rows": [
+        {
+          "date": "2026-12-26",
+          "pdf_page": 100,
+          "title": "Affaire conclue : la vie des objets",
+          "start": "16:15",
+          "channel": "France 2",
+          "decision": "corrected",
+          "note": "Ligature « ff » perdue ; imprimé « Affaire conclue : la vie des objets » (p. 100).",
+          "extracted_title": "Afaire conclue : la vie des objets"
+        },
+        {
+          "date": "2026-12-26",
+          "pdf_page": 100,
+          "title": "Affaires sensibles",
+          "start": "17:10",
+          "channel": "France 2",
+          "decision": "corrected",
+          "note": "Ligature « ff » perdue ; imprimé « Affaires sensibles » (p. 100).",
+          "extracted_title": "Afaires sensibles"
+        },
+        {
+          "date": "2026-12-26",
+          "pdf_page": 100,
+          "title": "45e Festival mondial du cirque de demain",
+          "start": "20:50",
+          "channel": "Arte",
+          "decision": "corrected",
+          "note": "Exposant perdu ; imprimé « 45e Festival mondial du cirque de demain » (p. 100).",
+          "extracted_title": "e 45 Festival mondial du cirque de demain"
+        },
+        {
+          "date": "2026-12-26",
+          "pdf_page": 100,
+          "title": "Okoo-koo",
+          "start": "20:50",
+          "channel": "France 4",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-26",
+          "pdf_page": 100,
+          "title": "Les Enfants du temps",
+          "start": "21:00",
+          "channel": "France 4",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-26",
+          "pdf_page": 100,
+          "title": "Crazy Horse, un cabaret nommé désir",
+          "start": "22:25",
+          "channel": "Arte",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-26",
+          "pdf_page": 100,
+          "title": "Échappées belles",
+          "start": "22:35",
+          "channel": "France 5",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-26",
+          "pdf_page": 100,
+          "title": "Meurtres à...",
+          "start": "22:40",
+          "channel": "France 3",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-26",
+          "pdf_page": 100,
+          "title": "Il était une fois... le triomphe de la fantasy",
+          "start": "22:50",
+          "channel": "France 4",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-26",
+          "pdf_page": 100,
+          "title": "Franco Dragone : Du Cirque du Soleil au grand rêve",
+          "start": "23:20",
+          "channel": "Arte",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-26",
+          "pdf_page": 100,
+          "title": "Quelle époque !",
+          "start": "23:35",
+          "channel": "France 2",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-26",
+          "pdf_page": 100,
+          "title": "Star academy, retour au château",
+          "start": "23:45",
+          "channel": "TF1",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-26",
+          "pdf_page": 101,
+          "title": "Dumbo",
+          "start": "21:10",
+          "channel": "M6",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-26",
+          "pdf_page": 101,
+          "title": "NCIS : Los Angeles",
+          "start": "23:15",
+          "channel": "M6",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-27",
+          "pdf_page": 100,
+          "title": "Coppélia : Ballet national de Lituanie",
+          "start": "00:15",
+          "channel": "Arte",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-27",
+          "pdf_page": 100,
+          "title": "Coppelia",
+          "start": "01:45",
+          "channel": "Arte",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-27",
+          "pdf_page": 100,
+          "title": "Bayerisches Staatsorchester : 500 ans",
+          "start": "03:00",
+          "channel": "Arte",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-27",
+          "pdf_page": 100,
+          "title": "Voyage gourmand",
+          "start": "03:55",
+          "channel": "Arte",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-27",
+          "pdf_page": 100,
+          "title": "Affaire conclue, tout le monde a quelque chose à vendre",
+          "start": "04:05",
+          "channel": "France 2",
+          "decision": "corrected",
+          "note": "Ligature « ff » perdue ; imprimé « Affaire conclue, tout le monde a quelque chose à vendre » (p. 100).",
+          "extracted_title": "Afaire conclue, tout le monde a quelque chose à vendre"
+        },
+        {
+          "date": "2026-12-27",
+          "pdf_page": 106,
+          "title": "Sophia Loren, une destinée particulière",
+          "start": "20:05",
+          "channel": "Arte",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-27",
+          "pdf_page": 106,
+          "title": "La Chute de l’Empire romain",
+          "start": "21:00",
+          "channel": "Arte",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-27",
+          "pdf_page": 106,
+          "title": "Casse-Noisette ou le Royaume de la nuit",
+          "start": "21:00",
+          "channel": "France 4",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-27",
+          "pdf_page": 106,
+          "title": "La Grande Vadrouille",
+          "start": "21:10",
+          "channel": "France 2",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-27",
+          "pdf_page": 106,
+          "title": "Mercato",
+          "start": "21:10",
+          "channel": "TF1",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-27",
+          "pdf_page": 106,
+          "title": "Mystères au paradis : Le plus beau cadeau de Noël",
+          "start": "22:05",
+          "channel": "France 3",
+          "decision": "added",
+          "note": "Entrée rejetée par l’extraction (sous-titre d’épisode en italique, sans titre gras) ; imprimé « 22.05 Le plus beau cadeau de Noël » dans la case « Mystères au paradis » (p. 106).",
+          "bbox": [
+            206.74,
+            482.49,
+            288.8,
+            489.23
+          ]
+        },
+        {
+          "date": "2026-12-27",
+          "pdf_page": 106,
+          "title": "Le Père Noël est une ordure",
+          "start": "22:35",
+          "channel": "France 4",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-27",
+          "pdf_page": 106,
+          "title": "Le Siècle des explorateurs",
+          "start": "22:35",
+          "channel": "France 5",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-27",
+          "pdf_page": 106,
+          "title": "Mystères au paradis",
+          "start": "23:05",
+          "channel": "France 3",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-27",
+          "pdf_page": 106,
+          "title": "La Folle Aventure de Louis de Funès",
+          "start": "23:15",
+          "channel": "France 2",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-27",
+          "pdf_page": 106,
+          "title": "Rumba la vie",
+          "start": "23:25",
+          "channel": "TF1",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-27",
+          "pdf_page": 106,
+          "title": "Le Siècle des explorateurs : Sur terre et dans les cieux",
+          "start": "23:30",
+          "channel": "France 5",
+          "decision": "added",
+          "note": "Entrée rejetée par l’extraction (sous-titre d’épisode en italique, sans titre gras) ; imprimé « 23.30 Sur terre et dans les cieux » dans la case « Le Siècle des explorateurs » (p. 106).",
+          "bbox": [
+            389.43,
+            569.51,
+            437.66,
+            576.25
+          ]
+        },
+        {
+          "date": "2026-12-27",
+          "pdf_page": 106,
+          "title": "Le Songe d’une nuit d’été",
+          "start": "23:55",
+          "channel": "Arte",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-27",
+          "pdf_page": 107,
+          "title": "Programmes de nuit",
+          "start": "05:00",
+          "channel": "L’Équipe",
+          "decision": "added",
+          "note": "Ligne imprimée « 5.00 Programmes de nuit », absente de l’extraction (p. 107).",
+          "bbox": [
+            485.09,
+            63.01,
+            541.38,
+            76.51
+          ]
+        },
+        {
+          "date": "2026-12-27",
+          "pdf_page": 107,
+          "title": "Un village français : La java bleue",
+          "start": "21:50",
+          "channel": "LCP",
+          "decision": "added",
+          "note": "Entrée rejetée par l’extraction (sous-titre d’épisode en italique, sans titre gras) ; imprimé « 21.50 La java bleue » dans la case « Un village français » (p. 107).",
+          "bbox": [
+            118.3,
+            447.51,
+            197.76,
+            454.24
+          ]
+        },
+        {
+          "date": "2026-12-27",
+          "pdf_page": 107,
+          "title": "Un village français : Une chance sur deux",
+          "start": "22:45",
+          "channel": "LCP",
+          "decision": "added",
+          "note": "Entrée rejetée par l’extraction (sous-titre d’épisode en italique, sans titre gras) ; imprimé « 22.45 Une chance sur deux » dans la case « Un village français » (p. 107).",
+          "bbox": [
+            118.3,
+            454.66,
+            186.83,
+            461.24
+          ]
+        },
+        {
+          "date": "2026-12-27",
+          "pdf_page": 107,
+          "title": "Un village français : Le choix",
+          "start": "23:30",
+          "channel": "LCP",
+          "decision": "added",
+          "note": "Entrée rejetée par l’extraction (sous-titre d’épisode en italique, sans titre gras) ; imprimé « 23.30 Le choix » dans la case « Un village français » (p. 107).",
+          "bbox": [
+            118.29,
+            468.51,
+            185.07,
+            475.24
+          ]
+        },
+        {
+          "date": "2026-12-27",
+          "pdf_page": 108,
+          "title": "Jeunesse...",
+          "start": "05:10",
+          "channel": "Canal+ Kids",
+          "decision": "added",
+          "note": "Entrée rejetée par l’extraction ; imprimé « 5.10 Jeunesse… » en tête de colonne (p. 108).",
+          "bbox": [
+            206.6,
+            61.76,
+            229.06,
+            69.6
+          ]
+        },
+        {
+          "date": "2026-12-27",
+          "pdf_page": 109,
+          "title": "Exhibition on Screen",
+          "start": "21:40",
+          "channel": "Museum",
+          "decision": "corrected",
+          "note": "Titre coupé en fin de ligne ; imprimé « 21.40 Exhibition on Screen (GB, 2014 et 2013 et 2018) » (p. 109).",
+          "extracted_title": "Exhibition on"
+        },
+        {
+          "date": "2026-12-28",
+          "pdf_page": 106,
+          "title": "Le pitch cinéma",
+          "start": "00:55",
+          "channel": "France 2",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-28",
+          "pdf_page": 106,
+          "title": "Le Père Noël aime les bêtises... et Bruno Guillon",
+          "start": "01:00",
+          "channel": "France 2",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-28",
+          "pdf_page": 106,
+          "title": "Derrière les roseaux",
+          "start": "02:40",
+          "channel": "Arte",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-28",
+          "pdf_page": 106,
+          "title": "Les enfants de la télé",
+          "start": "03:15",
+          "channel": "France 2",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-28",
+          "pdf_page": 107,
+          "title": "MMA",
+          "start": "00:00",
+          "channel": "L’Équipe",
+          "decision": "added",
+          "note": "Ligne imprimée « 0.00 MMA → 5.00 » sous Fléchettes, absente de l’extraction (p. 107).",
+          "bbox": [
+            485.14,
+            428.82,
+            549.74,
+            436.74
+          ]
+        },
+        {
+          "date": "2026-12-28",
+          "pdf_page": 109,
+          "title": "Kian Soltani, Camerata Salzburg",
+          "start": "00:35",
+          "channel": "Mezzo Live",
+          "decision": "corrected",
+          "note": "Deux-points final parasite ; le programme en italique « Mozart, Boccherini » suit le titre (p. 109).",
+          "extracted_title": "Kian Soltani, Camerata Salzburg :"
+        },
+        {
+          "date": "2026-12-28",
+          "pdf_page": 112,
+          "title": "E.T., l’extraterrestre",
+          "start": "13:50",
+          "channel": "France 2",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-28",
+          "pdf_page": 112,
+          "title": "Affaire conclue, tout le monde a quelque chose à vendre",
+          "start": "15:45",
+          "channel": "France 2",
+          "decision": "corrected",
+          "note": "Ligature « ff » perdue ; imprimé « Affaire conclue, tout le monde a quelque chose à vendre » (p. 112).",
+          "extracted_title": "Afaire conclue, tout le monde a quelque chose à vendre"
+        },
+        {
+          "date": "2026-12-28",
+          "pdf_page": 112,
+          "title": "Un si grand soleil",
+          "start": "20:25",
+          "channel": "France 3",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-28",
+          "pdf_page": 112,
+          "title": "50 nuances de Grecs",
+          "start": "20:50",
+          "channel": "Arte",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-28",
+          "pdf_page": 112,
+          "title": "Le Cardinal",
+          "start": "20:55",
+          "channel": "Arte",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-28",
+          "pdf_page": 112,
+          "title": "Il était une fois La Belle au bois dormant",
+          "start": "21:00",
+          "channel": "France 4",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-28",
+          "pdf_page": 112,
+          "title": "Les Choristes",
+          "start": "21:10",
+          "channel": "France 3",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-28",
+          "pdf_page": 112,
+          "title": "Les Aventuriers de l’Égypte antique : Le fabuleux trésor (1922-1932)",
+          "start": "21:55",
+          "channel": "France 5",
+          "decision": "added",
+          "note": "Entrée rejetée par l’extraction (sous-titre d’épisode en italique, sans titre gras) ; imprimé « 21.55 Le fabuleux trésor (1922-1932) » dans la case « Les Aventuriers de l’Égypte antique » (p. 112).",
+          "bbox": [
+            389.43,
+            464,
+            463.52,
+            470.53
+          ]
+        },
+        {
+          "date": "2026-12-28",
+          "pdf_page": 112,
+          "title": "Meurtres au paradis",
+          "start": "22:45",
+          "channel": "France 2",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-28",
+          "pdf_page": 112,
+          "title": "Emmène-moi d’où je viens",
+          "start": "22:45",
+          "channel": "France 3",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-28",
+          "pdf_page": 112,
+          "title": "Joséphine, ange gardien",
+          "start": "23:05",
+          "channel": "TF1",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-28",
+          "pdf_page": 112,
+          "title": "Romy et Magda Schneider : mère, fille, rivales ?",
+          "start": "23:50",
+          "channel": "Arte",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-28",
+          "pdf_page": 112,
+          "title": "Orchestre national du Capitole de Toulouse : Testaments",
+          "start": "23:50",
+          "channel": "France 4",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-28",
+          "pdf_page": 112,
+          "title": "C dans l’air",
+          "start": "23:50",
+          "channel": "France 5",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-28",
+          "pdf_page": 113,
+          "title": "Faites entrer l’accusé : Les démembreuses de Rouen",
+          "start": "22:30",
+          "channel": "RMC Life",
+          "decision": "added",
+          "note": "Entrée rejetée par l’extraction (sous-titre d’épisode en italique, sans titre gras) ; imprimé « 22.30 Les démembreuses de Rouen » dans la case « Faites entrer l’accusé » (p. 113).",
+          "bbox": [
+            209.6,
+            693.05,
+            288.51,
+            699.63
+          ]
+        },
+        {
+          "date": "2026-12-28",
+          "pdf_page": 113,
+          "title": "Faites entrer l’accusé : Alexandre Verdure et l’inconnue du Frasnois",
+          "start": "23:55",
+          "channel": "RMC Life",
+          "decision": "added",
+          "note": "Entrée rejetée par l’extraction (sous-titre d’épisode en italique, sans titre gras) ; imprimé « 23.55 Alexandre Verdure et l’inconnue du Frasnois » dans la case « Faites entrer l’accusé » (p. 113).",
+          "bbox": [
+            209.6,
+            707.06,
+            286.94,
+            713.63
+          ]
+        },
+        {
+          "date": "2026-12-29",
+          "pdf_page": 112,
+          "title": "Un lac des cygnes",
+          "start": "00:40",
+          "channel": "Arte",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-29",
+          "pdf_page": 112,
+          "title": "Un dimanche à la campagne",
+          "start": "01:45",
+          "channel": "France 2",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-29",
+          "pdf_page": 112,
+          "title": "Invisibles, les travailleurs venus de l’Est",
+          "start": "02:30",
+          "channel": "Arte",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-29",
+          "pdf_page": 112,
+          "title": "Affaire conclue, tout le monde a quelque chose à vendre",
+          "start": "03:35",
+          "channel": "France 2",
+          "decision": "corrected",
+          "note": "Ligature « ff » perdue ; imprimé « Affaire conclue, tout le monde a quelque chose à vendre » (p. 112).",
+          "extracted_title": "Afaire conclue, tout le monde a quelque chose à vendre"
+        },
+        {
+          "date": "2026-12-29",
+          "pdf_page": 112,
+          "title": "Cuisines des terroirs",
+          "start": "04:05",
+          "channel": "Arte",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-29",
+          "pdf_page": 118,
+          "title": "Affaire conclue, tout le monde a quelque chose à vendre",
+          "start": "15:15",
+          "channel": "France 2",
+          "decision": "corrected",
+          "note": "Ligature « ff » perdue ; imprimé « Affaire conclue, tout le monde a quelque chose à vendre » (p. 118).",
+          "extracted_title": "Afaire conclue, tout le monde a quelque chose à vendre"
+        },
+        {
+          "date": "2026-12-29",
+          "pdf_page": 118,
+          "title": "Flow, le chat qui n’avait plus peur de l’eau",
+          "start": "20:55",
+          "channel": "Arte",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-29",
+          "pdf_page": 118,
+          "title": "Lorie Party",
+          "start": "21:00",
+          "channel": "France 4",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-29",
+          "pdf_page": 118,
+          "title": "Les Éternels",
+          "start": "21:10",
+          "channel": "TF1",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-29",
+          "pdf_page": 118,
+          "title": "Tom et Lola : Hors la loi",
+          "start": "22:00",
+          "channel": "France 3",
+          "decision": "added",
+          "note": "Entrée rejetée par l’extraction (sous-titre d’épisode en italique, sans titre gras) ; imprimé « 22.00 Hors la loi » dans la case « Tom et Lola » (p. 118).",
+          "bbox": [
+            206.74,
+            482.5,
+            279.71,
+            489.16
+          ]
+        },
+        {
+          "date": "2026-12-29",
+          "pdf_page": 118,
+          "title": "Le Grand Noël des animaux",
+          "start": "22:20",
+          "channel": "Arte",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-29",
+          "pdf_page": 118,
+          "title": "Tom et Lola",
+          "start": "22:50",
+          "channel": "France 3",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-29",
+          "pdf_page": 118,
+          "title": "La Boum éternelle : histoire d’un grand film sans prétention",
+          "start": "22:50",
+          "channel": "France 4",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-29",
+          "pdf_page": 118,
+          "title": "Basique, le concert",
+          "start": "23:25",
+          "channel": "France 2",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-29",
+          "pdf_page": 118,
+          "title": "Laponie, la légende des premières montagnes",
+          "start": "23:30",
+          "channel": "Arte",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-29",
+          "pdf_page": 118,
+          "title": "Tom et Lola : Astronomie et plus",
+          "start": "23:40",
+          "channel": "France 3",
+          "decision": "added",
+          "note": "Entrée rejetée par l’extraction (sous-titre d’épisode en italique, sans titre gras) ; imprimé « 23.40 Astronomie et plus » dans la case « Tom et Lola » (p. 118).",
+          "bbox": [
+            206.74,
+            602.01,
+            263.4,
+            608.54
+          ]
+        },
+        {
+          "date": "2026-12-29",
+          "pdf_page": 118,
+          "title": "Le Noël sans fin de la famille Berger",
+          "start": "23:45",
+          "channel": "TF1",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-29",
+          "pdf_page": 118,
+          "title": "C dans l’air",
+          "start": "23:50",
+          "channel": "France 5",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-29",
+          "pdf_page": 119,
+          "title": "Un trésor dans votre maison",
+          "start": "07:25",
+          "channel": "6ter",
+          "decision": "corrected",
+          "note": "Point final parasite ; imprimé « 7.25 Un trésor dans votre maison Timbres. » (p. 119).",
+          "extracted_title": "Un trésor dans votre maison ."
+        },
+        {
+          "date": "2026-12-29",
+          "pdf_page": 120,
+          "title": "Le Crime du 3e étage",
+          "start": "10:40",
+          "channel": "Canal+",
+          "decision": "corrected",
+          "note": "Titre coupé à l’exposant ; imprimé « 10.40 TT Le Crime du 3e étage De Rémi Bezançon (Fr, 2026) » (p. 120).",
+          "extracted_title": "Le Crime"
+        },
+        {
+          "date": "2026-12-29",
+          "pdf_page": 121,
+          "title": "L’Affaire Bovary",
+          "start": "12:40",
+          "channel": "Toute l’Histoire",
+          "decision": "corrected",
+          "note": "Ligature « ff » perdue ; imprimé « L’Affaire Bovary » (p. 121).",
+          "extracted_title": "L’Afaire Bovary"
+        },
+        {
+          "date": "2026-12-30",
+          "pdf_page": 118,
+          "title": "Les Géants du Groenland",
+          "start": "00:15",
+          "channel": "Arte",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-30",
+          "pdf_page": 118,
+          "title": "Basique, le concert : Claudio Capéo",
+          "start": "00:35",
+          "channel": "France 2",
+          "decision": "added",
+          "note": "Entrée rejetée par l’extraction (sous-titre d’épisode en italique, sans titre gras) ; imprimé « 0.35 Claudio Capéo » dans la case « Basique, le concert » (p. 118).",
+          "bbox": [
+            115.47,
+            546,
+            178.19,
+            552.53
+          ]
+        },
+        {
+          "date": "2026-12-30",
+          "pdf_page": 118,
+          "title": "Silex and the City, le film",
+          "start": "01:00",
+          "channel": "Arte",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-30",
+          "pdf_page": 118,
+          "title": "Basique, le concert : Helena",
+          "start": "01:35",
+          "channel": "France 2",
+          "decision": "added",
+          "note": "Entrée rejetée par l’extraction (sous-titre d’épisode en italique, sans titre gras) ; imprimé « 1.35 Helena » dans la case « Basique, le concert » (p. 118).",
+          "bbox": [
+            115.47,
+            553,
+            153.2,
+            559.66
+          ]
+        },
+        {
+          "date": "2026-12-30",
+          "pdf_page": 118,
+          "title": "Les Mystères d’une âme",
+          "start": "02:20",
+          "channel": "Arte",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-30",
+          "pdf_page": 118,
+          "title": "Journal météo climat outre-mer",
+          "start": "02:40",
+          "channel": "France 2",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-30",
+          "pdf_page": 118,
+          "title": "Affaire conclue, tout le monde a quelque chose à vendre",
+          "start": "02:45",
+          "channel": "France 2",
+          "decision": "corrected",
+          "note": "Ligature « ff » perdue ; imprimé « Affaire conclue, tout le monde a quelque chose à vendre » (p. 118).",
+          "extracted_title": "Afaire conclue, tout le monde a quelque chose à vendre"
+        },
+        {
+          "date": "2026-12-30",
+          "pdf_page": 118,
+          "title": "La Route Napoléon, de l’île d’Elbe aux Tuileries",
+          "start": "04:20",
+          "channel": "France 2",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-30",
+          "pdf_page": 124,
+          "title": "Le Reptile",
+          "start": "13:50",
+          "channel": "France 3",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-30",
+          "pdf_page": 124,
+          "title": "Colibri, l’oiseau impossible",
+          "start": "15:40",
+          "channel": "Arte",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-30",
+          "pdf_page": 124,
+          "title": "Affaire conclue, tout le monde a quelque chose à vendre",
+          "start": "15:45",
+          "channel": "France 2",
+          "decision": "corrected",
+          "note": "Ligature « ff » perdue ; imprimé « Affaire conclue, tout le monde a quelque chose à vendre » (p. 124).",
+          "extracted_title": "Afaire conclue, tout le monde a quelque chose à vendre"
+        },
+        {
+          "date": "2026-12-30",
+          "pdf_page": 124,
+          "title": "Congo : La clairière aux milliers d’éléphants",
+          "start": "16:35",
+          "channel": "Arte",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-30",
+          "pdf_page": 124,
+          "title": "Elizabeth",
+          "start": "20:55",
+          "channel": "Arte",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-30",
+          "pdf_page": 124,
+          "title": "Pierre et le loup raconté par Alex Vizorek",
+          "start": "21:00",
+          "channel": "France 4",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-30",
+          "pdf_page": 124,
+          "title": "Les Années 90, une génération de tubes",
+          "start": "21:10",
+          "channel": "France 3",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-30",
+          "pdf_page": 124,
+          "title": "Lucky Luke : Marshal City",
+          "start": "21:45",
+          "channel": "France 2",
+          "decision": "added",
+          "note": "Entrée rejetée par l’extraction (sous-titre d’épisode en italique, sans titre gras) ; imprimé « 21.45 Marshal City » dans la case « Lucky Luke » (p. 124).",
+          "bbox": [
+            115.46,
+            461.5,
+            190.96,
+            468.24
+          ]
+        },
+        {
+          "date": "2026-12-30",
+          "pdf_page": 124,
+          "title": "Le Carnaval des animaux",
+          "start": "22:10",
+          "channel": "France 4",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-30",
+          "pdf_page": 124,
+          "title": "Lucky Luke : Le complot",
+          "start": "22:20",
+          "channel": "France 2",
+          "decision": "added",
+          "note": "Entrée rejetée par l’extraction (sous-titre d’épisode en italique, sans titre gras) ; imprimé « 22.20 Le complot » dans la case « Lucky Luke » (p. 124).",
+          "bbox": [
+            115.46,
+            468.5,
+            186.13,
+            475.24
+          ]
+        },
+        {
+          "date": "2026-12-30",
+          "pdf_page": 124,
+          "title": "Avengers : Endgame (Extended)",
+          "start": "22:40",
+          "channel": "TF1",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-30",
+          "pdf_page": 124,
+          "title": "Lucky Luke : Retour aux origines",
+          "start": "22:55",
+          "channel": "France 2",
+          "decision": "added",
+          "note": "Entrée rejetée par l’extraction (sous-titre d’épisode en italique, sans titre gras) ; imprimé « 22.55 Retour aux origines » dans la case « Lucky Luke » (p. 124).",
+          "bbox": [
+            115.46,
+            475.5,
+            157.49,
+            482.24
+          ]
+        },
+        {
+          "date": "2026-12-30",
+          "pdf_page": 124,
+          "title": "Andrea Bocelli : Parce que j’y crois",
+          "start": "23:00",
+          "channel": "Arte",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-30",
+          "pdf_page": 124,
+          "title": "Les Années 80, une génération de tubes",
+          "start": "23:00",
+          "channel": "France 3",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-30",
+          "pdf_page": 124,
+          "title": "Passage des arts",
+          "start": "23:10",
+          "channel": "France 4",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-30",
+          "pdf_page": 124,
+          "title": "Lucky Luke, making of",
+          "start": "23:30",
+          "channel": "France 2",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-30",
+          "pdf_page": 124,
+          "title": "C dans l’air",
+          "start": "23:35",
+          "channel": "France 5",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-30",
+          "pdf_page": 125,
+          "title": "Le 12e Homme",
+          "start": "23:15",
+          "channel": "Novo19",
+          "decision": "corrected",
+          "note": "Titre coupé à l’exposant ; imprimé « 23.15 Le 12e Homme Film de guerre d’Harald Zwart (Nor, 2017) » (p. 125).",
+          "extracted_title": "Le 12"
+        },
+        {
+          "date": "2026-12-30",
+          "pdf_page": 126,
+          "title": "Le Crime du 3e étage",
+          "start": "14:15",
+          "channel": "Canal+",
+          "decision": "corrected",
+          "note": "Titre coupé à l’exposant ; imprimé « 14.15 Le Crime du 3e étage » (p. 126).",
+          "extracted_title": "Le Crime"
+        },
+        {
+          "date": "2026-12-30",
+          "pdf_page": 127,
+          "title": "Concours Mahler de direction d’orchestre 2026 : Concert final",
+          "start": "16:50",
+          "channel": "Mezzo",
+          "decision": "corrected",
+          "note": "Deux programmes fusionnés à l’extraction ; imprimé « 16.50 Concours Mahler de direction d’orchestre 2026 : Concert final » puis « 18.20 TTT Le Songe d’une nuit d’été » (p. 127) ; la seconde ligne est ajoutée séparément.",
+          "extracted_title": "Concours Mahler de direction d’orchestre 2026 : Concert final 18.20 Le Songe d’une nuit d’été"
+        },
+        {
+          "date": "2026-12-30",
+          "pdf_page": 127,
+          "title": "Le Songe d’une nuit d’été",
+          "start": "18:20",
+          "channel": "Mezzo",
+          "decision": "added",
+          "note": "Ligne fusionnée à l’extraction avec « Concours Mahler » ; imprimé « 18.20 TTT Le Songe d’une nuit d’été Ballet. Chorégraphie : Neumeier » (p. 127).",
+          "bbox": [
+            125.74,
+            195,
+            203.64,
+            209.62
+          ]
+        },
+        {
+          "date": "2026-12-30",
+          "pdf_page": 127,
+          "title": "Dans la peau des dictateurs : Étendre son territoire",
+          "start": "21:40",
+          "channel": "Histoire TV",
+          "decision": "added",
+          "note": "Entrée rejetée par l’extraction (sous-titre d’épisode en italique, sans titre gras) ; imprimé « 21.40 Étendre son territoire » dans la case « Dans la peau des dictateurs » (p. 127).",
+          "bbox": [
+            209.62,
+            298.83,
+            255.15,
+            305.56
+          ]
+        },
+        {
+          "date": "2026-12-30",
+          "pdf_page": 127,
+          "title": "Dans la peau des dictateurs : La chute",
+          "start": "22:35",
+          "channel": "Histoire TV",
+          "decision": "added",
+          "note": "Entrée rejetée par l’extraction (sous-titre d’épisode en italique, sans titre gras) ; imprimé « 22.35 La chute » dans la case « Dans la peau des dictateurs » (p. 127).",
+          "bbox": [
+            209.61,
+            312.83,
+            271.9,
+            319.56
+          ]
+        },
+        {
+          "date": "2026-12-31",
+          "pdf_page": 124,
+          "title": "Fais pas ci, fais pas ça",
+          "start": "00:15",
+          "channel": "France 2",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-31",
+          "pdf_page": 124,
+          "title": "Seniors on Ice",
+          "start": "00:30",
+          "channel": "Arte",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-31",
+          "pdf_page": 124,
+          "title": "Tax Wars : La guerre des impôts",
+          "start": "02:20",
+          "channel": "Arte",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-31",
+          "pdf_page": 124,
+          "title": "Cuisines des terroirs",
+          "start": "03:55",
+          "channel": "Arte",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-31",
+          "pdf_page": 125,
+          "title": "MMA",
+          "start": "00:00",
+          "channel": "L’Équipe",
+          "decision": "added",
+          "note": "Ligne imprimée « 0.00 MMA → 5.00 » sous Fléchettes, absente de l’extraction (p. 125).",
+          "bbox": [
+            485.14,
+            491.82,
+            549.74,
+            499.74
+          ]
+        },
+        {
+          "date": "2026-12-31",
+          "pdf_page": 129,
+          "title": "Joli joli",
+          "start": "21:10",
+          "channel": "TFX",
+          "decision": "added",
+          "note": "Absente de la grille (colonne TFX imprimée vide p. 131) ; créneau imprimé dans l’en-tête de la critique p. 129 : « TTT 21.10 TFX Film / Joli joli », de Diastème (France, 2024), avis partagés.",
+          "bbox": [
+            419.69,
+            220.75,
+            492.36,
+            243.8
+          ]
+        },
+        {
+          "date": "2026-12-31",
+          "pdf_page": 130,
+          "title": "Le 48e Festival international du cirque de Monte-Carlo",
+          "start": "14:35",
+          "channel": "France 3",
+          "decision": "corrected",
+          "note": "Exposant perdu ; imprimé « Le 48e Festival international du cirque de Monte-Carlo » (p. 130).",
+          "extracted_title": "Le 48 Festival international du cirque de Monte-Carlo"
+        },
+        {
+          "date": "2026-12-31",
+          "pdf_page": 130,
+          "title": "Affaire conclue : la vie des objets",
+          "start": "16:40",
+          "channel": "France 2",
+          "decision": "corrected",
+          "note": "Ligature « ff » perdue ; imprimé « Affaire conclue : la vie des objets » (p. 130).",
+          "extracted_title": "Afaire conclue : la vie des objets"
+        },
+        {
+          "date": "2026-12-31",
+          "pdf_page": 130,
+          "title": "Affaire conclue, tout le monde a quelque chose à vendre",
+          "start": "17:10",
+          "channel": "France 2",
+          "decision": "corrected",
+          "note": "Ligature « ff » perdue ; imprimé « Affaire conclue, tout le monde a quelque chose à vendre » (p. 130).",
+          "extracted_title": "Afaire conclue, tout le monde a quelque chose à vendre"
+        },
+        {
+          "date": "2026-12-31",
+          "pdf_page": 130,
+          "title": "C à vous la suite",
+          "start": "20:00",
+          "channel": "France 5",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-31",
+          "pdf_page": 130,
+          "title": "50 Nuances de Grecs",
+          "start": "20:50",
+          "channel": "Arte",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-31",
+          "pdf_page": 130,
+          "title": "Les Cavaliers",
+          "start": "20:55",
+          "channel": "Arte",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-31",
+          "pdf_page": 130,
+          "title": "Spectaculaire",
+          "start": "21:00",
+          "channel": "France 4",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-31",
+          "pdf_page": 130,
+          "title": "La Vie parisienne",
+          "start": "21:05",
+          "channel": "France 5",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-31",
+          "pdf_page": 130,
+          "title": "Le grand bêtisier du 31",
+          "start": "21:10",
+          "channel": "TF1",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-31",
+          "pdf_page": 130,
+          "title": "Les Folies Gruss, 50 ans à Paris",
+          "start": "22:10",
+          "channel": "France 4",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-31",
+          "pdf_page": 130,
+          "title": "Alex Hugo",
+          "start": "22:40",
+          "channel": "France 3",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-31",
+          "pdf_page": 130,
+          "title": "John Wayne, l’Amérique à tout prix",
+          "start": "22:50",
+          "channel": "Arte",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-31",
+          "pdf_page": 130,
+          "title": "La grande soirée du 31 de Paris",
+          "start": "23:15",
+          "channel": "France 2",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-31",
+          "pdf_page": 130,
+          "title": "Gustave Caillebotte, héros discret de l’impressionnisme",
+          "start": "23:20",
+          "channel": "France 5",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-31",
+          "pdf_page": 130,
+          "title": "The Award",
+          "start": "23:40",
+          "channel": "France 4",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-31",
+          "pdf_page": 130,
+          "title": "Don Quichotte : Soirée de ballet",
+          "start": "23:45",
+          "channel": "Arte",
+          "decision": "matches"
+        },
+        {
+          "date": "2026-12-31",
+          "pdf_page": 131,
+          "title": "Carnac : sur les traces du royaume disparu",
+          "start": "16:30",
+          "channel": "LCP",
+          "decision": "corrected",
+          "note": "Espace perdue avant le deux-points ; imprimé « Carnac : sur les traces du royaume disparu » (p. 131).",
+          "extracted_title": "Carnac: sur les traces du royaume disparu"
+        },
+        {
+          "date": "2026-12-31",
+          "pdf_page": 133,
+          "title": "Les Dernières Heures...",
+          "start": "12:55",
+          "channel": "Histoire TV",
+          "decision": "corrected",
+          "note": "Titre coupé ; imprimé « 12.55 Les Dernières Heures… IIIe Reich » (p. 133).",
+          "extracted_title": "Les Dernières"
+        },
+        {
+          "date": "2026-12-31",
+          "pdf_page": 133,
+          "title": "Des trains pas comme les autres : Suède",
+          "start": "18:55",
+          "channel": "Ushuaïa TV",
+          "decision": "added",
+          "note": "Sous-ligne imprimée « 18.55 Suède » sous « 18.00 Des trains pas comme les autres », absente de l’extraction (p. 133).",
+          "bbox": [
+            399.65,
+            575.34,
+            454.44,
+            582.0400000000001
+          ]
+        },
+        {
+          "date": "2026-12-31",
+          "pdf_page": 133,
+          "title": "Des trains pas comme les autres : Portugal",
+          "start": "19:50",
+          "channel": "Ushuaïa TV",
+          "decision": "added",
+          "note": "Sous-ligne imprimée « 19.50 Portugal » sous « 18.00 Des trains pas comme les autres », absente de l’extraction (p. 133).",
+          "bbox": [
+            399.65,
+            582.34,
+            454.44,
+            589.0400000000001
+          ]
+        },
+        {
+          "date": "2026-12-31",
+          "pdf_page": 133,
+          "title": "Des trains pas comme les autres : Serbie",
+          "start": "20:50",
+          "channel": "Ushuaïa TV",
+          "decision": "added",
+          "note": "Sous-ligne imprimée « 20.50 Serbie » sous « 18.00 Des trains pas comme les autres », absente de l’extraction (p. 133).",
+          "bbox": [
+            399.65,
+            589.34,
+            454.44,
+            596.0400000000001
+          ]
+        },
+        {
+          "date": "2026-12-31",
+          "pdf_page": 133,
+          "title": "Légendes du ciel : Un nouvel ordre mondial",
+          "start": "21:45",
+          "channel": "Histoire TV",
+          "decision": "added",
+          "note": "Entrée rejetée par l’extraction (sous-titre d’épisode en italique, sans titre gras) ; imprimé « 21.45 Un nouvel ordre mondial » dans la case « Légendes du ciel » (p. 133).",
+          "bbox": [
+            209.62,
+            289.35,
+            277.94,
+            295.98
+          ]
+        },
+        {
+          "date": "2026-12-31",
+          "pdf_page": 133,
+          "title": "Des trains pas comme les autres : Finlandia",
+          "start": "21:45",
+          "channel": "Ushuaïa TV",
+          "decision": "added",
+          "note": "Sous-ligne imprimée « 21.45 Finlandia » sous « 18.00 Des trains pas comme les autres », absente de l’extraction (p. 133).",
+          "bbox": [
+            399.65,
+            596.34,
+            454.44,
+            603.0400000000001
+          ]
+        },
+        {
+          "date": "2026-12-31",
+          "pdf_page": 133,
+          "title": "Des trains pas comme les autres : USA",
+          "start": "22:35",
+          "channel": "Ushuaïa TV",
+          "decision": "added",
+          "note": "Sous-ligne imprimée « 22.35 USA » sous « 18.00 Des trains pas comme les autres », absente de l’extraction (p. 133).",
+          "bbox": [
+            399.65,
+            603.34,
+            454.44,
+            610.0400000000001
+          ]
+        },
+        {
+          "date": "2026-12-31",
+          "pdf_page": 133,
+          "title": "Légendes du ciel : Les pionniers",
+          "start": "22:40",
+          "channel": "Histoire TV",
+          "decision": "added",
+          "note": "Entrée rejetée par l’extraction (sous-titre d’épisode en italique, sans titre gras) ; imprimé « 22.40 Les pionniers » dans la case « Légendes du ciel » (p. 133).",
+          "bbox": [
+            209.62,
+            303.34,
+            285.57,
+            309.98
+          ]
+        },
+        {
+          "date": "2026-12-31",
+          "pdf_page": 133,
+          "title": "Légendes du ciel : La maîtrise des airs",
+          "start": "23:35",
+          "channel": "Histoire TV",
+          "decision": "added",
+          "note": "Entrée rejetée par l’extraction (sous-titre d’épisode en italique, sans titre gras) ; imprimé « 23.35 La maîtrise des airs » dans la case « Légendes du ciel » (p. 133).",
+          "bbox": [
+            209.62,
+            310.34,
+            287.38,
+            316.98
+          ]
+        },
+        {
+          "date": "2026-12-31",
+          "pdf_page": 133,
+          "title": "Des trains pas comme les autres : Australie du Sud",
+          "start": "23:35",
+          "channel": "Ushuaïa TV",
+          "decision": "added",
+          "note": "Sous-ligne imprimée « 23.35 Australie du Sud » sous « 18.00 Des trains pas comme les autres », absente de l’extraction (p. 133).",
+          "bbox": [
+            399.65,
+            610.3,
+            454.44,
+            617
+          ]
+        },
+        {
+          "date": "2027-01-01",
+          "pdf_page": 130,
+          "title": "Taratata fête le Zénith 1984",
+          "start": "01:15",
+          "channel": "France 2",
+          "decision": "matches"
+        },
+        {
+          "date": "2027-01-01",
+          "pdf_page": 130,
+          "title": "La Belle et la Bête",
+          "start": "01:30",
+          "channel": "Arte",
+          "decision": "matches"
+        },
+        {
+          "date": "2027-01-01",
+          "pdf_page": 130,
+          "title": "Rainer Maria Rilke : La poésie dans la peau",
+          "start": "03:00",
+          "channel": "Arte",
+          "decision": "matches"
+        },
+        {
+          "date": "2027-01-01",
+          "pdf_page": 130,
+          "title": "Journal Météo climat outre-mer",
+          "start": "03:25",
+          "channel": "France 2",
+          "decision": "matches"
+        },
+        {
+          "date": "2027-01-01",
+          "pdf_page": 132,
+          "title": "Escape from the 21st Century",
+          "start": "00:50",
+          "channel": "Ciné+ Festival",
+          "decision": "corrected",
+          "note": "Titre coupé à l’exposant ; imprimé « 0.50 TT Escape from the 21st Century De Yang Li (Chn, 2024) » (p. 132).",
+          "extracted_title": "Escape from"
+        },
+        {
+          "date": "2027-01-01",
+          "pdf_page": 136,
+          "title": "45e Festival mondial du cirque de demain",
+          "start": "10:45",
+          "channel": "Arte",
+          "decision": "corrected",
+          "note": "Exposant perdu ; imprimé « 45e Festival mondial du cirque de demain » (p. 136).",
+          "extracted_title": "45 Festival mondial du cirque de demain"
+        },
+        {
+          "date": "2027-01-01",
+          "pdf_page": 136,
+          "title": "Bronco Billy",
+          "start": "13:50",
+          "channel": "France 3",
+          "decision": "matches"
+        },
+        {
+          "date": "2027-01-01",
+          "pdf_page": 136,
+          "title": "Affaire conclue, tout le monde a quelque chose à vendre",
+          "start": "16:00",
+          "channel": "France 2",
+          "decision": "corrected",
+          "note": "Ligature « ff » perdue ; imprimé « Affaire conclue, tout le monde a quelque chose à vendre » (p. 136).",
+          "extracted_title": "Afaire conclue, tout le monde a quelque chose à vendre"
+        },
+        {
+          "date": "2027-01-01",
+          "pdf_page": 136,
+          "title": "Gene Kelly mène la danse",
+          "start": "20:05",
+          "channel": "Arte",
+          "decision": "matches"
+        },
+        {
+          "date": "2027-01-01",
+          "pdf_page": 136,
+          "title": "Boulevard du crépuscule",
+          "start": "21:00",
+          "channel": "Arte",
+          "decision": "matches"
+        },
+        {
+          "date": "2027-01-01",
+          "pdf_page": 136,
+          "title": "Elvis",
+          "start": "21:05",
+          "channel": "France 5",
+          "decision": "matches"
+        },
+        {
+          "date": "2027-01-01",
+          "pdf_page": 136,
+          "title": "Corsu Mezu Mezu, un soir au Vélodrome avec Patrick Fiori",
+          "start": "22:30",
+          "channel": "France 4",
+          "decision": "matches"
+        },
+        {
+          "date": "2027-01-01",
+          "pdf_page": 136,
+          "title": "Le Paradoxe Ginger Rogers",
+          "start": "22:50",
+          "channel": "Arte",
+          "decision": "matches"
+        },
+        {
+          "date": "2027-01-01",
+          "pdf_page": 136,
+          "title": "Astrid et Raphaëlle",
+          "start": "22:55",
+          "channel": "France 2",
+          "decision": "matches"
+        },
+        {
+          "date": "2027-01-01",
+          "pdf_page": 136,
+          "title": "Vendredi, tout est Booder",
+          "start": "23:05",
+          "channel": "TF1",
+          "decision": "matches"
+        },
+        {
+          "date": "2027-01-01",
+          "pdf_page": 136,
+          "title": "Le Père Noël aime les bêtises... et Bruno Guillon",
+          "start": "23:20",
+          "channel": "France 3",
+          "decision": "matches"
+        },
+        {
+          "date": "2027-01-01",
+          "pdf_page": 136,
+          "title": "Beau geste",
+          "start": "23:30",
+          "channel": "France 5",
+          "decision": "matches"
+        },
+        {
+          "date": "2027-01-01",
+          "pdf_page": 136,
+          "title": "Les Musiques de John Williams : D’Indiana Jones à Star Wars",
+          "start": "23:45",
+          "channel": "Arte",
+          "decision": "matches"
+        },
+        {
+          "date": "2027-01-01",
+          "pdf_page": 136,
+          "title": "Astrid et Raphaëlle : Sacrifice du fou",
+          "start": "23:50",
+          "channel": "France 2",
+          "decision": "added",
+          "note": "Entrée rejetée par l’extraction (sous-titre d’épisode en italique, sans titre gras) ; imprimé « 23.50 Sacrifice du fou » dans la case « Astrid et Raphaëlle » (p. 136).",
+          "bbox": [
+            115.46,
+            587.99,
+            200.77,
+            594.73
+          ]
+        },
+        {
+          "date": "2027-01-01",
+          "pdf_page": 138,
+          "title": "La 5e Vague",
+          "start": "18:55",
+          "channel": "Ciné+ Frisson",
+          "decision": "corrected",
+          "note": "Exposant perdu ; imprimé « 18.55 La 5e Vague De J. Blakeson (USA/GB, 2016) » (p. 138).",
+          "extracted_title": "La 5 Vague"
+        },
+        {
+          "date": "2027-01-01",
+          "pdf_page": 139,
+          "title": "Les Trains du crime : Un cadavre dans le tunnel",
+          "start": "21:35",
+          "channel": "Histoire TV",
+          "decision": "added",
+          "note": "Entrée rejetée par l’extraction (sous-titre d’épisode en italique, sans titre gras) ; imprimé « 21.35 Un cadavre dans le tunnel » dans la case « Les Trains du crime » (p. 139).",
+          "bbox": [
+            209.62,
+            289.33,
+            265.62,
+            296.06
+          ]
+        },
+        {
+          "date": "2027-01-01",
+          "pdf_page": 139,
+          "title": "Les Trains du crime : Le tueur de policier",
+          "start": "22:20",
+          "channel": "Histoire TV",
+          "decision": "added",
+          "note": "Entrée rejetée par l’extraction (sous-titre d’épisode en italique, sans titre gras) ; imprimé « 22.20 Le tueur de policier » dans la case « Les Trains du crime » (p. 139).",
+          "bbox": [
+            209.62,
+            303.33,
+            256.18,
+            310.06
+          ]
+        }
+      ],
+      "discrepancies": [
+        "p. 101 (samedi 26 déc.) : colonnes imprimées sans aucun programme pour 6ter, CStar, Gulli, L’Équipe, Novo19, RMC Découverte, RMC Life, RMC Story, T18, TF1 Séries Films, TFX, TMC, W9 ; les bandeaux W9, L’Équipe, CStar, 6ter et RMC Life 21.10, TMC 21.15 (T) et Gulli 21.05 portent une heure sans titre. Défaut de mise en page du magazine, limite consignée et non comblée.",
+        "p. 121 (mardi 29 déc., « AUTRES CHAÎNES ») : colonnes imprimées sans aucun programme pour 13e Rue, Action, Comédie+, Mezzo Live, Museum, Planète+, Polar+, Série Club, TCM Cinéma, TV Breizh, TV5MONDE, Téva, Ushuaïa TV ; bandeaux TCM Cinéma 20.50 (TTTT), Mezzo 20.30 et Histoire TV 20.50 sans titre, et deux encadrés du « Choix de Télérama » réduits à leur photo.",
+        "p. 131 (jeudi 31 déc.) : colonnes imprimées sans aucun programme pour 6ter, CStar, Gulli, L’Équipe, Novo19, RMC Découverte, RMC Life, RMC Story, T18, TF1 Séries Films, TFX, W9 ; bandeaux W9, L’Équipe, CStar, 6ter et RMC Life 21.10 et Gulli 21.05 (T) sans titre, « 23.25 » de TMC sans titre. Seul « Joli joli » (TFX, 21.10) est connu par la critique de la p. 129.",
+        "Les 41 entrées rejetées : 24 portent un programme réellement imprimé (23 épisodes ou volets en italique, une ligne « Jeunesse… ») et sont ajoutées ; 17 n’ont aucun titre imprimé et ne sont pas comblées. Le titre des épisodes ajoutés réunit le titre de la case et celui de l’épisode.",
+        "Lignes imprimées non signalées comme rejetées et ajoutées : L’Équipe 5.00 et 0.00 (p. 107), L’Équipe 0.00 (p. 125), Mezzo 18.20 Le Songe d’une nuit d’été (p. 127), six volets d’Ushuaïa TV (p. 133).",
+        "Graphies imprimées conservées : « 28 minutes samedi » le mardi et le mercredi (p. 118, 124), « Tout beau, tout n9uf », « L.A. Confidentiel », « Belfort et Lupin » (p. 100) et « Belfort & Lupin » ailleurs.",
+        "Nuit du vendredi 1er au samedi 2 janvier (p. 136 à 139) : les programmes après minuit sont datés du 2 janvier, hors semaine.",
+        "Passe de correction appliquée à l’inventaire entier pour les mêmes défauts d’extraction (ligatures « ff » et « ffi » perdues, exposants perdus, espace perdue avant le deux-points) hors pages relues : 32 titres corrigés.",
+        "Créneau à deux titres Canal+ Kids 2026-12-27 19:30 (Noodle et Bun / Au tableau !) : p. 108, colonne Canal+ Kids : « 19.30 Noodle et Bun » puis « 19.30 TT Au tableau ! », deux programmes courts imprimés au même horaire. Les deux lignes sont conservées.",
+        "Revue d’impact : les corrections ne touchent que des titres, aucune heure, chaîne ou date ; 35 lignes imprimées sont ajoutées. Dans picks.json, le champ printed d’Arte sam. 26 déc. 20:50 doit devenir « 45e Festival mondial du cirque de demain » ; TFX jeu. 31 déc. 21:10 « Joli joli » trouve désormais sa ligne. Les 113 autres choix correspondent à l’extraction et leurs titres ne sont pas modifiés."
+      ],
+      "corrections_applied": {
+        "page_corrections": 26,
+        "global_corrections": 32,
+        "rows_added": 35
+      }
+    }
   },
   "updated_at": "2026-12-25T15:15:30.193Z"
 }
