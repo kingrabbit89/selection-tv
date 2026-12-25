@@ -97,9 +97,27 @@ def cover_range(text):
         start_month = month - 1 if first > last else month
         start_year = year - 1 if start_month == 0 else year
     start = dt.date(start_year, start_month or 12, first)
-    if (end - start).days != 6 or start.weekday() != 5:
+    # A double issue covers two whole Saturday-to-Friday weeks: "Nos 4015-16 Du 26 / 12 / 2026 au 8 / 1 / 2027".
+    if (end - start).days not in (6, 13) or start.weekday() != 5:
         raise ValueError("the cover is not a Saturday-to-Friday issue")
     return start, end
+
+
+def cover_weeks(cover):
+    """The one or two issue IDs covered by a printed range, in order."""
+    start, end = cover
+    weeks = []
+    while start < end:
+        year, week, _ = (start + dt.timedelta(days=2)).isocalendar()
+        weeks.append(f"{year}-S{week:02d}")
+        start += dt.timedelta(days=7)
+    return weeks
+
+
+def double_issue_notice(cover, week, report):
+    weeks = cover_weeks(cover)
+    if len(weeks) > 1:
+        report["warnings"].append(f"Double issue covering {' and '.join(weeks)}: only the pages dated in {week} are read here.")
 
 
 def cover_publication_date(text):
@@ -206,17 +224,24 @@ def grid_columns(chars):
             for i, start in enumerate(starts)]
 
 
-def dropped_digit_date(weekday, printed, start):
+def issue_dates(start, end=None):
+    end = end or start + dt.timedelta(days=6)
+    return [start + dt.timedelta(days=offset) for offset in range((end - start).days + 1)]
+
+
+# « VENDREDI 1ER » is the only day printed with a suffix.
+DATE_HEADER = re.compile(r"\b(" + "|".join(DAYS) + r")\s+(?:(1)\s?(?:ER|er)|(\d{1,2}))\b")
+
+
+def dropped_digit_date(weekday, printed, start, end=None):
     """A header printed with one digit dropped (« LUNDI 4 » for Monday 14):
     the weekday names a single date of the issue, whose two-digit day ends
     with the printed digit. Anything else stays a contradiction."""
     if len(printed) != 1:
         return None
-    for offset in range(7):
-        date = start + dt.timedelta(days=offset)
-        if DAYS[date.weekday()] == weekday and date.day >= 10 and str(date.day).endswith(printed):
-            return date
-    return None
+    dates = [date for date in issue_dates(start, end)
+             if DAYS[date.weekday()] == weekday and date.day >= 10 and str(date.day).endswith(printed)]
+    return dates[0] if len(dates) == 1 else None
 
 
 def date_header(chars, start, end, notes=None):
@@ -224,16 +249,16 @@ def date_header(chars, start, end, notes=None):
     found, invalid = False, False
     for line in line_groups([c for c in chars if c["top"] < 55]):
         text = compose([c for c in line if not icon(c)])
-        for match in re.finditer(r"\b(" + "|".join(DAYS) + r")\s+(\d{1,2})\b", text):
+        for match in DATE_HEADER.finditer(text):
             found, matched = True, False
-            day = int(match[2])
-            for offset in range(7):
-                date = start + dt.timedelta(days=offset)
+            printed = match[2] or match[3]
+            day = int(printed)
+            for date in issue_dates(start, end):
                 if date.day == day and DAYS[date.weekday()] == match[1]:
                     candidates.add(date)
                     matched = True
             if not matched:
-                repaired = dropped_digit_date(match[1], match[2], start)
+                repaired = dropped_digit_date(match[1], printed, start, end)
                 if repaired:
                     candidates.add(repaired)
                     matched = True
@@ -278,14 +303,13 @@ def text_grid_candidate(text):
     return any(re.search(pattern, text[:2500]) for pattern in signatures)
 
 
-def text_date_header(text, start):
+def text_date_header(text, start, end=None):
     candidates = set()
     found, invalid = False, False
-    for match in re.finditer(r"\b(" + "|".join(DAYS) + r")\s+(\d{1,2})\b", text[:700]):
+    for match in DATE_HEADER.finditer(text[:700]):
         found, matched = True, False
-        for offset in range(7):
-            date = start + dt.timedelta(days=offset)
-            if date.day == int(match[2]) and DAYS[date.weekday()] == match[1]:
+        for date in issue_dates(start, end):
+            if date.day == int(match[2] or match[3]) and DAYS[date.weekday()] == match[1]:
                 candidates.add(date)
                 matched = True
         if not matched:
@@ -506,11 +530,12 @@ def extract_pdf(pdf_path, week, library_file_id=None, scope="films-docs", refere
         first_chars = dedupe_chars(document.pages[0].chars)
         text = "\n".join(compose(line) for line in line_groups(first_chars))
         actual_start, actual_end = cover_range(text)
-        if (actual_start, actual_end) != (start, end):
+        if week not in cover_weeks((actual_start, actual_end)):
             raise ValueError(f"PDF cover {actual_start} to {actual_end} does not match {week} ({start} to {end})")
         publication_date = cover_publication_date(text)
         if publication_date:
             report["source"]["publication_date"] = publication_date
+        double_issue_notice((actual_start, actual_end), week, report)
         layer = rebuilt_layer_notice(document, report)
         # pdftotext reads no text from outlines: it would mark every page as a non-grid page.
         text_index = None if layer else poppler_index(path, len(document.pages))
@@ -520,7 +545,7 @@ def extract_pdf(pdf_path, week, library_file_id=None, scope="films-docs", refere
         nominal_date, date_context_error, seen = None, None, set()
         for number, page in enumerate(document.pages, 1):
             if text_index:
-                indexed_date, indexed_error = text_date_header(text_index[number - 1], start)
+                indexed_date, indexed_error = text_date_header(text_index[number - 1], actual_start, actual_end)
                 if indexed_date:
                     nominal_date = indexed_date
                     date_context_error = None
@@ -534,7 +559,7 @@ def extract_pdf(pdf_path, week, library_file_id=None, scope="films-docs", refere
                     page.flush_cache()
                     continue
             chars = first_chars if number == 1 else dedupe_chars(page.chars)
-            header_date, header_error = date_header(chars, start, end)
+            header_date, header_error = date_header(chars, actual_start, actual_end)
             if header_date:
                 nominal_date = header_date
                 date_context_error = None
@@ -550,6 +575,11 @@ def extract_pdf(pdf_path, week, library_file_id=None, scope="films-docs", refere
             if date_context_error or nominal_date is None:
                 report["pages"].append({"pdf_page": number, "width": float(page.width), "height": float(page.height), "status": "rejected",
                                         "errors": [date_context_error or "no preceding date header"], "observations_count": 0})
+                page.flush_cache()
+                continue
+            if not start <= nominal_date <= end:
+                report["pages"].append({"pdf_page": number, "width": float(page.width), "height": float(page.height), "status": "other_week_of_double_issue",
+                                        "grid_date": nominal_date.isoformat(), "observations_count": 0})
                 page.flush_cache()
                 continue
             print_number = printed_page(chars)

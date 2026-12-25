@@ -5,7 +5,6 @@ Run in a new local directory. Review headings and add short attributed
 paraphrases before saving these inputs through a normal protected GitHub PR.
 """
 import argparse
-import datetime as dt
 import importlib.util
 import json
 import pathlib
@@ -18,22 +17,20 @@ def module(filename, name):
     return result
 
 
-def detect_week(path, reference_pdfs=None):
+def detect_weeks(path, reference_pdfs=None):
     grid = module("editorial-telerama-pdf.py", "telerama_grid_prepare")
     with grid.open_pdf(path, reference_pdfs) as pdf:
         if not pdf.pages:
             raise ValueError("empty PDF")
         text = "\n".join(grid.compose(line) for line in grid.line_groups(grid.dedupe_chars(pdf.pages[0].chars)))
-        start, _ = grid.cover_range(text)
-    year, week, _ = (start + dt.timedelta(days=2)).isocalendar()
-    return f"{year}-S{week:02d}"
+        return grid.cover_weeks(grid.cover_range(text))
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("pdf")
     parser.add_argument("--out-dir", required=True)
-    parser.add_argument("--week")
+    parser.add_argument("--week", help="Week of a double issue to prepare; by default its first week")
     parser.add_argument("--library-file-id")
     parser.add_argument("--reference-pdf", action="append", default=[], metavar="PDF",
                         help="Earlier text issue, needed only when this PDF has no text layer; repeat it")
@@ -42,10 +39,11 @@ def main():
     if out.exists():
         parser.error("output directory must be new")
     try:
-        week = detect_week(args.pdf, args.reference_pdf)
+        weeks = detect_weeks(args.pdf, args.reference_pdf)
     except (ValueError, RuntimeError) as exc:
         parser.exit(2, f"error: {exc}\n")
-    if args.week and args.week != week:
+    week = args.week or weeks[0]
+    if week not in weeks:
         parser.error("PDF cover does not match requested week")
     grid = module("editorial-telerama-pdf.py", "telerama_grid_prepare")
     editorial = module("editorial-telerama-editorial.py", "telerama_reviews_prepare")
@@ -53,7 +51,7 @@ def main():
     reviews = editorial.extract(args.pdf, week, args.library_file_id, args.reference_pdf)
     if schedule["source"]["sha256"] != reviews["source"]["sha256"]:
         raise ValueError("PDF changed during preparation")
-    summary = {"week": week, "range": schedule["range"], "source_sha256": schedule["source"]["sha256"],
+    summary = {"week": week, "cover_weeks": weeks, "range": schedule["range"], "source_sha256": schedule["source"]["sha256"],
                "schedule": schedule["summary"], "editorial": reviews["summary"],
                "next_action": "Review titles and write short attributed review paraphrases; save both inputs in GitHub.",
                "publication_ready": False, "coverage_certified": False}
