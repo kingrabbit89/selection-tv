@@ -1,6 +1,7 @@
 package org.jellyfin.androidtv.ui.selectiontv
 
 import android.annotation.SuppressLint
+import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.view.KeyEvent
@@ -21,9 +22,9 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.compose.content
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.TimeoutCancellationException
-import kotlinx.coroutines.Job
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
@@ -35,17 +36,25 @@ import kotlinx.coroutines.withTimeout
 import org.jellyfin.androidtv.auth.repository.SessionRepository
 import org.jellyfin.androidtv.ui.navigation.Destinations
 import org.jellyfin.androidtv.ui.navigation.NavigationRepository
+import org.jellyfin.androidtv.ui.playback.PlaybackLauncher
 import org.jellyfin.androidtv.ui.shared.toolbar.MainToolbar
 import org.jellyfin.androidtv.ui.shared.toolbar.MainToolbarActiveButton
 import org.jellyfin.sdk.api.client.ApiClient
 import org.jellyfin.sdk.api.client.extensions.itemsApi
+import org.jellyfin.sdk.api.client.extensions.playStateApi
 import org.jellyfin.sdk.model.api.BaseItemDto
 import org.jellyfin.sdk.model.api.BaseItemKind
 import org.jellyfin.sdk.model.api.ItemFields
 import org.jellyfin.sdk.model.api.MediaType
+import org.json.JSONArray
 import org.json.JSONObject
 import org.koin.android.ext.android.inject
+import java.io.OutputStreamWriter
+import java.net.HttpURLConnection
+import java.net.URL
+import java.net.URLEncoder
 import java.text.Normalizer
+import java.time.Instant
 import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
 
@@ -53,6 +62,7 @@ class SelectionTvFragment : Fragment() {
 	private val api by inject<ApiClient>()
 	private val sessionRepository by inject<SessionRepository>()
 	private val navigationRepository by inject<NavigationRepository>()
+	private val playbackLauncher by inject<PlaybackLauncher>()
 	private val indexMutex = Mutex()
 	private val yearBuckets = ConcurrentHashMap<String, List<BaseItemDto>>()
 	private val yearLocks = ConcurrentHashMap<String, Mutex>()
@@ -63,6 +73,7 @@ class SelectionTvFragment : Fragment() {
 	private var preparationJob: Job? = null
 	@Volatile private var preparationError = false
 	@Volatile private var preparationCount = 0
+	@Volatile private var jsBackTrapActive = false
 
 	private fun currentAccount(): String? = sessionRepository.currentSession.value?.let {
 		"${it.serverId}:${it.userId}"
@@ -93,6 +104,42 @@ class SelectionTvFragment : Fragment() {
 		val byName: Map<String, List<BaseItemDto>>,
 	)
 
+	private fun qualityOf(item: BaseItemDto): String {
+		val streamWidth = item.mediaSources
+			?.firstOrNull()
+			?.mediaStreams
+			?.firstOrNull { it.width != null && it.width!! > 0 }
+			?.width
+			?: item.width
+			?: 0
+		return when {
+			streamWidth >= 3800 -> "4K"
+			streamWidth >= 1900 -> "1080p"
+			streamWidth >= 1200 -> "720p"
+			else -> ""
+		}
+	}
+
+	private fun backdropUrlOf(item: BaseItemDto): String {
+		val base = api.baseUrl?.trimEnd('/') ?: return ""
+		if (item.backdropImageTags.isNullOrEmpty()) return ""
+		return "$base/Items/${item.id}/Images/Backdrop?maxWidth=1280&quality=80"
+	}
+
+	private fun putRichItemFields(target: JSONObject, item: BaseItemDto) {
+		target.put("itemId", item.id.toString())
+		target.put("name", item.name ?: "")
+		target.put("played", item.userData?.played ?: JSONObject.NULL)
+		val quality = qualityOf(item)
+		if (quality.isNotEmpty()) target.put("quality", quality)
+		val runTicks = item.runTimeTicks ?: 0L
+		if (runTicks > 0L) target.put("runTimeMinutes", (runTicks / 600_000_000L).toInt())
+		val posTicks = item.userData?.playbackPositionTicks ?: 0L
+		if (posTicks > 0L) target.put("playbackPositionMinutes", (posTicks / 600_000_000L).toInt())
+		val backdrop = backdropUrlOf(item)
+		if (backdrop.isNotEmpty()) target.put("backdropUrl", backdrop)
+	}
+
 	private inner class SelectionTvJavascriptBridge {
 		@JavascriptInterface
 		fun protocolVersion(): Int = BRIDGE_PROTOCOL_VERSION
@@ -110,6 +157,11 @@ class SelectionTvFragment : Fragment() {
 		fun supportsLiveQuick(): Boolean = true
 
 		@JavascriptInterface
+		fun setBackTrap(active: Boolean) {
+			jsBackTrapActive = active
+		}
+
+		@JavascriptInterface
 		fun lookupQuick(payload: String) {
 			if (!accountIsCurrent()) return
 			val request = parseLookup(payload) ?: return
@@ -117,19 +169,17 @@ class SelectionTvFragment : Fragment() {
 				val item = try {
 					withTimeout(QUICK_LOOKUP_TIMEOUT_MS) {
 						withContext(Dispatchers.IO) {
-							// Once the library scan is ready, use immutable hash indexes
-							// instead of rescanning every Jellyfin item for every TV card.
-							// Before that, keep the targeted live-search fast path.
 							val index = libraryLookupIndex
 							val matched = if (index != null) {
 								exactLookupMatch(index, request) ?: conservativeLookupMatch(index, request)
 							} else {
 								fallbackSearch(request)
 							}
-							if (request.needPlayed && matched != null) {
-								requireLivePlayed(matched)
+							if (matched != null) {
+								if (request.needPlayed) requireLivePlayed(matched)
+								else liveItemById(matched.id) ?: matched
 							} else {
-								matched
+								null
 							}
 						}
 					}
@@ -158,11 +208,7 @@ class SelectionTvFragment : Fragment() {
 					put("found", item != null)
 					put("quick", true)
 					put("libraryCount", libraryIndex?.size ?: 0)
-					if (item != null) {
-						put("itemId", item.id.toString())
-						put("name", item.name ?: "")
-						put("played", item.userData?.played ?: JSONObject.NULL)
-					}
+					if (item != null) putRichItemFields(this, item)
 				}.toString())
 			}
 		}
@@ -176,7 +222,12 @@ class SelectionTvFragment : Fragment() {
 					withTimeout(LOOKUP_TIMEOUT_MS) {
 						withContext(Dispatchers.IO) {
 							val matched = findLibraryItem(request)
-							if (request.needPlayed && matched != null) requireLivePlayed(matched) else matched
+							if (matched != null) {
+								if (request.needPlayed) requireLivePlayed(matched)
+								else liveItemById(matched.id) ?: matched
+							} else {
+								null
+							}
 						}
 					}
 				} catch (timeout: TimeoutCancellationException) {
@@ -200,11 +251,7 @@ class SelectionTvFragment : Fragment() {
 					put("key", request.key)
 					put("found", item != null)
 					put("libraryCount", libraryIndex?.size ?: 0)
-					if (item != null) {
-						put("itemId", item.id.toString())
-						put("name", item.name ?: "")
-						put("played", item.userData?.played ?: JSONObject.NULL)
-					}
+					if (item != null) putRichItemFields(this, item)
 				}
 				deliverResult(result.toString())
 			}
@@ -227,6 +274,257 @@ class SelectionTvFragment : Fragment() {
 				navigationRepository.navigate(Destinations.itemDetails(id))
 			}
 		}
+
+		@JavascriptInterface
+		fun playItem(itemId: String, resume: Boolean) {
+			if (!accountIsCurrent()) return
+			val id = runCatching { UUID.fromString(itemId) }.getOrNull() ?: return
+			val account = currentAccount()
+			lifecycleScope.launch {
+				val item = withContext(Dispatchers.IO) { liveItemById(id) } ?: return@launch
+				if (account != currentAccount()) return@launch
+				val positionMs = if (resume) {
+					((item.userData?.playbackPositionTicks ?: 0L) / 10_000L).toInt().takeIf { it > 0 }
+				} else {
+					0
+				}
+				activity?.runOnUiThread {
+					if (!isAdded || account != currentAccount()) return@runOnUiThread
+					runCatching {
+						playbackLauncher.launch(requireContext(), listOf(item), positionMs)
+					}.onFailure {
+						navigationRepository.navigate(Destinations.itemDetails(id))
+					}
+				}
+			}
+		}
+
+		@JavascriptInterface
+		fun setPlayed(itemId: String, played: Boolean) {
+			if (!accountIsCurrent()) return
+			val id = runCatching { UUID.fromString(itemId) }.getOrNull() ?: return
+			lifecycleScope.launch(Dispatchers.IO) {
+				runCatching {
+					if (played) api.playStateApi.markPlayedItem(itemId = id)
+					else api.playStateApi.markUnplayedItem(itemId = id)
+				}
+			}
+		}
+
+		@JavascriptInterface
+		fun loadPrivateUploads(hours: Int) {
+			if (!accountIsCurrent()) return
+			val safeHours = hours.coerceIn(1, 168)
+			lifecycleScope.launch(Dispatchers.IO) {
+				val raw = jellyfinServerRequest("GET", "SelectionTv/Uploads?hours=$safeHours", null) ?: return@launch
+				val parsed = runCatching { JSONObject(raw) }.getOrNull() ?: return@launch
+				val sourceItems = parsed.optJSONArray("Items") ?: parsed.optJSONArray("items") ?: JSONArray()
+				val enrichedArray = JSONArray()
+				val index = libraryLookupIndex
+				for (i in 0 until sourceItems.length()) {
+					val src = sourceItems.optJSONObject(i) ?: continue
+					val titleGuess = src.optString("TitleGuess", src.optString("titleGuess", src.optString("TopicTitle", ""))).trim()
+					val topicTitle = src.optString("TopicTitle", src.optString("topicTitle", "")).trim()
+					val year = src.optInt("Year", src.optInt("year", 0)).takeIf { it > 1900 }
+					val directorGuess = src.optString("DirectorGuess", src.optString("directorGuess", "")).trim()
+					val out = JSONObject().apply {
+						put("topicTitle", topicTitle)
+						put("topicUrl", src.optString("TopicUrl", src.optString("topicUrl", "")))
+						put("title", titleGuess.ifEmpty { topicTitle })
+						put("titleGuess", titleGuess)
+						if (year != null) put("year", year)
+						if (directorGuess.isNotEmpty()) put("director", directorGuess)
+						put("quality", extractQualityFromTopic(topicTitle))
+					}
+					if (index != null && titleGuess.isNotEmpty()) {
+						val req = LookupRequest(
+							key = "upload:$i",
+							title = titleGuess,
+							year = year,
+							imdbId = null,
+							tmdbId = null,
+						)
+						val matched = exactLookupMatch(index, req) ?: conservativeLookupMatch(index, req)
+						if (matched != null) {
+							val live = liveItemById(matched.id) ?: matched
+							out.put("jellyfinItemId", live.id.toString())
+							out.put("title", live.name ?: titleGuess)
+							out.put("played", live.userData?.played ?: JSONObject.NULL)
+							val q = qualityOf(live)
+							if (q.isNotEmpty()) out.put("quality", q)
+						}
+					}
+					if (i < 16 && titleGuess.isNotEmpty()) {
+						val enrichReq = JSONObject().apply {
+							put("title", out.optString("title"))
+							if (year != null) put("year", year)
+							if (directorGuess.isNotEmpty()) put("director", directorGuess)
+							put("topicTitle", topicTitle)
+						}
+						val extraRaw = jellyfinServerRequest("POST", "SelectionTv/Enrich", enrichReq.toString())
+						val extra = extraRaw?.let { runCatching { JSONObject(it) }.getOrNull() }
+						if (extra != null) {
+							val img = extra.optString("ImageUrl", extra.optString("imageUrl", ""))
+							if (img.startsWith("https://")) out.put("image", img)
+							val ratings = JSONObject()
+							val imdbR = extra.optString("ImdbRating", extra.optString("imdbRating", ""))
+							val scR = extra.optString("SensCritiqueRating", extra.optString("sensCritiqueRating", ""))
+							if (imdbR.isNotEmpty()) ratings.put("imdb", imdbR)
+							if (scR.isNotEmpty()) ratings.put("senscritique", scR)
+							if (ratings.length() > 0) out.put("ratings", ratings)
+						}
+					}
+					enrichedArray.put(out)
+				}
+				val envelope = JSONObject().apply {
+					put("items", enrichedArray)
+					put("windowHours", safeHours)
+				}
+				deliverJsCallback("SelectionTvAndroidPrivateUploads", envelope.toString())
+			}
+		}
+
+		@JavascriptInterface
+		fun loadWatchlist() {
+			if (!accountIsCurrent()) return
+			lifecycleScope.launch(Dispatchers.IO) {
+				val raw = jellyfinServerRequest("GET", "SelectionTv/Watchlist", null) ?: return@launch
+				val parsed = runCatching { JSONObject(raw) }.getOrNull() ?: return@launch
+				val items = parsed.optJSONArray("Items") ?: parsed.optJSONArray("items") ?: JSONArray()
+				deliverJsCallback("SelectionTvAndroidWatchlist", JSONObject().put("items", items).toString())
+			}
+		}
+
+		@JavascriptInterface
+		fun toggleWatchlist(payload: String) {
+			if (!accountIsCurrent()) return
+			val parsed = runCatching { JSONObject(payload) }.getOrNull() ?: return
+			val action = parsed.optString("action", "add")
+			val item = parsed.optJSONObject("item") ?: return
+			lifecycleScope.launch(Dispatchers.IO) {
+				if (action == "remove") {
+					val key = URLEncoder.encode(item.optString("key", ""), "UTF-8")
+					jellyfinServerRequest("DELETE", "SelectionTv/Watchlist?key=$key", null)
+				} else {
+					jellyfinServerRequest("POST", "SelectionTv/Watchlist", item.toString())
+				}
+			}
+		}
+
+		@JavascriptInterface
+		fun loadPersonalSignals() {
+			if (!accountIsCurrent()) return
+			lifecycleScope.launch(Dispatchers.IO) {
+				val raw = jellyfinServerRequest("GET", "SelectionTv/PersonalSignals", null) ?: return@launch
+				val parsed = runCatching { JSONObject(raw) }.getOrNull() ?: return@launch
+				val normalized = JSONObject().apply {
+					put("wishes", parsed.optJSONArray("Wishes") ?: parsed.optJSONArray("wishes") ?: JSONArray())
+					put("favoriteDirectors", parsed.optJSONArray("FavoriteDirectors") ?: parsed.optJSONArray("favoriteDirectors") ?: JSONArray())
+					put("rated", parsed.optJSONArray("Rated") ?: parsed.optJSONArray("rated") ?: JSONArray())
+				}
+				deliverJsCallback("SelectionTvAndroidPersonalSignals", normalized.toString())
+			}
+		}
+
+		@JavascriptInterface
+		fun openTrailer(url: String) {
+			val uri = runCatching { Uri.parse(url) }.getOrNull() ?: return
+			val host = uri.host?.lowercase().orEmpty()
+			if (uri.scheme != "https" || (host != "www.youtube.com" && host != "youtube.com" && host != "youtu.be")) return
+			activity?.runOnUiThread {
+				runCatching {
+					startActivity(Intent(Intent.ACTION_VIEW, uri))
+				}
+			}
+		}
+
+		@JavascriptInterface
+		fun checkAppUpdate() {
+			lifecycleScope.launch(Dispatchers.IO) {
+				runCatching {
+					val conn = (URL(UPDATE_RELEASE_API).openConnection() as HttpURLConnection).apply {
+						requestMethod = "GET"
+						connectTimeout = 6000
+						readTimeout = 6000
+						setRequestProperty("Accept", "application/vnd.github+json")
+						setRequestProperty("User-Agent", "Jellyfin-Selection-TV-AndroidTV")
+					}
+					try {
+						if (conn.responseCode != 200) return@runCatching
+						val body = conn.inputStream.bufferedReader().use { it.readText() }
+						val release = JSONObject(body)
+						val publishedAt = release.optString("published_at", "")
+						if (publishedAt.isBlank()) return@runCatching
+						val releaseMillis = Instant.parse(publishedAt).toEpochMilli()
+						val installedMillis = context?.packageManager
+							?.getPackageInfo(requireContext().packageName, 0)
+							?.lastUpdateTime
+							?: 0L
+						val available = installedMillis > 0L && releaseMillis > installedMillis + 15 * 60 * 1000L
+						deliverJsCallback(
+							"SelectionTvAndroidUpdateInfo",
+							JSONObject().apply {
+								put("available", available)
+								put("publishedAt", publishedAt)
+								put("url", UPDATE_DOWNLOAD_PAGE)
+							}.toString()
+						)
+					} finally {
+						conn.disconnect()
+					}
+				}
+			}
+		}
+
+		@JavascriptInterface
+		fun openUpdatePage() {
+			activity?.runOnUiThread {
+				runCatching {
+					startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(UPDATE_DOWNLOAD_PAGE)))
+				}
+			}
+		}
+	}
+
+	private fun jellyfinServerRequest(method: String, relativePath: String, jsonBody: String?): String? {
+		val base = api.baseUrl?.trimEnd('/') ?: return null
+		val token = api.accessToken ?: return null
+		return runCatching {
+			val url = URL("$base/${relativePath.trimStart('/')}")
+			val conn = (url.openConnection() as HttpURLConnection).apply {
+				requestMethod = method
+				connectTimeout = 8000
+				readTimeout = 20000
+				setRequestProperty("Accept", "application/json")
+				setRequestProperty("Authorization", "MediaBrowser Token=\"$token\"")
+				if (jsonBody != null) {
+					doOutput = true
+					setRequestProperty("Content-Type", "application/json; charset=utf-8")
+				}
+			}
+			try {
+				if (jsonBody != null) {
+					OutputStreamWriter(conn.outputStream, Charsets.UTF_8).use { it.write(jsonBody) }
+				}
+				if (conn.responseCode !in 200..299) return@runCatching null
+				conn.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }
+			} finally {
+				conn.disconnect()
+			}
+		}.getOrNull()
+	}
+
+	private fun extractQualityFromTopic(title: String): String {
+		val parts = mutableListOf<String>()
+		when {
+			Regex("\\b(?:2160p|4k|uhd)\\b", RegexOption.IGNORE_CASE).containsMatchIn(title) -> parts += "4K"
+			Regex("\\b1080p\\b", RegexOption.IGNORE_CASE).containsMatchIn(title) -> parts += "1080p"
+			Regex("\\b720p\\b", RegexOption.IGNORE_CASE).containsMatchIn(title) -> parts += "720p"
+		}
+		if (Regex("\\b(?:dolby[ .-]?vision|hdr10\\+?|hdr)\\b", RegexOption.IGNORE_CASE).containsMatchIn(title)) {
+			parts += "HDR"
+		}
+		return parts.joinToString(" · ")
 	}
 
 	@SuppressLint("SetJavaScriptEnabled", "JavascriptInterface")
@@ -243,8 +541,6 @@ class SelectionTvFragment : Fragment() {
 			AndroidView(
 				modifier = Modifier.fillMaxSize(),
 				factory = { context ->
-					// Keep the same DOM, focus and resolved UUIDs while details are on
-					// the back stack. Discard them only for a different account.
 					if (webView != null && !accountIsCurrent()) resetAccount()
 					webView?.also { retained ->
 						(retained.parent as? ViewGroup)?.removeView(retained)
@@ -256,6 +552,7 @@ class SelectionTvFragment : Fragment() {
 						view.settings.javaScriptEnabled = true
 						view.settings.domStorageEnabled = true
 						view.settings.cacheMode = WebSettings.LOAD_NO_CACHE
+						view.settings.mixedContentMode = WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE
 						view.settings.mediaPlaybackRequiresUserGesture = true
 						view.settings.useWideViewPort = true
 						view.settings.loadWithOverviewMode = true
@@ -278,6 +575,14 @@ class SelectionTvFragment : Fragment() {
 						view.setOnKeyListener { _, keyCode, event ->
 							if (event.action != KeyEvent.ACTION_DOWN) return@setOnKeyListener false
 
+							if (keyCode == KeyEvent.KEYCODE_BACK && jsBackTrapActive) {
+								view.evaluateJavascript(
+									"window.SelectionTvTvRemote && window.SelectionTvTvRemote('back');",
+									null,
+								)
+								return@setOnKeyListener true
+							}
+
 							val command = when (keyCode) {
 								KeyEvent.KEYCODE_DPAD_UP -> "up"
 								KeyEvent.KEYCODE_DPAD_DOWN -> "down"
@@ -290,8 +595,6 @@ class SelectionTvFragment : Fragment() {
 								else -> null
 							} ?: return@setOnKeyListener false
 
-							// Fire TV emits repeated ACTION_DOWN events while a direction is held.
-							// Consume those repeats instead of turning one press into several jumps.
 							if (event.repeatCount > 0) return@setOnKeyListener true
 
 							view.evaluateJavascript(
@@ -305,9 +608,6 @@ class SelectionTvFragment : Fragment() {
 							view.requestFocus()
 						}
 
-						// Mirror the browser integration: build the compact provider/title
-						// index once in the background so exact IMDb/TMDb matches are ready
-						// before the user opens a card.
 						startPreparation()
 					}
 				},
@@ -367,9 +667,7 @@ class SelectionTvFragment : Fragment() {
 					JSONObject().apply {
 						put("key", request.key)
 						put("found", true)
-						put("itemId", item.id.toString())
-						put("name", item.name ?: "")
-						put("played", item.userData?.played ?: JSONObject.NULL)
+						putRichItemFields(this, item)
 					}.toString()
 				)
 				navigationRepository.navigate(Destinations.itemDetails(item.id))
@@ -449,9 +747,6 @@ class SelectionTvFragment : Fragment() {
 				val result = withTimeout(QUICK_LOOKUP_TIMEOUT_MS) { api.itemsApi.getItems(
 					userId = sessionRepository.currentSession.value?.userId,
 					recursive = true,
-					// Index every video-backed item, regardless of Jellyfin's
-					// concrete BaseItemKind. One-off documentaries are often
-					// classified differently from ordinary movies.
 					mediaTypes = listOf(MediaType.VIDEO),
 					fields = setOf(
 						ItemFields.PROVIDER_IDS,
@@ -525,26 +820,18 @@ class SelectionTvFragment : Fragment() {
 	}
 
 	private suspend fun findLibraryItem(request: LookupRequest): BaseItemDto? {
-		// Exact provider/title hits are O(1) after preparation. This matters on
-		// Fire TV because dozens of cards can be reconciled at once.
 		libraryLookupIndex?.let { index ->
 			exactLookupMatch(index, request)?.let { return it }
 			conservativeLookupMatch(index, request)?.let { return it }
 		}
 		fallbackSearch(request)?.let { return it }
 
-		// Never make a card wait behind a whole-library scan. Preparation is
-		// independent, bounded and optional; live search stays available.
 		val index = libraryLookupIndex ?: return null
 		exactLookupMatch(index, request)?.let { return it }
 		return conservativeLookupMatch(index, request)
 	}
 
 	private suspend fun findLibraryItemForOpen(request: LookupRequest): BaseItemDto? {
-		// Fast path: use an indexed hit only after verifying that its UUID is
-		// still live. If there is no hit (or the UUID died), immediately run
-		// Jellyfin's live search. Rebuilding the whole library first used to
-		// consume most of the lookup timeout for obscure documentaries.
 		val currentIndex = libraryIndex.orEmpty()
 		val indexed = exactIndexMatch(currentIndex, request)
 			?: conservativeIndexMatch(currentIndex, request)
@@ -572,21 +859,14 @@ class SelectionTvFragment : Fragment() {
 			fields = setOf(
 				ItemFields.PROVIDER_IDS,
 				ItemFields.ORIGINAL_TITLE,
+				ItemFields.MEDIA_SOURCES,
 			),
 			limit = 1,
-			enableImages = false,
+			enableImages = true,
 			enableUserData = true,
 			enableTotalRecordCount = false,
 		).content.items.firstOrNull { it.id == id }
 	}.getOrNull()
-
-	private suspend fun refreshLibraryIndex(): List<BaseItemDto> {
-		indexMutex.withLock {
-			libraryIndex = null
-			libraryLookupIndex = null
-		}
-		return ensureLibraryIndex()
-	}
 
 	private fun exactLookupMatch(
 		index: LibraryLookupIndex,
@@ -727,8 +1007,6 @@ class SelectionTvFragment : Fragment() {
 			}
 			if (nearYear.size == 1) return nearYear.first()
 
-			// Metadata for obscure TV documentaries is often missing a year in
-			// Jellyfin. A single distinctive long-title candidate is still safe.
 			if (candidates.size == 1 && candidates.first().productionYear == null) {
 				return candidates.first()
 			}
@@ -761,8 +1039,6 @@ class SelectionTvFragment : Fragment() {
 		}.take(MAX_SEARCH_TERMS)
 
 	private val nativeSearchGroups = listOf(
-		// SearchRepository accepts several item kinds in one request. Collapsing
-		// eight parallel calls to two removes a large burst of work on Fire TV.
 		setOf(
 			BaseItemKind.MOVIE,
 			BaseItemKind.SERIES,
@@ -780,16 +1056,14 @@ class SelectionTvFragment : Fragment() {
 	private suspend fun nativeSearchWave(term: String): List<BaseItemDto> = coroutineScope {
 		nativeSearchGroups.map { group ->
 			async {
-				// SearchRepository is a UI search limited to 25 items and does not
-				// guarantee provider IDs/original title. Request identity fields.
 				api.itemsApi.getItems(
 					userId = sessionRepository.currentSession.value?.userId,
 					searchTerm = term,
 					includeItemTypes = group,
 					recursive = true,
-					fields = setOf(ItemFields.PROVIDER_IDS, ItemFields.ORIGINAL_TITLE),
+					fields = setOf(ItemFields.PROVIDER_IDS, ItemFields.ORIGINAL_TITLE, ItemFields.MEDIA_SOURCES),
 					limit = 100,
-					enableImages = false,
+					enableImages = true,
 					enableUserData = true,
 					enableTotalRecordCount = false,
 				).content.items
@@ -806,8 +1080,6 @@ class SelectionTvFragment : Fragment() {
 			yearBuckets[key]?.let { return@withLock it }
 			val collected = mutableListOf<BaseItemDto>()
 			var offset = 0
-			// Bounded, reusable movie/year slice, independent of translated
-			// names and of a full scan through tens of thousands of episodes.
 			while (offset < 2000) {
 				val result = api.itemsApi.getItems(
 					userId = sessionRepository.currentSession.value?.userId,
@@ -826,7 +1098,6 @@ class SelectionTvFragment : Fragment() {
 			}
 			collected.toList().also { yearBuckets[key] = it }
 		}
-		// Provider identity only here: no relaxed title or release-year guess.
 		return items.firstOrNull { item ->
 			(!request.imdbId.isNullOrBlank() && providerId(item, "imdb").equals(request.imdbId, ignoreCase = true)) ||
 			(!request.tmdbId.isNullOrBlank() && item.type == BaseItemKind.MOVIE && providerId(item, "tmdb") == request.tmdbId)
@@ -840,9 +1111,6 @@ class SelectionTvFragment : Fragment() {
 		for (term in jellyfinSearchTerms(request)) {
 			nativeSearchWave(term).forEach { item -> accumulated[item.id] = item }
 
-			// Do not discard a match already returned by Jellyfin while waiting
-			// for every alternate title. The old code could find the film in the
-			// first request, then time out during later sequential requests.
 			val best = accumulated.values
 				.map { item -> item to browserStyleScore(item, request) }
 				.maxByOrNull { it.second }
@@ -853,27 +1121,6 @@ class SelectionTvFragment : Fragment() {
 		}
 
 		return null
-	}
-
-	private suspend fun nativeSearchCandidates(request: LookupRequest): List<BaseItemDto> {
-		val all = linkedMapOf<UUID, BaseItemDto>()
-		for (term in jellyfinSearchTerms(request).take(DIAGNOSTIC_SEARCH_TERMS)) {
-			nativeSearchWave(term).forEach { item -> all[item.id] = item }
-		}
-		return all.values.toList()
-	}
-
-	private suspend fun diagnosticCandidates(request: LookupRequest): String {
-		val ranked = nativeSearchCandidates(request)
-			.map { item -> item to browserStyleScore(item, request) }
-			.sortedByDescending { it.second }
-			.take(5)
-
-		if (ranked.isEmpty()) return "aucun résultat renvoyé par la recherche native Jellyfin"
-
-		return ranked.joinToString(" | ") { (item, score) ->
-			"${item.name ?: "?"} [type=${item.type}, media=${item.mediaType}, year=${item.productionYear ?: "?"}, score=$score]"
-		}
 	}
 
 	private fun browserStyleScore(item: BaseItemDto, request: LookupRequest): Int {
@@ -965,6 +1212,14 @@ class SelectionTvFragment : Fragment() {
 		return text
 	}
 
+	private fun deliverJsCallback(fnName: String, json: String) {
+		if (!accountIsCurrent()) return
+		val script = "window.$fnName && window.$fnName($json);"
+		webView?.post {
+			webView?.evaluateJavascript(script, null)
+		}
+	}
+
 	private fun deliverLibraryReady(count: Int) {
 		if (!accountIsCurrent()) return
 		val script = "window.SelectionTvAndroidLibraryReady && window.SelectionTvAndroidLibraryReady($count);"
@@ -973,21 +1228,9 @@ class SelectionTvFragment : Fragment() {
 		}
 	}
 
-	private fun deliverResult(json: String) {
-		if (!accountIsCurrent()) return
-		val script = "window.SelectionTvAndroidResult && window.SelectionTvAndroidResult($json);"
-		webView?.post {
-			webView?.evaluateJavascript(script, null)
-		}
-	}
+	private fun deliverResult(json: String) = deliverJsCallback("SelectionTvAndroidResult", json)
 
-	private fun deliverOpenResult(json: String) {
-		if (!accountIsCurrent()) return
-		val script = "window.SelectionTvAndroidOpenResult && window.SelectionTvAndroidOpenResult($json);"
-		webView?.post {
-			webView?.evaluateJavascript(script, null)
-		}
-	}
+	private fun deliverOpenResult(json: String) = deliverJsCallback("SelectionTvAndroidOpenResult", json)
 
 	private fun isAllowedSelectionTvUrl(uri: Uri): Boolean =
 		uri.scheme == "https" &&
@@ -1026,6 +1269,7 @@ class SelectionTvFragment : Fragment() {
 		yearLocks.clear()
 		preparationJob?.cancel()
 		preparationJob = null
+		jsBackTrapActive = false
 		webView?.apply {
 			(parent as? ViewGroup)?.removeView(this)
 			removeJavascriptInterface(JS_BRIDGE_NAME)
@@ -1040,8 +1284,6 @@ class SelectionTvFragment : Fragment() {
 	}
 
 	override fun onDestroyView() {
-		// Fragment view destruction also happens when opening an item detail.
-		// The WebView is owned by the fragment, not this temporary Compose view.
 		webView?.let { (it.parent as? ViewGroup)?.removeView(it) }
 		super.onDestroyView()
 	}
@@ -1056,13 +1298,12 @@ class SelectionTvFragment : Fragment() {
 		const val BRIDGE_PROTOCOL_VERSION = 4
 		const val SELECTION_TV_SCHEME = "selectiontv"
 		const val SELECTION_TV_URL = "https://kingrabbit89.github.io/selection-tv/latest.html?tv=1"
+		const val UPDATE_RELEASE_API = "https://api.github.com/repos/kingrabbit89/selection-tv/releases/tags/androidtv-latest"
+		const val UPDATE_DOWNLOAD_PAGE = "https://kingrabbit89.github.io/selection-tv/androidtv/"
 		const val LIBRARY_PAGE_SIZE = 500
 		const val MAX_LIBRARY_ITEMS = 50_000
-		const val MATCH_THRESHOLD = 300
 		const val FALLBACK_MATCH_THRESHOLD = 150
-		const val FALLBACK_SEARCH_LIMIT = 25
 		const val MAX_SEARCH_TERMS = 6
-		const val DIAGNOSTIC_SEARCH_TERMS = 2
 		const val PREPARATION_TIMEOUT_MS = 60_000L
 		const val LOOKUP_TIMEOUT_MS = 20_000L
 		const val QUICK_LOOKUP_TIMEOUT_MS = 8_000L

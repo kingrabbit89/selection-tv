@@ -1,9 +1,18 @@
 <style>
-.selectionTvHost{position:relative;width:100%;height:calc(100vh - 92px);margin:0;padding:0}
-.selectionTvFrame{width:100%;height:100%;border:0;display:block;background:#111}
-.selectionTvBridgeStatus{position:absolute;right:12px;top:10px;z-index:20;padding:5px 8px;background:#20262d;color:#ddd;border:1px solid #4b5560;font:12px Arial,sans-serif;opacity:.94;pointer-events:none}
-.selectionTvBridgeStatus.ok{background:#183629;border-color:#3f7c5a;color:#dff5e7}
-.selectionTvBridgeStatus.err{background:#4a2424;border-color:#8a4d4d;color:#ffdede}
+.selectionTvHost{position:relative;width:100%;height:calc(100vh - 64px);margin:0;padding:0;background:#0d1016}
+.selectionTvFrame{width:100%;height:100%;border:0;display:block;background:#0d1016}
+.selectionTvBridgeStatus{
+  position:absolute;right:18px;bottom:14px;z-index:20;
+  display:inline-flex;align-items:center;gap:7px;
+  padding:6px 11px;border-radius:999px;
+  background:rgba(15,19,27,.88);color:#d7d1c5;
+  border:1px solid rgba(246,241,231,.14);
+  font:600 11px/1.2 Inter,Arial,sans-serif;
+  box-shadow:0 8px 24px rgba(0,0,0,.38);
+  opacity:.88;pointer-events:none;transition:opacity .25s ease
+}
+.selectionTvBridgeStatus.ok{background:rgba(18,46,32,.86);border-color:rgba(70,188,128,.45);color:#dcfce7;opacity:.52}
+.selectionTvBridgeStatus.err{background:rgba(74,30,30,.92);border-color:rgba(218,108,108,.6);color:#ffdede;opacity:.96}
 </style>
 
 <div class="selectionTvHost">
@@ -571,14 +580,19 @@
       else if(w>=1900)quality='1080p';
       else if(w>=1200)quality='720p';
     }
+    var userData=item.UserData||item.userData||{};
+    var runTicks=Number(item.RunTimeTicks||item.runTimeTicks)||0;
+    var posTicks=Number(userData.PlaybackPositionTicks||userData.playbackPositionTicks)||0;
 
     return {
       key:key,
       found:true,
       itemId:item.Id||item.id,
       name:item.Name||item.name||req.title,
-      played:!!((item.UserData||item.userData||{}).Played),
-      quality:quality
+      played:!!userData.Played,
+      quality:quality,
+      runTimeMinutes:runTicks>0?Math.round(runTicks/600000000):0,
+      playbackPositionMinutes:posTicks>0?Math.round(posTicks/600000000):0
     };
   }
 
@@ -754,6 +768,88 @@
         var a=api();
         var serverId=a&&typeof a.serverId==='function'?a.serverId():'';
         window.location.href='#/details?id='+encodeURIComponent(itemId)+(serverId?'&serverId='+encodeURIComponent(serverId):'');
+      })();
+    }
+
+    if(e.data.type==='selection-tv:jellyfin-play'&&e.data.itemId){
+      if(!sessionCurrent())return;
+      (async function(){
+        var item=await resolveForOpen(e.data.request||null,e.data.itemId);
+        var itemId=item&&(item.Id||item.id);
+        if(!itemId){
+          setStatus('Jellyfin · fichier introuvable pour lecture directe','err');
+          return;
+        }
+        var a=api();
+        var serverId=a&&typeof a.serverId==='function'?a.serverId():'';
+        var pm=window.playbackManager||window.PlaybackManager;
+        if(pm&&typeof pm.play==='function'){
+          try{
+            pm.play({ids:[itemId],serverId:serverId,startPositionTicks:e.data.resume?undefined:0});
+            return;
+          }catch(err){}
+        }
+        window.location.href='#/details?id='+encodeURIComponent(itemId)+(serverId?'&serverId='+encodeURIComponent(serverId):'');
+      })();
+    }
+
+    if(e.data.type==='selection-tv:jellyfin-mark-played'&&e.data.itemId){
+      if(!sessionCurrent())return;
+      (async function(){
+        var a=api();
+        if(!a||!a.getCurrentUserId)return;
+        var uid=a.getCurrentUserId();
+        try{
+          if(e.data.played&&typeof a.markPlayed==='function')await a.markPlayed(uid,e.data.itemId);
+          else if(!e.data.played&&typeof a.markUnplayed==='function')await a.markUnplayed(uid,e.data.itemId);
+          else if(typeof a.ajax==='function'){
+            await a.ajax({
+              type:e.data.played?'POST':'DELETE',
+              url:a.getUrl('Users/'+encodeURIComponent(uid)+'/PlayedItems/'+encodeURIComponent(e.data.itemId))
+            });
+          }
+          libraryDetailCache.delete(cacheIdentity()+'|'+e.data.itemId);
+        }catch(err){}
+      })();
+    }
+
+    if(e.data.type==='selection-tv:watchlist-load'){
+      if(!sessionCurrent())return;
+      (async function(){
+        var a=api();if(!a||typeof a.ajax!=='function')return;
+        try{
+          var r=await a.ajax({type:'GET',url:a.getUrl('SelectionTv/Watchlist'),dataType:'json'});
+          send({type:'selection-tv:watchlist-data',items:r&&(r.Items||r.items)||[]});
+        }catch(err){}
+      })();
+    }
+
+    if(e.data.type==='selection-tv:watchlist-toggle'&&e.data.item){
+      if(!sessionCurrent())return;
+      (async function(){
+        var a=api();if(!a||typeof a.ajax!=='function')return;
+        try{
+          if(e.data.action==='remove'){
+            await a.ajax({type:'DELETE',url:a.getUrl('SelectionTv/Watchlist',{key:e.data.item.key||''})});
+          }else{
+            await a.ajax({type:'POST',url:a.getUrl('SelectionTv/Watchlist'),data:JSON.stringify(e.data.item),contentType:'application/json',dataType:'json'});
+          }
+        }catch(err){}
+      })();
+    }
+
+    if(e.data.type==='selection-tv:personal-signals-load'){
+      if(!sessionCurrent())return;
+      (async function(){
+        var a=api();if(!a||typeof a.ajax!=='function')return;
+        try{
+          var r=await a.ajax({type:'GET',url:a.getUrl('SelectionTv/PersonalSignals'),dataType:'json'});
+          if(r)send({type:'selection-tv:personal-signals-data',signals:{
+            wishes:r.Wishes||r.wishes||[],
+            favoriteDirectors:r.FavoriteDirectors||r.favoriteDirectors||[],
+            rated:r.Rated||r.rated||[]
+          }});
+        }catch(err){}
       })();
     }
   });
