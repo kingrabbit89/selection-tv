@@ -6,8 +6,10 @@ import fr.selectiontv.androidtv.model.TextNorm
 import fr.selectiontv.androidtv.model.WatchlistEntry
 import org.json.JSONArray
 import org.json.JSONObject
+import java.io.File
 
 class PrefsStore(context: Context) {
+    val cacheDir: File = context.cacheDir
     private val prefs = context.getSharedPreferences("selection_tv_prefs", Context.MODE_PRIVATE)
 
     fun loadJellyfinConfig(): JellyfinConfig = JellyfinConfig(

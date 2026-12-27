@@ -26,14 +26,14 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         prefs = PrefsStore(this)
 
-        // Configure Coil with generous disk & memory cache for snappy 60fps scrolling on Fire TV.
+        // Configure Coil with balanced disk & memory cache for Fire TV devices with modest RAM.
         Coil.setImageLoader(
             ImageLoader.Builder(this)
-                .memoryCache { MemoryCache.Builder(this).maxSizePercent(0.25).build() }
+                .memoryCache { MemoryCache.Builder(this).maxSizePercent(0.15).build() }
                 .diskCache {
                     DiskCache.Builder()
                         .directory(cacheDir.resolve("posters_cache"))
-                        .maxSizeBytes(64L * 1024L * 1024L)
+                        .maxSizeBytes(48L * 1024L * 1024L)
                         .build()
                 }
                 .crossfade(false)

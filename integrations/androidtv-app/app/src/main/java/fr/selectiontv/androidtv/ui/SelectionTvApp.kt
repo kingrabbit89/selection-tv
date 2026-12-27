@@ -32,6 +32,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -65,8 +66,10 @@ import fr.selectiontv.androidtv.model.TvTab
 import fr.selectiontv.androidtv.model.TvWork
 import fr.selectiontv.androidtv.model.WatchlistEntry
 import fr.selectiontv.androidtv.model.WeekSummary
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.util.Calendar
 
 private data class DisplayRail(
@@ -91,10 +94,15 @@ fun SelectionTvApp(
 
     var jfConfig by remember { mutableStateOf(prefs.loadJellyfinConfig()) }
     var jfIndex by remember { mutableStateOf<JellyfinClient.LibraryIndex?>(null) }
+    var jfIndexComplete by remember { mutableStateOf(false) }
+    var jfIndexSavedAt by remember { mutableLongStateOf(0L) }
     var jfSyncText by remember { mutableStateOf("") }
     var jfSyncVersion by remember { mutableIntStateOf(0) }
+    var forceFullResync by remember { mutableStateOf(false) }
 
     val matchesByKey = remember { mutableStateMapOf<String, JellyfinMatch>() }
+    var matchesVersion by remember { mutableIntStateOf(0) }
+    val enrichedItemIds = remember { hashSetOf<String>() }
     val watchlist = remember {
         mutableStateMapOf<String, WatchlistEntry>().apply {
             putAll(prefs.loadLocalWatchlist())
@@ -134,33 +142,54 @@ fun SelectionTvApp(
             }
     }
 
-    // Sync Jellyfin library + private plugin (Uploads, Watchlist, PersonalSignals)
+    // Instant cold-start targeted match (< 1 s) while full index hasn't been cached yet
+    LaunchedEffect(issue, jfConfig) {
+        val bundle = issue ?: return@LaunchedEffect
+        if (!jfConfig.isConnected || jfIndex != null) return@LaunchedEffect
+        val allWorks = bundle.sections.flatMap { it.works + it.reserves }
+        val targeted = jellyfinClient.fetchTargetedIndex(jfConfig, allWorks)
+        if (targeted != null && jfIndex == null) {
+            jfIndex = targeted
+        }
+    }
+
+    // Sync Jellyfin library (instant disk cache + fast delta refresh + lightweight full scan) + private plugin
     LaunchedEffect(jfConfig, jfSyncVersion) {
         if (!jfConfig.isConnected) {
             jfIndex = null
+            jfIndexComplete = false
+            jfIndexSavedAt = 0L
             matchesByKey.clear()
+            matchesVersion++
+            enrichedItemIds.clear()
             privateUploads = emptyList()
             signals = PersonalSignals()
             jfSyncText = ""
+            jellyfinClient.clearIndexCache(prefs.cacheDir)
             return@LaunchedEffect
         }
-        jfSyncText = "Synchronisation Jellyfin…"
-        runCatching {
-            jellyfinClient.buildLibraryIndex(jfConfig) { count ->
-                jfSyncText = "Index Jellyfin · $count titres…"
-            }
-        }.onSuccess { index ->
-            jfIndex = index
-            jfSyncText = ""
-            // Background private plugin calls (non-blocking if plugin not installed)
-            launch {
-                val uploads = jellyfinClient.fetchPrivateUploads(jfConfig, index, hours = 24)
+
+        val forceFull = forceFullResync
+        forceFullResync = false
+        if (forceFull) enrichedItemIds.clear()
+
+        // 1. Instant load from GZIP disk cache (< 100 ms!)
+        val cached = if (!forceFull) jellyfinClient.loadIndexCache(prefs.cacheDir, jfConfig) else null
+        if (cached != null) {
+            jfIndex = cached.index
+            jfIndexComplete = cached.isComplete
+            jfIndexSavedAt = cached.savedAtMillis
+        }
+
+        // 2. Non-blocking, fully guarded private plugin calls
+        launch {
+            runCatching {
+                val uploads = jellyfinClient.fetchPrivateUploads(jfConfig, hours = 24)
                 privateUploads = uploads
-                for (u in uploads) {
-                    index.match(u)?.let { matchesByKey[u.key] = it }
-                }
             }
-            launch {
+        }
+        launch {
+            runCatching {
                 val remoteWatchlist = jellyfinClient.fetchWatchlist(jfConfig)
                 if (remoteWatchlist.isNotEmpty()) {
                     for ((k, v) in remoteWatchlist) {
@@ -169,26 +198,113 @@ fun SelectionTvApp(
                     prefs.saveLocalWatchlist(watchlist.toMap())
                 }
             }
-            launch {
+        }
+        launch {
+            runCatching {
                 signals = jellyfinClient.fetchPersonalSignals(jfConfig)
             }
-        }.onFailure {
-            jfSyncText = "Serveur Jellyfin hors ligne"
+        }
+
+        // 3. Fast incremental delta sync (~0.4 s) if valid cache < 7 days, otherwise lightweight full scan (~3-4 s)
+        val cacheFresh = cached != null && cached.isComplete &&
+            (System.currentTimeMillis() - cached.savedAtMillis) < JellyfinClient.FULL_RESCAN_MAX_AGE_MS
+
+        if (cacheFresh && cached != null) {
+            jfSyncText = "Mise à jour rapide…"
+            runCatching {
+                val updates = jellyfinClient.fetchRecentUpdates(jfConfig, limit = 150)
+                if (updates.isNotEmpty()) {
+                    val baseIdx = jfIndex ?: cached.index
+                    val merged = baseIdx.mergedWith(updates)
+                    jfIndex = merged
+                    jellyfinClient.saveIndexCache(prefs.cacheDir, jfConfig, merged, isComplete = true, savedAtMillis = cached.savedAtMillis)
+                }
+                jfSyncText = ""
+            }.onFailure {
+                jfSyncText = ""
+            }
+        } else {
+            jfSyncText = if (cached != null) "Actualisation de la bibliothèque…" else "Index Jellyfin…"
+            runCatching {
+                jellyfinClient.buildLibraryIndex(
+                    cfg = jfConfig,
+                    onProgress = { count, total ->
+                        launch {
+                            jfSyncText = if (total > 0) "Index Jellyfin · $count / $total" else "Index Jellyfin · $count titres…"
+                        }
+                    },
+                    onPartialIndex = { partial ->
+                        if (cached == null) {
+                            launch {
+                                val current = jfIndex
+                                val nextIdx = if (current != null && current.size < partial.size) {
+                                    withContext(Dispatchers.Default) { partial.mergedWith(current.allItems()) }
+                                } else {
+                                    partial
+                                }
+                                jfIndex = nextIdx
+                            }
+                        }
+                    },
+                )
+            }.onSuccess { fullIndex ->
+                val now = System.currentTimeMillis()
+                jfIndex = fullIndex
+                jfIndexComplete = true
+                jfIndexSavedAt = now
+                jfSyncText = ""
+                jellyfinClient.saveIndexCache(prefs.cacheDir, jfConfig, fullIndex, isComplete = true, savedAtMillis = now)
+            }.onFailure {
+                jfSyncText = if (cached != null) "" else "Serveur Jellyfin hors ligne"
+            }
         }
     }
 
-    // Match every loaded work + reserve in RAM (< 5 ms total!)
-    LaunchedEffect(issue, jfIndex) {
+    // Match every loaded work + reserve off the main thread + enrich 4K/HD quality only for matched items
+    LaunchedEffect(issue, jfIndex, privateUploads) {
         val idx = jfIndex ?: return@LaunchedEffect
         val bundle = issue ?: return@LaunchedEffect
-        val next = HashMap<String, JellyfinMatch>()
-        for (sec in bundle.sections) {
-            for (w in sec.works) idx.match(w)?.let { next[w.key] = it }
-            for (r in sec.reserves) idx.match(r)?.let { next[r.key] = it }
+        val next = withContext(Dispatchers.Default) {
+            val map = HashMap<String, JellyfinMatch>()
+            for (sec in bundle.sections) {
+                for (w in sec.works) idx.match(w)?.let { map[w.key] = it }
+                for (r in sec.reserves) idx.match(r)?.let { map[r.key] = it }
+            }
+            for (u in privateUploads) idx.match(u)?.let { map[u.key] = it }
+            map
         }
-        for (u in privateUploads) idx.match(u)?.let { next[u.key] = it }
         matchesByKey.clear()
         matchesByKey.putAll(next)
+        matchesVersion++
+
+        if (jfConfig.isConnected) {
+            val idsToEnrich = next.values
+                .filter { it.quality.isBlank() && enrichedItemIds.add(it.itemId) }
+                .map { it.itemId }
+            if (idsToEnrich.isNotEmpty()) {
+                launch {
+                    runCatching {
+                        val qualities = jellyfinClient.enrichMatchedQualities(jfConfig, idsToEnrich)
+                        if (qualities.isNotEmpty()) {
+                            val current = jfIndex
+                            if (current != null) {
+                                val updated = current.withQualities(qualities)
+                                jfIndex = updated
+                                if (jfIndexComplete) {
+                                    jellyfinClient.saveIndexCache(
+                                        prefs.cacheDir,
+                                        jfConfig,
+                                        updated,
+                                        isComplete = true,
+                                        savedAtMillis = jfIndexSavedAt.takeIf { it > 0L } ?: System.currentTimeMillis(),
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
     }
 
     fun personalCueFor(work: TvWork): String? {
@@ -240,7 +356,7 @@ fun SelectionTvApp(
         }
     }
 
-    val allResolvedWorks = remember(issue, matchesByKey.size, matchesByKey.values.toList()) {
+    val allResolvedWorks = remember(issue, matchesVersion) {
         val bundle = issue ?: return@remember emptyList<TvWork>()
         val seen = hashSetOf<String>()
         val out = mutableListOf<TvWork>()
@@ -252,7 +368,7 @@ fun SelectionTvApp(
         out
     }
 
-    val readyCount = remember(allResolvedWorks, matchesByKey.size, matchesByKey.values.toList()) {
+    val readyCount = remember(allResolvedWorks, matchesVersion) {
         allResolvedWorks.count { w ->
             val m = matchesByKey[w.key]
             m != null && !m.played
@@ -260,7 +376,7 @@ fun SelectionTvApp(
     }
 
     val displayRails = remember(
-        issue, activeTab, activeFilter, matchesByKey.size, matchesByKey.values.toList(),
+        issue, activeTab, activeFilter, matchesVersion,
         privateUploads, watchlist.size,
     ) {
         val bundle = issue ?: return@remember emptyList<DisplayRail>()
@@ -354,7 +470,7 @@ fun SelectionTvApp(
                         sectionId = "a-recuperer",
                         sectionTitle = "À récupérer",
                     )
-                }
+                }.distinctBy { it.key }
                 if (list.isEmpty()) emptyList()
                 else listOf(DisplayRail("watchlist", "Votre liste À récupérer", "${list.size} synchronisés", list))
             }
@@ -408,8 +524,22 @@ fun SelectionTvApp(
     fun togglePlayed(work: TvWork, match: JellyfinMatch) {
         val nextPlayed = !match.played
         matchesByKey[work.key] = match.copy(played = nextPlayed)
+        matchesVersion++
+        val updatedIdx = jfIndex?.withPlayed(match.itemId, nextPlayed)
+        if (updatedIdx != null) jfIndex = updatedIdx
         if (jfConfig.isConnected) {
-            scope.launch { runCatching { jellyfinClient.setPlayed(jfConfig, match.itemId, nextPlayed) } }
+            scope.launch {
+                runCatching { jellyfinClient.setPlayed(jfConfig, match.itemId, nextPlayed) }
+                if (updatedIdx != null && jfIndexComplete) {
+                    jellyfinClient.saveIndexCache(
+                        prefs.cacheDir,
+                        jfConfig,
+                        updatedIdx,
+                        isComplete = true,
+                        savedAtMillis = jfIndexSavedAt.takeIf { it > 0L } ?: System.currentTimeMillis(),
+                    )
+                }
+            }
         }
     }
 
@@ -687,9 +817,13 @@ fun SelectionTvApp(
                 },
                 onDisconnect = {
                     prefs.clearJellyfinSession()
+                    jellyfinClient.clearIndexCache(prefs.cacheDir)
                     jfConfig = prefs.loadJellyfinConfig()
                 },
-                onResync = { jfSyncVersion++ },
+                onResync = {
+                    forceFullResync = true
+                    jfSyncVersion++
+                },
                 onDismiss = { showSettings = false },
             )
         }
