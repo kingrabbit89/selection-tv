@@ -701,6 +701,7 @@
     }
     observed.add(el);
     const info=infoFor(el);if(!info)return;remember(info,el);
+    if(keyToResult.has(info.key)){render(keyToResult.get(info.key));return}
     if(immediate||!observer)request([info]);else observer.observe(el);
   };
   const scan=(root,immediate=false)=>{
@@ -771,9 +772,11 @@
     if(document.visibilityState==='hidden'||!parentReady)return;
     const items=new Map();
     for(const el of document.querySelectorAll(SELECTOR)){
+      const info=infoFor(el);if(!info)continue;
       const rect=el.getBoundingClientRect();
-      if(!rect.width||!rect.height||rect.bottom<0||rect.top>innerHeight)continue;
-      const info=infoFor(el);if(info){remember(info,el);items.set(info.key,info)}
+      const inView=rect.width&&rect.height&&rect.bottom>=0&&rect.top<=innerHeight;
+      if(!inView&&!keyToResult.get(info.key)?.found)continue;
+      remember(info,el);items.set(info.key,info);
     }
     request([...items.values()]);
     document.querySelectorAll('.jellyfin-endtime[data-minutes]').forEach(el=>{
