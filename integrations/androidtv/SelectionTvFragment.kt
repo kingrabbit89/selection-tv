@@ -1295,7 +1295,7 @@ class SelectionTvFragment : Fragment() {
 
 	private companion object {
 		const val JS_BRIDGE_NAME = "SelectionTvAndroid"
-		const val BRIDGE_PROTOCOL_VERSION = 5
+		const val BRIDGE_PROTOCOL_VERSION = 4
 		const val SELECTION_TV_SCHEME = "selectiontv"
 		const val SELECTION_TV_URL = "https://kingrabbit89.github.io/selection-tv/latest.html?tv=1"
 		const val UPDATE_RELEASE_API = "https://api.github.com/repos/kingrabbit89/selection-tv/releases/tags/androidtv-latest"

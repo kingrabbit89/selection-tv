@@ -16,10 +16,9 @@
   if(new URLSearchParams(location.search).get('tv')!=='1')return;
 
   const REQUIRED_ANDROID_PROTOCOL=4;
-  const ENHANCED_ANDROID_PROTOCOL=5;
   const detectedAndroidProtocol=(()=>{try{return Number(window.SelectionTvAndroid?.protocolVersion?.()||0)}catch{return 0}})();
   const androidBridgeCompatible=detectedAndroidProtocol>=REQUIRED_ANDROID_PROTOCOL;
-  const androidBridgeV5=detectedAndroidProtocol>=ENHANCED_ANDROID_PROTOCOL;
+  const androidBridgeV5=(()=>{try{return typeof window.SelectionTvAndroid?.playItem==='function'}catch{return false}})();
   window.SelectionTvAndroidRequiredProtocol=REQUIRED_ANDROID_PROTOCOL;
   window.SelectionTvAndroidDetectedProtocol=detectedAndroidProtocol;
 
@@ -716,7 +715,7 @@
         const p=document.createElement('span');p.className='stv-tv-mini-pill saved';p.textContent='À récupérer';tr.append(p);
       }
       if(model.isReserve){
-        const p=document.createElement('span');p.className='stv-tv-mini-pill reserve';p.textContent='Réserve';tr.append(p);
+        const p=document.createElement('span');p.className='stv-tv-mini-pill reserve stv-tv-reserve-tag';p.textContent='Réserve';tr.append(p);
       }
     }
 
@@ -824,17 +823,20 @@
   };
 
   const renderStatus=()=>{
-    const el=document.querySelector('.stv-tv-sync');if(!el)return;
+    const el=document.querySelector('.stv-tv-statusbar');if(!el)return;
     const statusModels=models.filter(x=>!x.isReserve&&!x.isPrivateUpload);
     const checking=statusModels.filter(x=>x.state==='checking').length;
-    let html='';let cls='stv-tv-sync';
+    let html='';let cls='stv-tv-sync stv-tv-statusbar';
     if(!androidBridgeCompatible&&detectedAndroidProtocol>0){
       cls+=' is-warn';
       html='<span class="stv-tv-sync-dot"></span><span>Mise à jour APK recommandée</span>';
     }else if(appUpdateInfo?.available){
       cls+=' is-warn';
       html='<span class="stv-tv-sync-dot"></span><span>Nouvelle APK disponible</span>';
-    }else if(!libraryReady&&!libraryFailed&&detectedAndroidProtocol>0){
+    }else if(libraryFailed){
+      cls+=' is-warn';
+      html='<span class="stv-tv-sync-dot"></span><span>Jellyfin · index indisponible, recherche directe active</span>';
+    }else if(!libraryReady&&detectedAndroidProtocol>0){
       html=`<span class="stv-tv-sync-dot"></span><span>Synchronisation Jellyfin${libraryCount?' · '+libraryCount:''}…</span>`;
     }else if(checking>0){
       html=`<span class="stv-tv-sync-dot"></span><span>Vérification (${checking})…</span>`;
@@ -1016,6 +1018,7 @@
     const tile=model.tile;
     if(tile){
       tile.classList.add('is-focused');
+      try{tile.focus({preventScroll:true})}catch{try{tile.focus()}catch{}}
       const track=tile.closest('.stv-tv-rail-track');
       if(track){
         const targetLeft=tile.offsetLeft-(track.clientWidth/2)+(tile.offsetWidth/2);
@@ -1170,7 +1173,12 @@
     const subBits=[model.year,model.ratings?.[0]?.replace(/^IMDb\s+/,'IMDb ').replace(/^SensCritique\s+/,'SC ')].filter(Boolean);
     sub.textContent=subBits.join(' · ');
     b.append(wrap,title,sub);
-    b.onclick=()=>{focusTile(model);openModal(model)};
+    b.onclick=()=>{
+      focusTile(model);
+      if(androidBridgeV5)openModal(model);
+      else directOpenJellyfin(model);
+    };
+    b.onfocus=()=>{if(current!==model)focusTile(model)};
     model.tile=b;updateTile(model);
     return b;
   };
@@ -1265,8 +1273,34 @@
   const renderActiveTab=()=>{
     const container=document.querySelector('.stv-tv-rails');if(!container)return;
     syncBackTrap();
+    // Ensure every canonical row keeps a connected grid & section in the DOM
+    // so personalized reserves and identity checks stay live across all tabs.
+    let canonicalPool=document.getElementById('stvCanonicalRows');
+    if(!canonicalPool){
+      canonicalPool=document.createElement('div');
+      canonicalPool.id='stvCanonicalRows';
+      canonicalPool.style.cssText='position:fixed;left:-9999px;top:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none';
+      container.after(canonicalPool);
+    }
+    for(const r of rows){
+      if(!r.grid){
+        const sec=document.createElement('section');sec.className='stv-tv-rail';r.section=sec;
+        const head=document.createElement('div');head.className='stv-tv-rail-head';
+        head.innerHTML=`<h2 class="stv-tv-rail-title">${r.title}</h2><span class="stv-tv-rail-sub"></span>`;
+        const track=document.createElement('div');track.className='stv-tv-rail-track';r.grid=track;
+        sec.append(head,track);
+      }
+      const wanted=(r.activeModels||r.models||[]).map(m=>{m.row=r;return m.tile||makeTile(m)});
+      if(r.grid.children.length!==wanted.length||wanted.some((el,i)=>r.grid.children[i]!==el)){
+        r.grid.replaceChildren(...wanted);
+      }
+      if(!r.section.isConnected)canonicalPool.append(r.section);
+    }
+
     const rails=buildRailsForTab();
     visibleRails=rails;
+    // Move all canonical sections back to pool before placing visible rails.
+    for(const r of rows){if(r.section&&r.section.parentNode!==canonicalPool)canonicalPool.append(r.section)}
     container.textContent='';
     if(!rails.length){
       const empty=document.createElement('div');empty.className='stv-tv-empty';
@@ -1283,6 +1317,7 @@
       return;
     }
 
+    const usedInVisible=new Set();
     for(const rail of rails){
       const section=document.createElement('section');section.className='stv-tv-rail';
       const head=document.createElement('div');head.className='stv-tv-rail-head';
@@ -1290,13 +1325,36 @@
       const track=document.createElement('div');track.className='stv-tv-rail-track';
       rail.items.forEach(m=>{
         m.rowTitle=rail.title;
-        track.append(makeTile(m));
+        if(!usedInVisible.has(m)){
+          usedInVisible.add(m);
+          track.append(m.tile||makeTile(m));
+        }else{
+          // Secondary appearance in another visible rail gets a lightweight linked tile
+          const cloneTile=makeTile({...m,tile:null});
+          cloneTile.onclick=()=>{focusTile(m);if(androidBridgeV5)openModal(m);else directOpenJellyfin(m)};
+          track.append(cloneTile);
+        }
       });
       section.append(head,track);
       container.append(section);
     }
 
-    // Keep focus stable if current item is still visible
+    // Re-attach canonical row grids' missing primary tiles inside their hidden
+    // canonical holder ONLY for rows not currently mounted, keeping row.grid valid.
+    for(const r of rows){
+      if(!r.grid)continue;
+      const visibleMatch=rails.find(vr=>vr.id==='week-'+r.pageId||vr.id==='tonight-'+r.pageId||vr.id==='plat-'+r.pageId);
+      if(visibleMatch){
+        const idx=rails.indexOf(visibleMatch);
+        const mountedTrack=container.children[idx]?.querySelector('.stv-tv-rail-track');
+        if(mountedTrack)r.grid=mountedTrack;
+      }else{
+        const wanted=(r.activeModels||r.models||[]).map(m=>m.tile&&!usedInVisible.has(m)?m.tile:makeTile({...m,tile:null}));
+        r.grid=r.section.querySelector('.stv-tv-rail-track');
+        r.grid.replaceChildren(...wanted);
+      }
+    }
+
     if(focusZone==='rails'){
       const idx=rails.findIndex(r=>r.items.includes(current));
       if(idx!==-1)focusTile(current,idx);
@@ -1506,7 +1564,7 @@
     `;
     shell.append(header);
     const syncPill=document.createElement('div');
-    syncPill.className='stv-tv-sync is-hidden';
+    syncPill.className='stv-tv-sync stv-tv-statusbar is-hidden';
     syncPill.setAttribute('role','status');
     shell.append(syncPill);
 
