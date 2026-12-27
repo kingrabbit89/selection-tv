@@ -50,9 +50,12 @@ class JellyfinClient {
 
         init {
             for (item in items) {
-                if (item.imdbId.isNotBlank()) byImdb.putIfAbsent(item.imdbId.lowercase(), item)
+                if (item.imdbId.isNotBlank()) {
+                    val key = item.imdbId.lowercase()
+                    if (!byImdb.containsKey(key)) byImdb[key] = item
+                }
                 if (item.tmdbId.isNotBlank() && item.type.equals("Movie", ignoreCase = true)) {
-                    byTmdbMovie.putIfAbsent(item.tmdbId, item)
+                    if (!byTmdbMovie.containsKey(item.tmdbId)) byTmdbMovie[item.tmdbId] = item
                 }
                 for (n in listOf(item.name, item.originalTitle)) {
                     val norm = TextNorm.norm(n)
