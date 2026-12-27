@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
-const walk=dir=>fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(dir,e.name)):[path.join(dir,e.name)]);
+const walk=dir=>fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(dir,e.name)):[path.join(dir,e.name).replace(/\\/g,'/')]);
 const loader='assets/js/issue-loader.js';
 const normalize=s=>s.replace(/\?v=[a-zA-Z0-9_-]+/g,'?v=ASSET_VERSION');
 const hash=createHash('sha256');

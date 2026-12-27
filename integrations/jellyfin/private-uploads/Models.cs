@@ -7,6 +7,9 @@ public sealed class PrivateUploadsConfig
     public string Username { get; set; } = "";
     public string Password { get; set; } = "";
     public int WindowHours { get; set; } = 24;
+    public string? SensCritiqueMoviesPath { get; set; }
+    public string? SensCritiqueSeriesPath { get; set; }
+    public List<string>? FavoriteDirectors { get; set; }
 }
 
 public sealed class ForumUploadItem
@@ -47,4 +50,36 @@ public sealed class MetadataEnrichmentResult
     public string? SensCritiqueUrl { get; set; }
     public string? SensCritiqueRating { get; set; }
     public string? ImageUrl { get; set; }
+}
+
+public sealed class WatchlistItem
+{
+    public string Key { get; set; } = "";
+    public string Title { get; set; } = "";
+    public string? Year { get; set; }
+    public string? ImdbId { get; set; }
+    public string? Context { get; set; }
+    public string? Badge { get; set; }
+    public string? Url { get; set; }
+    public DateTimeOffset AddedAt { get; set; } = DateTimeOffset.UtcNow;
+}
+
+public sealed class WatchlistEnvelope
+{
+    public DateTimeOffset UpdatedAt { get; set; }
+    public IReadOnlyList<WatchlistItem> Items { get; set; } = Array.Empty<WatchlistItem>();
+}
+
+public sealed class PersonalRatedItem
+{
+    public string Title { get; set; } = "";
+    public double Rating { get; set; }
+    public bool Heart { get; set; }
+}
+
+public sealed class PersonalSignalsEnvelope
+{
+    public IReadOnlyList<string> Wishes { get; set; } = Array.Empty<string>();
+    public IReadOnlyList<string> FavoriteDirectors { get; set; } = Array.Empty<string>();
+    public IReadOnlyList<PersonalRatedItem> Rated { get; set; } = Array.Empty<PersonalRatedItem>();
 }

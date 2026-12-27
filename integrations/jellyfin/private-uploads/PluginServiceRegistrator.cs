@@ -10,5 +10,7 @@ public sealed class PluginServiceRegistrator : IPluginServiceRegistrator
     {
         serviceCollection.AddSingleton<ForumUploadsService>();
         serviceCollection.AddSingleton<PublicMetadataService>();
+        serviceCollection.AddSingleton<WatchlistService>();
+        serviceCollection.AddSingleton<PersonalSignalsService>();
     }
 }
