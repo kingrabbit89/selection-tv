@@ -1,6 +1,7 @@
 package fr.selectiontv.androidtv.data
 
 import android.content.Context
+import fr.selectiontv.androidtv.model.AppUniverse
 import fr.selectiontv.androidtv.model.JellyfinConfig
 import fr.selectiontv.androidtv.model.TextNorm
 import fr.selectiontv.androidtv.model.WatchlistEntry
@@ -11,6 +12,15 @@ import java.io.File
 class PrefsStore(context: Context) {
     val cacheDir: File = context.cacheDir
     private val prefs = context.getSharedPreferences("selection_tv_prefs", Context.MODE_PRIVATE)
+
+    fun loadLastUniverse(): AppUniverse {
+        val raw = prefs.getString("last_universe", AppUniverse.SELECTION_TV.id)
+        return AppUniverse.entries.firstOrNull { it.id == raw } ?: AppUniverse.SELECTION_TV
+    }
+
+    fun saveLastUniverse(universe: AppUniverse) {
+        prefs.edit().putString("last_universe", universe.id).apply()
+    }
 
     fun loadJellyfinConfig(): JellyfinConfig = JellyfinConfig(
         serverUrl = prefs.getString("jf_server_url", "") ?: "",

@@ -6,11 +6,13 @@ import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.runtime.mutableIntStateOf
 import coil.Coil
 import coil.ImageLoader
 import coil.disk.DiskCache
 import coil.memory.MemoryCache
 import fr.selectiontv.androidtv.data.JellyfinClient
+import fr.selectiontv.androidtv.data.MesEcransClient
 import fr.selectiontv.androidtv.data.PrefsStore
 import fr.selectiontv.androidtv.data.SelectionTvRepository
 import fr.selectiontv.androidtv.model.TvWork
@@ -21,6 +23,9 @@ class MainActivity : ComponentActivity() {
     private lateinit var prefs: PrefsStore
     private val repository = SelectionTvRepository()
     private val jellyfinClient = JellyfinClient()
+    private val mesEcransClient = MesEcransClient()
+    private val resumeTick = mutableIntStateOf(0)
+    private var hasPausedOnce = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -44,10 +49,25 @@ class MainActivity : ComponentActivity() {
             SelectionTvApp(
                 repository = repository,
                 jellyfinClient = jellyfinClient,
+                mesEcransClient = mesEcransClient,
                 prefs = prefs,
+                resumeTick = resumeTick.intValue,
                 onOpenInJellyfin = ::openInOfficialJellyfin,
-                onOpenTrailer = ::openTrailer,
+                onOpenTrailer = { work -> openTrailerByTitle(work.title, work.year) },
+                onOpenTrailerByTitle = ::openTrailerByTitle,
             )
+        }
+    }
+
+    override fun onPause() {
+        super.onPause()
+        hasPausedOnce = true
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (hasPausedOnce) {
+            resumeTick.intValue++
         }
     }
 
@@ -75,8 +95,8 @@ class MainActivity : ComponentActivity() {
         Toast.makeText(this, "Installez l’application officielle Jellyfin pour ouvrir la fiche.", Toast.LENGTH_LONG).show()
     }
 
-    private fun openTrailer(work: TvWork) {
-        val q = URLEncoder.encode("${work.title} ${work.year ?: ""} bande annonce trailer".trim(), "UTF-8")
+    private fun openTrailerByTitle(title: String, year: Int?) {
+        val q = URLEncoder.encode("$title ${year ?: ""} bande annonce trailer".trim(), "UTF-8")
         val uri = Uri.parse("https://www.youtube.com/results?search_query=$q")
         runCatching {
             startActivity(Intent(Intent.ACTION_VIEW, uri))
