@@ -132,11 +132,24 @@ object TextNorm {
 
     fun norm(value: String?): String {
         if (value.isNullOrBlank()) return ""
-        val decomposed = Normalizer.normalize(value.lowercase(), Normalizer.Form.NFD)
-        return decomposed
-            .replace(combining, "")
-            .replace(nonAlnum, " ")
-            .trim()
+        val lower = value.lowercase()
+        var hasNonAscii = false
+        for (i in 0 until lower.length) {
+            if (lower[i].code >= 128) {
+                hasNonAscii = true
+                break
+            }
+        }
+        val base = if (hasNonAscii) {
+            Normalizer.normalize(lower, Normalizer.Form.NFD).replace(combining, "")
+        } else {
+            lower
+        }
+        val cleaned = base.replace(nonAlnum, " ").trim()
+        if (!cleaned.contains("mr") && !cleaned.contains("mrs") && !cleaned.contains("dr")) {
+            return cleaned
+        }
+        return cleaned
             .replace(Regex("\\bmr\\b"), "mister")
             .replace(Regex("\\bmrs\\b"), "missus")
             .replace(Regex("\\bdr\\b"), "doctor")

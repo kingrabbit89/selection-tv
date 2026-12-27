@@ -135,14 +135,14 @@ fun SettingsOverlay(
 
             if (currentConfig.isConnected) {
                 Text(
-                    text = "Bibliothèque synchronisée : $indexedCount œuvres indexées. Les films reconnus ouvrent directement leur fiche dans l’application Jellyfin officielle.",
+                    text = "Bibliothèque en cache : $indexedCount œuvres indexées (démarrage instantané et mise à jour rapide à chaque ouverture). Les films reconnus ouvrent directement leur fiche dans l’application Jellyfin officielle.",
                     color = CinemaColors.EmeraldInk,
                     fontSize = 12.5.sp,
                     fontFamily = CinemaSans,
                 )
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     TvPillButton(
-                        text = "Resynchroniser maintenant",
+                        text = "Réindexer toute la bibliothèque",
                         onClick = { onResync(); onDismiss() },
                         accent = CinemaColors.EmeraldBg,
                         fontSize = 12.sp,
