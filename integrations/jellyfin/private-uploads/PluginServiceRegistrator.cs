@@ -12,5 +12,6 @@ public sealed class PluginServiceRegistrator : IPluginServiceRegistrator
         serviceCollection.AddSingleton<PublicMetadataService>();
         serviceCollection.AddSingleton<WatchlistService>();
         serviceCollection.AddSingleton<PersonalSignalsService>();
+        serviceCollection.AddSingleton<MesEcransService>();
     }
 }

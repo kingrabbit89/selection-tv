@@ -53,11 +53,18 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import fr.selectiontv.androidtv.data.JellyfinClient
+import fr.selectiontv.androidtv.data.MesEcransClient
 import fr.selectiontv.androidtv.data.PrefsStore
 import fr.selectiontv.androidtv.data.SelectionTvRepository
+import fr.selectiontv.androidtv.model.AppUniverse
+import fr.selectiontv.androidtv.model.DiscoveryFilter
 import fr.selectiontv.androidtv.model.IssueBundle
 import fr.selectiontv.androidtv.model.JellyfinConfig
 import fr.selectiontv.androidtv.model.JellyfinMatch
+import fr.selectiontv.androidtv.model.MesEcransData
+import fr.selectiontv.androidtv.model.MesEcransFilm
+import fr.selectiontv.androidtv.model.MesEcransReview
+import fr.selectiontv.androidtv.model.MesEcransTab
 import fr.selectiontv.androidtv.model.PersonalSignals
 import fr.selectiontv.androidtv.model.TextNorm
 import fr.selectiontv.androidtv.model.TvFilter
@@ -83,14 +90,29 @@ private data class DisplayRail(
 fun SelectionTvApp(
     repository: SelectionTvRepository,
     jellyfinClient: JellyfinClient,
+    mesEcransClient: MesEcransClient,
     prefs: PrefsStore,
+    resumeTick: Int,
     onOpenInJellyfin: (itemId: String, serverUrl: String) -> Unit,
     onOpenTrailer: (TvWork) -> Unit,
+    onOpenTrailerByTitle: (String, Int?) -> Unit,
 ) {
     val scope = rememberCoroutineScope()
+    var activeUniverse by remember { mutableStateOf(prefs.loadLastUniverse()) }
     var issue by remember { mutableStateOf<IssueBundle?>(null) }
     var loadingError by remember { mutableStateOf<String?>(null) }
     var requestedWeek by remember { mutableStateOf<String?>(null) }
+
+    var mesEcrans by remember { mutableStateOf<MesEcransData?>(null) }
+    var meLoading by remember { mutableStateOf(false) }
+    var meTab by remember { mutableStateOf(MesEcransTab.A_VOIR) }
+    var meFilter by remember { mutableStateOf(DiscoveryFilter.ALL) }
+    val meReviews = remember { mutableStateMapOf<String, MesEcransReview>() }
+    var meReviewsVersion by remember { mutableIntStateOf(0) }
+    var focusedMeFilm by remember { mutableStateOf<MesEcransFilm?>(null) }
+    var selectedMeFilm by remember { mutableStateOf<MesEcransFilm?>(null) }
+    var reviewingMeFilm by remember { mutableStateOf<MesEcransFilm?>(null) }
+    val firstMeFocus = remember { FocusRequester() }
 
     var jfConfig by remember { mutableStateOf(prefs.loadJellyfinConfig()) }
     var jfIndex by remember { mutableStateOf<JellyfinClient.LibraryIndex?>(null) }
@@ -125,6 +147,95 @@ fun SelectionTvApp(
         while (true) {
             delay(60_000)
             minuteTick++
+        }
+    }
+
+    // Load & auto-refresh Mes écrans (cache instantané + serveur Jellyfin privé)
+    LaunchedEffect(jfConfig, jfSyncVersion) {
+        if (!jfConfig.isConnected) {
+            mesEcrans = null
+            meReviews.clear()
+            meReviewsVersion++
+            meLoading = false
+            mesEcransClient.clearCache(prefs.cacheDir)
+            return@LaunchedEffect
+        }
+        val cachedMe = mesEcransClient.loadCache(prefs.cacheDir, jfConfig)
+        if (cachedMe != null) mesEcrans = cachedMe
+        meLoading = cachedMe == null
+        launch {
+            runCatching {
+                val fresh = mesEcransClient.fetchAndCache(prefs.cacheDir, jfConfig)
+                if (fresh != null) mesEcrans = fresh
+            }
+            meLoading = false
+        }
+        launch {
+            runCatching {
+                val revMap = mesEcransClient.fetchReviews(jfConfig)
+                if (revMap.isNotEmpty()) {
+                    meReviews.clear()
+                    meReviews.putAll(revMap)
+                    meReviewsVersion++
+                }
+            }
+        }
+    }
+
+    // Silent auto-refresh when returning from Jellyfin (onResume) so watched films & updated plans sync immediately!
+    LaunchedEffect(resumeTick) {
+        if (resumeTick <= 0 || !jfConfig.isConnected) return@LaunchedEffect
+        launch {
+            runCatching {
+                val updates = jellyfinClient.fetchRecentUpdates(jfConfig, limit = 60)
+                val current = jfIndex
+                if (current != null && updates.isNotEmpty()) {
+                    val merged = withContext(Dispatchers.Default) { current.mergedWith(updates) }
+                    jfIndex = merged
+                    if (jfIndexComplete) {
+                        jellyfinClient.saveIndexCache(
+                            prefs.cacheDir,
+                            jfConfig,
+                            merged,
+                            isComplete = true,
+                            savedAtMillis = jfIndexSavedAt.takeIf { it > 0L } ?: System.currentTimeMillis(),
+                        )
+                    }
+                }
+            }
+        }
+        launch {
+            runCatching {
+                val fresh = mesEcransClient.fetchAndCache(prefs.cacheDir, jfConfig)
+                if (fresh != null) mesEcrans = fresh
+            }
+        }
+        launch {
+            runCatching {
+                val revMap = mesEcransClient.fetchReviews(jfConfig)
+                if (revMap.isNotEmpty()) {
+                    meReviews.clear()
+                    meReviews.putAll(revMap)
+                    meReviewsVersion++
+                }
+            }
+        }
+    }
+
+    // Silent 30-minute background refresh if the app stays open on the TV
+    LaunchedEffect(jfConfig) {
+        if (!jfConfig.isConnected) return@LaunchedEffect
+        while (true) {
+            delay(30L * 60L * 1000L)
+            runCatching {
+                val fresh = mesEcransClient.fetchAndCache(prefs.cacheDir, jfConfig)
+                if (fresh != null) mesEcrans = fresh
+                val updates = jellyfinClient.fetchRecentUpdates(jfConfig, limit = 60)
+                val current = jfIndex
+                if (current != null && updates.isNotEmpty()) {
+                    jfIndex = withContext(Dispatchers.Default) { current.mergedWith(updates) }
+                }
+            }
         }
     }
 
@@ -493,12 +604,84 @@ fun SelectionTvApp(
         }
     }
 
+    fun isMeWatched(film: MesEcransFilm): Boolean {
+        val live = if (film.jfId.isNotBlank()) jfIndex?.lookupById(film.jfId) else null
+        if (live != null) return live.played
+        return film.vuPlan
+    }
+
+    fun meProgressMin(film: MesEcransFilm): Int {
+        val live = if (film.jfId.isNotBlank()) jfIndex?.lookupById(film.jfId) else null
+        return live?.playbackPositionMinutes ?: 0
+    }
+
+    fun meReviewOf(film: MesEcransFilm): MesEcransReview? {
+        if (film.jfId.isNotBlank()) meReviews[film.jfId]?.let { return it }
+        return meReviews[TextNorm.norm(film.titre)]
+    }
+
+    val mesEcransRails = remember(mesEcrans, meTab, meFilter, jfIndex, matchesVersion, meReviewsVersion) {
+        val data = mesEcrans ?: return@remember emptyList()
+        buildMesEcransRails(
+            data = data,
+            tab = meTab,
+            filter = meFilter,
+            isWatched = ::isMeWatched,
+            isStarted = { f -> f.commence || meProgressMin(f) > 0 },
+        )
+    }
+
+    var initialMeFocused by remember { mutableStateOf(false) }
+    LaunchedEffect(activeUniverse, mesEcransRails, mesEcrans) {
+        if (activeUniverse != AppUniverse.MES_ECRANS) return@LaunchedEffect
+        val current = focusedMeFilm
+        val stillVisible = current != null && mesEcransRails.any { r -> r.items.any { it.key == current.key } }
+        if (!stillVisible) {
+            focusedMeFilm = mesEcransRails.firstOrNull()?.items?.firstOrNull()
+                ?: mesEcrans?.enCours?.firstOrNull()
+        }
+        if (!initialMeFocused && mesEcransRails.isNotEmpty()) {
+            initialMeFocused = true
+            delay(120)
+            runCatching { firstMeFocus.requestFocus() }
+        }
+    }
+
+    fun toggleMePlayed(film: MesEcransFilm, explicitPlayed: Boolean? = null) {
+        if (film.jfId.isBlank()) return
+        val nextPlayed = explicitPlayed ?: !isMeWatched(film)
+        val updatedIdx = jfIndex?.withPlayed(film.jfId, nextPlayed)
+        if (updatedIdx != null) jfIndex = updatedIdx
+        matchesVersion++
+        if (jfConfig.isConnected) {
+            scope.launch {
+                runCatching { jellyfinClient.setPlayed(jfConfig, film.jfId, nextPlayed) }
+                if (updatedIdx != null && jfIndexComplete) {
+                    jellyfinClient.saveIndexCache(
+                        prefs.cacheDir,
+                        jfConfig,
+                        updatedIdx,
+                        isComplete = true,
+                        savedAtMillis = jfIndexSavedAt.takeIf { it > 0L } ?: System.currentTimeMillis(),
+                    )
+                }
+            }
+        }
+    }
+
     // Back key handling (native, predictable!)
-    BackHandler(enabled = selectedWork != null || showSettings || activeTab != TvTab.CE_SOIR) {
+    BackHandler(
+        enabled = reviewingMeFilm != null || selectedMeFilm != null || selectedWork != null || showSettings ||
+            (activeUniverse == AppUniverse.SELECTION_TV && activeTab != TvTab.CE_SOIR) ||
+            (activeUniverse == AppUniverse.MES_ECRANS && meTab != MesEcransTab.A_VOIR),
+    ) {
         when {
+            reviewingMeFilm != null -> reviewingMeFilm = null
+            selectedMeFilm != null -> selectedMeFilm = null
             selectedWork != null -> selectedWork = null
             showSettings -> showSettings = false
-            activeTab != TvTab.CE_SOIR -> activeTab = TvTab.CE_SOIR
+            activeUniverse == AppUniverse.MES_ECRANS && meTab != MesEcransTab.A_VOIR -> meTab = MesEcransTab.A_VOIR
+            activeUniverse == AppUniverse.SELECTION_TV && activeTab != TvTab.CE_SOIR -> activeTab = TvTab.CE_SOIR
         }
     }
 
@@ -544,6 +727,16 @@ fun SelectionTvApp(
     }
 
     fun surpriseMe() {
+        if (activeUniverse == AppUniverse.MES_ECRANS) {
+            val data = mesEcrans ?: return
+            val pool = mesEcransRails.flatMap { it.items }.filter { !isMeWatched(it) }
+                .ifEmpty { data.decouvertes.filter { !isMeWatched(it) } }
+                .ifEmpty { data.enCours }
+            val picked = pool.randomOrNull() ?: return
+            focusedMeFilm = picked
+            selectedMeFilm = picked
+            return
+        }
         val pool = allResolvedWorks.filter { w ->
             val m = matchesByKey[w.key]
             m != null && !m.played
@@ -560,37 +753,50 @@ fun SelectionTvApp(
             .background(CinemaColors.Bg),
     ) {
         Column(modifier = Modifier.fillMaxSize()) {
-            // 1. Compact Top Bar (46dp) - natively focusable via D-pad UP!
+            // 1. Compact Top Bar (46dp) with 2-universe switcher + tabs - natively focusable via D-pad UP!
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(46.dp)
                     .background(Color(0xF50B0E14))
-                    .padding(horizontal = 26.dp),
+                    .padding(horizontal = 24.dp),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                horizontalArrangement = Arrangement.spacedBy(7.dp),
             ) {
+                // Universe Switcher: Sélection TV | Mes écrans
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(8.dp))
+                        .background(Color(0xFF151A24))
+                        .border(1.dp, CinemaColors.Line, RoundedCornerShape(8.dp))
+                        .padding(2.dp),
                 ) {
-                    Text(
-                        text = "SÉLECTION TV",
-                        color = CinemaColors.Ivory,
-                        fontSize = 13.5.sp,
-                        fontFamily = CinemaSerif,
-                        fontWeight = FontWeight.Bold,
-                        letterSpacing = 1.sp,
+                    TvPillButton(
+                        text = "Sélection TV",
+                        selected = activeUniverse == AppUniverse.SELECTION_TV,
+                        accent = if (activeUniverse == AppUniverse.SELECTION_TV) CinemaColors.GoldSoft else null,
+                        onClick = {
+                            activeUniverse = AppUniverse.SELECTION_TV
+                            prefs.saveLastUniverse(AppUniverse.SELECTION_TV)
+                        },
+                        fontSize = 10.5.sp,
+                        horizontalPadding = 9.dp,
+                        verticalPadding = 4.dp,
                     )
-                    issue?.short?.takeIf { it.isNotBlank() }?.let { short ->
-                        CinemaBadge(
-                            text = short,
-                            bg = CinemaColors.GoldSoft,
-                            fg = CinemaColors.Gold,
-                            border = CinemaColors.GoldBorder,
-                            fontSize = 9.5.sp,
-                        )
-                    }
+                    TvPillButton(
+                        text = "Mes écrans",
+                        selected = activeUniverse == AppUniverse.MES_ECRANS,
+                        accent = if (activeUniverse == AppUniverse.MES_ECRANS) CinemaColors.GoldSoft else null,
+                        onClick = {
+                            activeUniverse = AppUniverse.MES_ECRANS
+                            prefs.saveLastUniverse(AppUniverse.MES_ECRANS)
+                        },
+                        fontSize = 10.5.sp,
+                        horizontalPadding = 9.dp,
+                        verticalPadding = 4.dp,
+                    )
                 }
 
                 LazyRow(
@@ -598,39 +804,73 @@ fun SelectionTvApp(
                     horizontalArrangement = Arrangement.spacedBy(5.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    items(TvTab.entries) { tab ->
-                        val count = when (tab) {
-                            TvTab.JELLYFIN -> readyCount.takeIf { it > 0 }
-                            TvTab.UPLOADS -> privateUploads.size.takeIf { it > 0 }
-                            TvTab.A_RECUPERER -> watchlist.size.takeIf { it > 0 }
-                            else -> null
+                    if (activeUniverse == AppUniverse.SELECTION_TV) {
+                        items(TvTab.entries) { tab ->
+                            val count = when (tab) {
+                                TvTab.JELLYFIN -> readyCount.takeIf { it > 0 }
+                                TvTab.UPLOADS -> privateUploads.size.takeIf { it > 0 }
+                                TvTab.A_RECUPERER -> watchlist.size.takeIf { it > 0 }
+                                else -> null
+                            }
+                            TvPillButton(
+                                text = tab.label,
+                                count = count,
+                                selected = activeTab == tab,
+                                onClick = { activeTab = tab },
+                                fontSize = 11.sp,
+                                horizontalPadding = 9.dp,
+                                verticalPadding = 5.dp,
+                            )
                         }
-                        TvPillButton(
-                            text = tab.label,
-                            count = count,
-                            selected = activeTab == tab,
-                            onClick = { activeTab = tab },
-                            fontSize = 11.sp,
-                            horizontalPadding = 10.dp,
-                            verticalPadding = 5.dp,
-                        )
+                    } else {
+                        items(MesEcransTab.entries) { tab ->
+                            val count = when (tab) {
+                                MesEcransTab.CINEASTES -> mesEcrans?.cineastes?.size?.takeIf { it > 0 }
+                                MesEcransTab.DECOUVERTES -> mesEcrans?.decouvertes?.size?.takeIf { it > 0 }
+                                else -> null
+                            }
+                            TvPillButton(
+                                text = tab.label,
+                                count = count,
+                                selected = meTab == tab,
+                                onClick = { meTab = tab },
+                                fontSize = 11.sp,
+                                horizontalPadding = 9.dp,
+                                verticalPadding = 5.dp,
+                            )
+                        }
                     }
                 }
 
-                TvPillButton(
-                    text = if (activeFilter == TvFilter.ALL) "Filtre" else activeFilter.label,
-                    selected = activeFilter != TvFilter.ALL,
-                    accent = if (activeFilter != TvFilter.ALL) CinemaColors.GoldSoft else null,
-                    onClick = { activeFilter = activeFilter.next() },
-                    fontSize = 10.5.sp,
-                    horizontalPadding = 9.dp,
-                    verticalPadding = 5.dp,
-                )
+                if (activeUniverse == AppUniverse.SELECTION_TV) {
+                    TvPillButton(
+                        text = if (activeFilter == TvFilter.ALL) "Filtre" else activeFilter.label,
+                        selected = activeFilter != TvFilter.ALL,
+                        accent = if (activeFilter != TvFilter.ALL) CinemaColors.GoldSoft else null,
+                        onClick = { activeFilter = activeFilter.next() },
+                        fontSize = 10.5.sp,
+                        horizontalPadding = 8.dp,
+                        verticalPadding = 5.dp,
+                    )
+                } else {
+                    TvPillButton(
+                        text = if (meFilter == DiscoveryFilter.ALL) "Filtre" else meFilter.label,
+                        selected = meFilter != DiscoveryFilter.ALL,
+                        accent = if (meFilter != DiscoveryFilter.ALL) CinemaColors.GoldSoft else null,
+                        onClick = {
+                            meTab = MesEcransTab.DECOUVERTES
+                            meFilter = meFilter.next()
+                        },
+                        fontSize = 10.5.sp,
+                        horizontalPadding = 8.dp,
+                        verticalPadding = 5.dp,
+                    )
+                }
                 TvPillButton(
                     text = "Surprends-moi",
                     onClick = ::surpriseMe,
                     fontSize = 10.5.sp,
-                    horizontalPadding = 9.dp,
+                    horizontalPadding = 8.dp,
                     verticalPadding = 5.dp,
                 )
                 TvPillButton(
@@ -638,7 +878,7 @@ fun SelectionTvApp(
                     accent = if (jfConfig.isConnected) CinemaColors.EmeraldBg else CinemaColors.GoldSoft,
                     onClick = { showSettings = true },
                     fontSize = 10.5.sp,
-                    horizontalPadding = 9.dp,
+                    horizontalPadding = 8.dp,
                     verticalPadding = 5.dp,
                 )
             }
@@ -646,20 +886,176 @@ fun SelectionTvApp(
             Box(Modifier.fillMaxWidth().height(1.dp).background(CinemaColors.Line))
 
             // 2. Fixed Cinema Hero Stage (176dp - sized specifically for 960x540 DP Fire TV!)
-            HeroStage(
-                work = focusedWork,
-                match = focusedWork?.let { matchesByKey[it.key] },
-                personalCue = focusedWork?.let { personalCueFor(it) },
-                inWatchlist = focusedWork?.let { watchlist.containsKey(it.titleKey) } ?: false,
-                syncText = jfSyncText,
-                minuteTick = minuteTick,
-            )
+            if (activeUniverse == AppUniverse.MES_ECRANS) {
+                val activeFilm = focusedMeFilm
+                val activeFiche = activeFilm?.ficheIndex?.let { idx -> mesEcrans?.fiches?.getOrNull(idx) }
+                MesEcransHeroStage(
+                    film = activeFilm,
+                    fiche = activeFiche,
+                    watched = activeFilm?.let { isMeWatched(it) } ?: false,
+                    progressMin = activeFilm?.let { meProgressMin(it) } ?: 0,
+                    review = activeFilm?.let { meReviewOf(it) },
+                    syncText = jfSyncText,
+                    minuteTick = minuteTick,
+                )
+            } else {
+                HeroStage(
+                    work = focusedWork,
+                    match = focusedWork?.let { matchesByKey[it.key] },
+                    personalCue = focusedWork?.let { personalCueFor(it) },
+                    inWatchlist = focusedWork?.let { watchlist.containsKey(it.titleKey) } ?: false,
+                    syncText = jfSyncText,
+                    minuteTick = minuteTick,
+                )
+            }
 
             Box(Modifier.fillMaxWidth().height(1.dp).background(CinemaColors.Line))
 
             // 3. Main Content Area (316dp remaining on 540dp Fire TV: full rail + next rail peeking!)
             Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
-                when {
+                if (activeUniverse == AppUniverse.MES_ECRANS) {
+                    when {
+                        !jfConfig.isConnected -> {
+                            Column(
+                                modifier = Modifier.padding(horizontal = 32.dp, vertical = 28.dp),
+                                verticalArrangement = Arrangement.spacedBy(8.dp),
+                            ) {
+                                Text(
+                                    text = "Reliez votre serveur Jellyfin",
+                                    color = CinemaColors.Ivory,
+                                    fontSize = 18.sp,
+                                    fontFamily = CinemaSerif,
+                                    fontWeight = FontWeight.Bold,
+                                )
+                                Text(
+                                    text = "Votre espace personnel « Mes écrans » reste 100 % privé et transite uniquement par votre serveur Jellyfin.",
+                                    color = CinemaColors.InkSoft,
+                                    fontSize = 13.sp,
+                                )
+                                Spacer(Modifier.height(4.dp))
+                                TvPillButton(
+                                    text = "Connecter Jellyfin maintenant",
+                                    accent = CinemaColors.EmeraldBg,
+                                    onClick = { showSettings = true },
+                                )
+                            }
+                        }
+                        mesEcrans == null && meLoading -> {
+                            Row(
+                                modifier = Modifier.align(Alignment.Center),
+                                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                CircularProgressIndicator(color = CinemaColors.Gold, modifier = Modifier.size(22.dp), strokeWidth = 2.5.dp)
+                                Text("Chargement de Mes écrans…", color = CinemaColors.InkSoft, fontSize = 13.5.sp)
+                            }
+                        }
+                        mesEcrans == null -> {
+                            Column(
+                                modifier = Modifier.padding(horizontal = 32.dp, vertical = 28.dp),
+                                verticalArrangement = Arrangement.spacedBy(8.dp),
+                            ) {
+                                Text(
+                                    text = "Mettez à jour le plugin privé sur votre PC",
+                                    color = CinemaColors.Ivory,
+                                    fontSize = 18.sp,
+                                    fontFamily = CinemaSerif,
+                                    fontWeight = FontWeight.Bold,
+                                )
+                                Text(
+                                    text = "Lancez une fois l’installeur Jellyfin (plugin v0.8) sur votre ordinateur pour activer l’accès privé à votre espace « Mes écrans · Films ».",
+                                    color = CinemaColors.InkSoft,
+                                    fontSize = 13.sp,
+                                )
+                                Spacer(Modifier.height(4.dp))
+                                TvPillButton(
+                                    text = "Réessayer maintenant",
+                                    accent = CinemaColors.GoldSoft,
+                                    onClick = { jfSyncVersion++ },
+                                )
+                            }
+                        }
+                        meTab == MesEcransTab.CINEASTES -> {
+                            MesEcransDirectorsBrowser(
+                                directors = mesEcrans!!.cineastes,
+                                isWatched = ::isMeWatched,
+                                progressOf = ::meProgressMin,
+                                reviewOf = ::meReviewOf,
+                                onFocusFilm = { focusedMeFilm = it },
+                                onSelectFilm = { selectedMeFilm = it },
+                            )
+                        }
+                        mesEcransRails.isEmpty() -> {
+                            Column(
+                                modifier = Modifier.padding(horizontal = 32.dp, vertical = 28.dp),
+                                verticalArrangement = Arrangement.spacedBy(8.dp),
+                            ) {
+                                Text(
+                                    text = "Aucun film pour ce filtre",
+                                    color = CinemaColors.Ivory,
+                                    fontSize = 18.sp,
+                                    fontFamily = CinemaSerif,
+                                    fontWeight = FontWeight.Bold,
+                                )
+                                Text(
+                                    text = "Cliquez sur le bouton Filtre en haut à droite pour revenir sur « Tout ».",
+                                    color = CinemaColors.InkSoft,
+                                    fontSize = 13.sp,
+                                )
+                            }
+                        }
+                        else -> {
+                            LazyColumn(
+                                modifier = Modifier.fillMaxSize(),
+                                contentPadding = PaddingValues(top = 10.dp, bottom = 28.dp),
+                                verticalArrangement = Arrangement.spacedBy(12.dp),
+                            ) {
+                                itemsIndexed(mesEcransRails, key = { _, r -> r.id }) { railIndex, rail ->
+                                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                                        Row(
+                                            modifier = Modifier.fillMaxWidth().padding(horizontal = 28.dp),
+                                            horizontalArrangement = Arrangement.SpaceBetween,
+                                            verticalAlignment = Alignment.Bottom,
+                                        ) {
+                                            Text(
+                                                text = rail.title,
+                                                color = CinemaColors.Ivory,
+                                                fontSize = 14.5.sp,
+                                                fontFamily = CinemaSerif,
+                                                fontWeight = FontWeight.Bold,
+                                                maxLines = 1,
+                                                overflow = TextOverflow.Ellipsis,
+                                            )
+                                            Text(
+                                                text = rail.subtitle,
+                                                color = CinemaColors.Muted,
+                                                fontSize = 11.sp,
+                                                fontFamily = CinemaSans,
+                                            )
+                                        }
+                                        LazyRow(
+                                            contentPadding = PaddingValues(horizontal = 28.dp),
+                                            horizontalArrangement = Arrangement.spacedBy(12.dp),
+                                        ) {
+                                            itemsIndexed(rail.items, key = { _, f -> "${rail.id}:${f.key}" }) { itemIndex, film ->
+                                                MesEcransFilmCard(
+                                                    film = film,
+                                                    watched = isMeWatched(film),
+                                                    progressMin = meProgressMin(film),
+                                                    review = meReviewOf(film),
+                                                    featured = rail.featured,
+                                                    onFocus = { focusedMeFilm = film },
+                                                    onClick = { selectedMeFilm = film },
+                                                    modifier = if (railIndex == 0 && itemIndex == 0) Modifier.focusRequester(firstMeFocus) else Modifier,
+                                                )
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                } else when {
                     loadingError != null -> {
                         Column(
                             modifier = Modifier.align(Alignment.Center).padding(24.dp),
@@ -787,7 +1183,7 @@ fun SelectionTvApp(
             }
         }
 
-        // Fullscreen Detail Modal
+        // Fullscreen Detail Modal (Sélection TV)
         selectedWork?.let { work ->
             DetailOverlay(
                 work = work,
@@ -801,6 +1197,57 @@ fun SelectionTvApp(
                 onToggleWatchlist = ::toggleWatchlist,
                 onOpenSettings = { selectedWork = null; showSettings = true },
                 onDismiss = { selectedWork = null },
+            )
+        }
+
+        // Fullscreen Detail Modal (Mes écrans · Films)
+        selectedMeFilm?.let { film ->
+            val fiche = film.ficheIndex?.let { idx -> mesEcrans?.fiches?.getOrNull(idx) }
+            MesEcransDetailOverlay(
+                film = film,
+                fiche = fiche,
+                watched = isMeWatched(film),
+                progressMin = meProgressMin(film),
+                review = meReviewOf(film),
+                onOpenInJellyfin = { itemId -> onOpenInJellyfin(itemId, jfConfig.serverUrl) },
+                onOpenTrailer = { f -> onOpenTrailerByTitle(f.titre, f.annee) },
+                onTogglePlayed = { f -> toggleMePlayed(f) },
+                onOpenReview = { f -> reviewingMeFilm = f },
+                onDismiss = { selectedMeFilm = null },
+            )
+        }
+
+        // Couch Review Modal (Mes écrans · Avis canapé -> avis-tv.json)
+        reviewingMeFilm?.let { film ->
+            MesEcransReviewOverlay(
+                film = film,
+                existing = meReviewOf(film),
+                onSave = { verdict, rating, markWatched ->
+                    reviewingMeFilm = null
+                    val localRev = MesEcransReview(
+                        date = "",
+                        title = film.titre,
+                        year = film.annee,
+                        jellyfinId = film.jfId.ifBlank { null },
+                        verdict = verdict,
+                        rating = rating,
+                    )
+                    if (film.jfId.isNotBlank()) meReviews[film.jfId] = localRev
+                    meReviews[TextNorm.norm(film.titre)] = localRev
+                    meReviewsVersion++
+                    if (markWatched) toggleMePlayed(film, explicitPlayed = true)
+                    if (jfConfig.isConnected) {
+                        scope.launch {
+                            val updated = mesEcransClient.submitReview(jfConfig, film, verdict, rating)
+                            if (updated != null) {
+                                meReviews.clear()
+                                meReviews.putAll(updated)
+                                meReviewsVersion++
+                            }
+                        }
+                    }
+                },
+                onDismiss = { reviewingMeFilm = null },
             )
         }
 
@@ -818,6 +1265,7 @@ fun SelectionTvApp(
                 onDisconnect = {
                     prefs.clearJellyfinSession()
                     jellyfinClient.clearIndexCache(prefs.cacheDir)
+                    mesEcransClient.clearCache(prefs.cacheDir)
                     jfConfig = prefs.loadJellyfinConfig()
                 },
                 onResync = {

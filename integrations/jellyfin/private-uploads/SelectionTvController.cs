@@ -13,17 +13,20 @@ public sealed class SelectionTvController : ControllerBase
     private readonly PublicMetadataService _metadata;
     private readonly WatchlistService _watchlist;
     private readonly PersonalSignalsService _signals;
+    private readonly MesEcransService _mesEcrans;
 
     public SelectionTvController(
         ForumUploadsService service,
         PublicMetadataService metadata,
         WatchlistService watchlist,
-        PersonalSignalsService signals)
+        PersonalSignalsService signals,
+        MesEcransService mesEcrans)
     {
         _service = service;
         _metadata = metadata;
         _watchlist = watchlist;
         _signals = signals;
+        _mesEcrans = mesEcrans;
     }
 
     private string CurrentUserKey()
@@ -106,6 +109,41 @@ public sealed class SelectionTvController : ControllerBase
     public async Task<ActionResult<PersonalSignalsEnvelope>> GetPersonalSignals(CancellationToken cancellationToken = default)
     {
         return Ok(await _signals.GetSignalsAsync(cancellationToken).ConfigureAwait(false));
+    }
+
+    [HttpGet("MesEcrans")]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> GetMesEcrans(CancellationToken cancellationToken = default)
+    {
+        var json = await _mesEcrans.GetPayloadJsonAsync(cancellationToken).ConfigureAwait(false);
+        if (string.IsNullOrWhiteSpace(json))
+        {
+            return NotFound();
+        }
+
+        return Content(json, "application/json; charset=utf-8");
+    }
+
+    [HttpGet("MesEcrans/Avis")]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    public async Task<ActionResult<MesEcransReviewsEnvelope>> GetMesEcransReviews(CancellationToken cancellationToken = default)
+    {
+        return Ok(await _mesEcrans.GetReviewsAsync(cancellationToken).ConfigureAwait(false));
+    }
+
+    [HttpPost("MesEcrans/Avis")]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    public async Task<ActionResult<MesEcransReviewsEnvelope>> PostMesEcransReview(
+        [FromBody] MesEcransReviewRequest request,
+        CancellationToken cancellationToken = default)
+    {
+        if (request is null || string.IsNullOrWhiteSpace(request.Title))
+        {
+            return BadRequest();
+        }
+
+        return Ok(await _mesEcrans.AddReviewAsync(request, cancellationToken).ConfigureAwait(false));
     }
 
 }

@@ -62,12 +62,14 @@ class JellyfinClient {
         private val items: List<IndexedItem>,
     ) {
         val size: Int get() = items.size
+        private val byId = HashMap<String, IndexedItem>(items.size)
         private val byImdb = HashMap<String, IndexedItem>(items.size)
         private val byTmdbMovie = HashMap<String, IndexedItem>(items.size)
         private val byName = HashMap<String, MutableList<IndexedItem>>(items.size)
 
         init {
             for (item in items) {
+                byId[item.id] = item
                 if (item.imdbId.isNotBlank()) {
                     val key = item.imdbId.lowercase()
                     if (!byImdb.containsKey(key)) byImdb[key] = item
@@ -85,6 +87,11 @@ class JellyfinClient {
         }
 
         internal fun allItems(): List<IndexedItem> = items
+
+        fun lookupById(itemId: String): JellyfinMatch? {
+            if (itemId.isBlank()) return null
+            return byId[itemId]?.let { toMatch(it) }
+        }
 
         internal fun mergedWith(updates: List<IndexedItem>): LibraryIndex {
             if (updates.isEmpty()) return this

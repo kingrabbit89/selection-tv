@@ -10,6 +10,8 @@ public sealed class PrivateUploadsConfig
     public string? SensCritiqueMoviesPath { get; set; }
     public string? SensCritiqueSeriesPath { get; set; }
     public List<string>? FavoriteDirectors { get; set; }
+    public string? MesEcransTvPath { get; set; }
+    public string? MesEcransReviewsPath { get; set; }
 }
 
 public sealed class ForumUploadItem
@@ -82,4 +84,31 @@ public sealed class PersonalSignalsEnvelope
     public IReadOnlyList<string> Wishes { get; set; } = Array.Empty<string>();
     public IReadOnlyList<string> FavoriteDirectors { get; set; } = Array.Empty<string>();
     public IReadOnlyList<PersonalRatedItem> Rated { get; set; } = Array.Empty<PersonalRatedItem>();
+}
+
+public sealed class MesEcransReviewRequest
+{
+    public string Title { get; set; } = "";
+    public int? Year { get; set; }
+    public string? JellyfinId { get; set; }
+    public string Verdict { get; set; } = "";
+    public int? Rating { get; set; }
+    public string? Comment { get; set; }
+}
+
+public sealed class MesEcransReviewItem
+{
+    public string Date { get; set; } = "";
+    public string Title { get; set; } = "";
+    public int? Year { get; set; }
+    public string? JellyfinId { get; set; }
+    public string Verdict { get; set; } = "";
+    public int? Rating { get; set; }
+    public string? Comment { get; set; }
+}
+
+public sealed class MesEcransReviewsEnvelope
+{
+    public DateTimeOffset UpdatedAt { get; set; }
+    public IReadOnlyList<MesEcransReviewItem> Items { get; set; } = Array.Empty<MesEcransReviewItem>();
 }
