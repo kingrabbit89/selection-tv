@@ -24,7 +24,7 @@ class JellyfinClient {
             "MediaBrowser Client=\"SelectionTV\", Device=\"AndroidTV\", DeviceId=\"selection-tv-native-1\", Version=\"1.0.0\""
     }
 
-    private data class IndexedItem(
+    internal data class IndexedItem(
         val id: String,
         val name: String,
         val originalTitle: String,
@@ -39,7 +39,7 @@ class JellyfinClient {
         val hasBackdrop: Boolean,
     )
 
-    class LibraryIndex(
+    class LibraryIndex internal constructor(
         private val baseUrl: String,
         private val items: List<IndexedItem>,
     ) {

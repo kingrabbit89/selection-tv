@@ -146,7 +146,7 @@ object TextNorm {
         (value ?: "").replace(Regex("\\s+"), " ").trim()
 
     fun prettyHeading(raw: String?): String {
-        var t = clean(raw).replace(Regex("\\s*—\\s*"), " : ")
+        var t = clean(raw).replace(Regex("\\s*\u2014\\s*"), " : ")
         t = t.replace(Regex("\\b(LUNDI|MARDI|MERCREDI|JEUDI|VENDREDI|SAMEDI|DIMANCHE)\\b")) { m ->
             m.value.first() + m.value.drop(1).lowercase()
         }
