@@ -1246,10 +1246,6 @@
         const items=dedupe(r.activeModels||r.models||[]);
         if(items.length)out.push({id:'tonight-'+r.pageId,title:r.title,sub:`${items.length} titres`,items});
       }
-      if(privateUploadModels.length){
-        const u=dedupe(privateUploadModels);
-        if(u.length)out.push({id:'tonight-uploads',title:'Vos Uploads · dernières 24 h',sub:`${u.length} récents`,items:u});
-      }
       return out;
     }
     if(activeTab==='plateformes'){

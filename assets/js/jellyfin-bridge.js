@@ -224,7 +224,6 @@
           overflow:visible!important;break-after:auto!important;
         }
         body.jellyfin-cinema-mode .jellyfin-private-uploads-page{
-          order:-1;
           border-color:rgba(223,184,113,.28)!important;
           background:linear-gradient(180deg,#181c26 0%,#131720 100%)!important;
         }
