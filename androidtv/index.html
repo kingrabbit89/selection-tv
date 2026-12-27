@@ -3,37 +3,45 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Sélection TV — Android TV</title>
-  <meta name="description" content="Télécharger la dernière APK Sélection TV pour Android TV.">
+  <title>Sélection TV : Android TV et Fire TV</title>
+  <meta name="description" content="Télécharger l'application native Sélection TV pour Android TV et Fire TV.">
   <style>
-    :root{color-scheme:dark;--bg:#0d0f12;--panel:#161a1f;--text:#f5f1e8;--muted:#aaa69d;--line:#343941;--accent:#f3e6c7}
+    :root{color-scheme:dark;--bg:#0a0c10;--panel:#131720;--text:#f6f1e7;--muted:#a49f95;--line:rgba(246,241,231,.14);--gold:#dfb871;--emerald:#184a31;--emerald-line:#46bc80}
     *{box-sizing:border-box}
-    body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;min-height:100vh;display:grid;place-items:center;padding:32px}
-    main{width:min(900px,100%);background:var(--panel);border:1px solid var(--line);padding:clamp(28px,5vw,64px)}
-    .kicker{font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
-    h1{font-family:Georgia,serif;font-size:clamp(42px,7vw,76px);line-height:.98;margin:0 0 24px;font-weight:500}
-    p{font-size:clamp(18px,2.3vw,24px);line-height:1.5;color:#d7d3cb;max-width:760px}
-    .download{display:inline-block;margin:24px 0 26px;background:var(--accent);color:#111;text-decoration:none;font-weight:700;font-size:clamp(20px,2.5vw,28px);padding:20px 28px;border-radius:4px}
-    .download:focus,.download:hover{outline:4px solid #fff;outline-offset:5px}
-    .steps{border-top:1px solid var(--line);padding-top:24px;margin-top:10px}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,Helvetica,sans-serif;min-height:100vh;display:grid;place-items:center;padding:28px}
+    main{width:min(920px,100%);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:clamp(26px,4.5vw,56px)}
+    .kicker{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+    h1{font-family:Georgia,serif;font-size:clamp(34px,5.5vw,60px);line-height:1.02;margin:0 0 18px;font-weight:700}
+    p{font-size:clamp(16px,2vw,21px);line-height:1.5;color:#d6d0c4;max-width:740px;margin:0 0 14px}
+    .actions{display:flex;flex-wrap:wrap;gap:14px;margin:24px 0 26px}
+    .download{display:inline-block;background:var(--gold);color:#12100c;text-decoration:none;font-weight:700;font-size:clamp(18px,2.2vw,24px);padding:18px 26px;border-radius:8px}
+    .download:focus,.download:hover{outline:4px solid #fff;outline-offset:4px}
+    .download.secondary{background:transparent;color:var(--text);border:1px solid var(--line);font-size:16px;padding:16px 20px}
+    .steps{border-top:1px solid var(--line);padding-top:20px;margin-top:8px}
     .steps strong{color:#fff}
-    .url{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:15px;color:var(--muted);word-break:break-all;margin-top:20px}
-    .note{font-size:15px;color:var(--muted)}
+    .pill{display:inline-block;padding:4px 9px;border-radius:999px;background:var(--emerald);border:1px solid var(--emerald-line);color:#e3faec;font-size:12px;font-weight:700;margin-bottom:12px}
+    .url{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:14px;color:var(--muted);word-break:break-all;margin-top:16px}
+    .note{font-size:14.5px;color:var(--muted)}
   </style>
 </head>
 <body>
   <main>
-    <div class="kicker">Sélection TV · Android TV</div>
-    <h1>Installer la dernière version</h1>
-    <p>L'APK expérimentale peut être installée à côté de l'application Jellyfin officielle. Le bouton ci-dessous pointe toujours vers la dernière compilation publiée.</p>
+    <div class="kicker">Sélection TV · Android TV &amp; Fire TV</div>
+    <div class="pill">Nouvelle application native autonome (recommandée)</div>
+    <h1>Installer Sélection TV</h1>
+    <p>Application Android TV et Fire TV 100 % native, rapide et indépendante des mises à jour de Jellyfin : elle se relie à votre serveur Jellyfin (par code rapide à 6 chiffres) et ouvre directement les fiches des films dans votre application <strong>Jellyfin officielle</strong>.</p>
 
-    <a class="download" href="https://github.com/kingrabbit89/selection-tv/releases/download/androidtv-latest/Jellyfin-Selection-TV-AndroidTV.apk">
-      Télécharger l’APK
-    </a>
+    <div class="actions">
+      <a class="download" href="https://github.com/kingrabbit89/selection-tv/releases/download/androidtv-native-latest/Selection-TV-AndroidTV.apk">
+        Télécharger Sélection TV (APK native)
+      </a>
+    </div>
 
     <div class="steps">
-      <p><strong>Sur Android TV :</strong> télécharge l’APK, autorise temporairement l’installation d’applications inconnues pour le navigateur ou le gestionnaire de téléchargement utilisé, puis lance l’installation.</p>
-      <p class="note">Nom de l’application : <strong>Jellyfin Sélection TV</strong>. Elle reste distincte de Jellyfin officiel.</p>
+      <p><strong>1. Installer :</strong> sur Fire TV / Android TV, ouvrez cette page dans Downloader ou votre navigateur TV, téléchargez l’APK et lancez l’installation.</p>
+      <p><strong>2. Relier Jellyfin :</strong> ouvrez <strong>Sélection TV</strong>, cliquez sur <strong>Connecter</strong> en haut à droite puis sur <strong>Code rapide (6 chiffres)</strong> et validez le code depuis Jellyfin sur votre PC ou téléphone.</p>
+      <p><strong>3. Regarder :</strong> cliquez sur n’importe quel film reconnu puis sur <strong>Ouvrir dans Jellyfin</strong> pour arriver directement sur sa fiche dans votre application Jellyfin officielle.</p>
+      <p class="note">Ancienne version expérimentale intégrée à Jellyfin : <a style="color:#dfb871" href="https://github.com/kingrabbit89/selection-tv/releases/download/androidtv-latest/Jellyfin-Selection-TV-AndroidTV.apk">Jellyfin-Selection-TV-AndroidTV.apk</a></p>
       <div class="url">Adresse de cette page : kingrabbit89.github.io/selection-tv/androidtv/</div>
     </div>
   </main>
